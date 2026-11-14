@@ -1,0 +1,7336 @@
+{
+  "@@locale": "ko",
+  "@appTitle": {
+    "description": "App 名称"
+  },
+  "@signInButtonCheckedIn": {
+    "description": "签到按钮：今日已签到状态文案"
+  },
+  "@signInButtonTapToCheckIn": {
+    "description": "签到按钮：未签到时的引导文案"
+  },
+  "@continuousDays": {
+    "description": "签到按钮：连续签到天数",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@s125": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s126": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s127": {
+    "placeholders": {
+      "daysSinceLastCheckIn": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s128": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s129": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s130": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s131": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s132": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s136": {
+    "placeholders": {
+      "streak": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s137": {
+    "placeholders": {
+      "streak": {
+        "type": "Object?"
+      },
+      "total": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s141": {
+    "placeholders": {
+      "_entryTag": {
+        "type": "Object?"
+      },
+      "_isLoggedIn": {
+        "type": "Object?"
+      },
+      "_checkedInToday": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s142": {
+    "placeholders": {
+      "_isLoggedIn": {
+        "type": "Object?"
+      },
+      "_checkedInToday": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s146": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s147": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "_tokenUid": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s148": {
+    "placeholders": {
+      "today": {
+        "type": "Object?"
+      },
+      "uid": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s149": {
+    "placeholders": {
+      "res": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s150": {
+    "placeholders": {
+      "res": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s152": {
+    "placeholders": {
+      "errorMsg": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s154": {
+    "placeholders": {
+      "errorMsg": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s155": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s162": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s163": {
+    "placeholders": {
+      "monthCheckInCount": {
+        "type": "Object?"
+      },
+      "daysInMonth": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s175": {
+    "placeholders": {
+      "dateStr": {
+        "type": "Object?"
+      },
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s177": {
+    "placeholders": {
+      "selectedYear": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s178": {
+    "placeholders": {
+      "month": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s188": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s198": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s260": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s263": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s308": {
+    "placeholders": {
+      "maxContacts": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s310": {
+    "placeholders": {
+      "maxContacts": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s312": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s313": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s314": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s317": {
+    "placeholders": {
+      "contactName": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s321": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "senderName": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s323": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s330": {
+    "placeholders": {
+      "recipientDisplayName": {
+        "type": "Object?"
+      },
+      "finalSender": {
+        "type": "Object?"
+      },
+      "inviteShortUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s332": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s334": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s336": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s338": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s340": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s540": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s541": {
+    "placeholders": {
+      "ph": {
+        "type": "Object?"
+      },
+      "ci": {
+        "type": "Object?"
+      },
+      "av": {
+        "type": "Object?"
+      },
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s542": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "sb": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s543": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s544": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s545": {
+    "placeholders": {
+      "ts": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s546": {
+    "placeholders": {
+      "hr": {
+        "type": "Object?"
+      },
+      "bo": {
+        "type": "Object?"
+      },
+      "ts": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s547": {
+    "placeholders": {
+      "ts": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s548": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s549": {
+    "placeholders": {
+      "safeName": {
+        "type": "Object?"
+      },
+      "landingUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s550": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s551": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s552": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s553": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s554": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s555": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s556": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s557": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s558": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s559": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s560": {
+    "placeholders": {
+      "_healthAuthDiag": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s561": {
+    "placeholders": {
+      "diffMin": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s562": {
+    "placeholders": {
+      "diffH": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s563": {
+    "placeholders": {
+      "boundAt": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s564": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s565": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s566": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s567": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s568": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s569": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s570": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s571": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s572": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      },
+      "phone": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s573": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      },
+      "phone": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s574": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s575": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s576": {
+    "placeholders": {
+      "senderName": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s577": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s578": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s579": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s585": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s587": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s591": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s592": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s597": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s605": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s611": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s612": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s620": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s621": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s629": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s649": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s659": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s683": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s684": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s685": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s686": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s702": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s708": {
+    "placeholders": {
+      "_syncError": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s710": {
+    "placeholders": {
+      "_availableCards": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s726": {
+    "placeholders": {
+      "_availableCards": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s731": {
+    "placeholders": {
+      "_availableCards": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s733": {
+    "placeholders": {
+      "remainingDays": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s737": {
+    "placeholders": {
+      "_availableCards": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s738": {
+    "placeholders": {
+      "_initialRemainingDays": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s740": {
+    "placeholders": {
+      "totalDays": {
+        "type": "Object?"
+      },
+      "targetDays": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s746": {
+    "placeholders": {
+      "_totalRegistered": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s747": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s750": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s752": {
+    "placeholders": {
+      "h": {
+        "type": "Object?"
+      },
+      "m": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s753": {
+    "placeholders": {
+      "m": {
+        "type": "Object?"
+      },
+      "s": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s759": {
+    "placeholders": {
+      "shareUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s760": {
+    "placeholders": {
+      "shareUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s761": {
+    "placeholders": {
+      "shareUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s762": {
+    "placeholders": {
+      "shareUrl": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s766": {
+    "placeholders": {
+      "succeeded": {
+        "type": "Object?"
+      },
+      "retried": {
+        "type": "Object?"
+      },
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s768": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s769": {
+    "placeholders": {
+      "_invitedCount": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s770": {
+    "placeholders": {
+      "_invitedCount": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s786": {
+    "placeholders": {
+      "_lastUpdated": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s799": {
+    "placeholders": {
+      "steps": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s800": {
+    "placeholders": {
+      "exercise": {
+        "type": "Object?"
+      },
+      "stand": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s802": {
+    "placeholders": {
+      "min": {
+        "type": "Object?"
+      },
+      "max": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s810": {
+    "placeholders": {
+      "hours": {
+        "type": "Object?"
+      },
+      "minutes": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s819": {
+    "placeholders": {
+      "cycleDay": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s821": {
+    "placeholders": {
+      "avgCycle": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s828": {
+    "placeholders": {
+      "diff": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s849": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s850": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s853": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s861": {
+    "placeholders": {
+      "normalizedPhone": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s864": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s865": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s868": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s869": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s870": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s871": {
+    "placeholders": {
+      "_bloodType": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s872": {
+    "placeholders": {
+      "_disease": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s873": {
+    "placeholders": {
+      "_medicine": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s874": {
+    "placeholders": {
+      "_allergy": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s875": {
+    "placeholders": {
+      "_emergencyNote": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s882": {
+    "placeholders": {
+      "addrBroken": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s890": {
+    "placeholders": {
+      "r": {
+        "type": "Object?"
+      },
+      "s": {
+        "type": "Object?"
+      },
+      "shortUrl": {
+        "type": "Object?"
+      },
+      "num": {}
+    }
+  },
+  "@s897": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s898": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s899": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s900": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s901": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s915": {
+    "placeholders": {
+      "h": {
+        "type": "Object?"
+      },
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s916": {
+    "placeholders": {
+      "min": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s944": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s945": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s996": {
+    "placeholders": {
+      "inviterPhone": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1013": {
+    "placeholders": {
+      "senderName": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1053": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1067": {
+    "placeholders": {
+      "productId": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1072": {
+    "placeholders": {
+      "e": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1083": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1107": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1116": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1135": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1194": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1195": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1137": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1138": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1141": {
+    "placeholders": {
+      "url": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1157": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1160": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1161": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1171": {
+    "placeholders": {
+      "lastError": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1174": {
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1175": {
+    "placeholders": {
+      "errStr": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1176": {
+    "placeholders": {
+      "productId": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1181": {
+    "description": "auto i18n extracted"
+  },
+  "@s1182": {
+    "description": "auto i18n extracted"
+  },
+  "@s1183": {
+    "description": "auto i18n extracted"
+  },
+  "@s1184": {
+    "description": "auto i18n extracted"
+  },
+  "@s1185": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "senderName": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@s1186": {
+    "description": "auto i18n extracted"
+  },
+  "@s1187": {
+    "description": "auto i18n extracted"
+  },
+  "@s1188": {
+    "description": "auto i18n extracted"
+  },
+  "@s1189": {
+    "description": "auto i18n extracted"
+  },
+  "@s1190": {
+    "description": "auto i18n extracted"
+  },
+  "@s1210": {
+    "description": "扫码页：从相册选图按钮"
+  },
+  "@s1212": {
+    "description": "我的页：我的守护码入口副标题"
+  },
+  "@s1191": {
+    "description": "auto i18n extracted"
+  },
+  "@z0607": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0003": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0002": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0001": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0606": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0611": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0562": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0579": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0595": {
+    "description": "auto i18n extracted"
+  },
+  "@z0594": {
+    "description": "auto i18n extracted"
+  },
+  "@z0582": {
+    "description": "auto i18n extracted"
+  },
+  "@z0601": {
+    "description": "auto i18n extracted"
+  },
+  "@z0599": {
+    "description": "auto i18n extracted"
+  },
+  "@z0598": {
+    "description": "auto i18n extracted"
+  },
+  "@z0551": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0543": {
+    "description": "auto i18n extracted"
+  },
+  "@z0530": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0564": {
+    "description": "auto i18n extracted"
+  },
+  "@z0552": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0544": {
+    "description": "auto i18n extracted"
+  },
+  "@z0025": {
+    "description": "auto i18n extracted"
+  },
+  "@z0554": {
+    "description": "auto i18n extracted"
+  },
+  "@z0603": {
+    "description": "auto i18n extracted"
+  },
+  "@z0555": {
+    "description": "auto i18n extracted"
+  },
+  "@z0565": {
+    "description": "auto i18n extracted"
+  },
+  "@z0592": {
+    "description": "auto i18n extracted"
+  },
+  "@z0550": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0549": {
+    "description": "auto i18n extracted"
+  },
+  "@z0557": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0525": {
+    "description": "auto i18n extracted"
+  },
+  "@z0573": {
+    "description": "auto i18n extracted"
+  },
+  "@z0567": {
+    "description": "auto i18n extracted"
+  },
+  "@z0585": {
+    "description": "auto i18n extracted"
+  },
+  "@z0583": {
+    "description": "auto i18n extracted"
+  },
+  "@z0556": {
+    "description": "auto i18n extracted"
+  },
+  "@z0593": {
+    "description": "auto i18n extracted"
+  },
+  "@z0566": {
+    "description": "auto i18n extracted"
+  },
+  "@z0561": {
+    "description": "auto i18n extracted"
+  },
+  "@z0596": {
+    "description": "auto i18n extracted"
+  },
+  "@z0026": {
+    "description": "auto i18n extracted"
+  },
+  "@z0541": {
+    "description": "auto i18n extracted"
+  },
+  "@z0534": {
+    "description": "auto i18n extracted"
+  },
+  "@z0529": {
+    "description": "auto i18n extracted"
+  },
+  "@z0526": {
+    "description": "auto i18n extracted"
+  },
+  "@z0542": {
+    "description": "auto i18n extracted"
+  },
+  "@z0024": {
+    "description": "auto i18n extracted"
+  },
+  "@z0546": {
+    "description": "auto i18n extracted"
+  },
+  "@z0545": {
+    "description": "auto i18n extracted"
+  },
+  "@z0553": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0575": {
+    "description": "auto i18n extracted"
+  },
+  "@z0568": {
+    "description": "auto i18n extracted"
+  },
+  "@z0563": {
+    "description": "auto i18n extracted"
+  },
+  "@z0588": {
+    "description": "auto i18n extracted"
+  },
+  "@z0586": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0587": {
+    "description": "auto i18n extracted"
+  },
+  "@z0581": {
+    "description": "auto i18n extracted"
+  },
+  "@z0023": {
+    "description": "auto i18n extracted"
+  },
+  "@z0605": {
+    "description": "auto i18n extracted"
+  },
+  "@z0584": {
+    "description": "auto i18n extracted"
+  },
+  "@z0600": {
+    "description": "auto i18n extracted"
+  },
+  "@z0591": {
+    "description": "auto i18n extracted"
+  },
+  "@z0590": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0022": {
+    "description": "auto i18n extracted"
+  },
+  "@z0580": {
+    "description": "auto i18n extracted"
+  },
+  "@z0578": {
+    "description": "auto i18n extracted"
+  },
+  "@z0572": {
+    "description": "auto i18n extracted"
+  },
+  "@z0574": {
+    "description": "auto i18n extracted"
+  },
+  "@z0570": {
+    "description": "auto i18n extracted"
+  },
+  "@z0576": {
+    "description": "auto i18n extracted"
+  },
+  "@z0571": {
+    "description": "auto i18n extracted"
+  },
+  "@z0539": {
+    "description": "auto i18n extracted"
+  },
+  "@z0536": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0538": {
+    "description": "auto i18n extracted"
+  },
+  "@z0535": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0547": {
+    "description": "auto i18n extracted"
+  },
+  "@z0577": {
+    "description": "auto i18n extracted"
+  },
+  "@z0569": {
+    "description": "auto i18n extracted"
+  },
+  "@z0540": {
+    "description": "auto i18n extracted"
+  },
+  "@z0608": {
+    "description": "auto i18n extracted"
+  },
+  "@z0528": {
+    "description": "auto i18n extracted"
+  },
+  "@z0533": {
+    "description": "auto i18n extracted"
+  },
+  "@z0532": {
+    "description": "auto i18n extracted"
+  },
+  "@z0610": {
+    "description": "auto i18n extracted"
+  },
+  "@z0015": {
+    "description": "auto i18n extracted"
+  },
+  "@z0537": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0527": {
+    "description": "auto i18n extracted"
+  },
+  "@z0609": {
+    "description": "auto i18n extracted"
+  },
+  "@z0589": {
+    "description": "auto i18n extracted"
+  },
+  "@z0604": {
+    "description": "auto i18n extracted"
+  },
+  "@z0558": {
+    "description": "auto i18n extracted"
+  },
+  "@z0560": {
+    "description": "auto i18n extracted"
+  },
+  "@z0531": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0559": {
+    "description": "auto i18n extracted"
+  },
+  "@z0548": {
+    "description": "auto i18n extracted"
+  },
+  "@z0602": {
+    "description": "auto i18n extracted"
+  },
+  "@z0597": {
+    "description": "auto i18n extracted"
+  },
+  "@z0890": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0891": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0889": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0886": {
+    "description": "auto i18n extracted"
+  },
+  "@z0884": {
+    "description": "auto i18n extracted"
+  },
+  "@z0883": {
+    "description": "auto i18n extracted"
+  },
+  "@z0885": {
+    "description": "auto i18n extracted"
+  },
+  "@z0892": {
+    "description": "auto i18n extracted"
+  },
+  "@z0004": {
+    "description": "auto i18n extracted"
+  },
+  "@z0896": {
+    "description": "auto i18n extracted"
+  },
+  "@z0888": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0893": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0897": {
+    "description": "auto i18n extracted"
+  },
+  "@z0894": {
+    "description": "auto i18n extracted"
+  },
+  "@z0887": {
+    "description": "auto i18n extracted"
+  },
+  "@z0895": {
+    "description": "auto i18n extracted"
+  },
+  "@z0663": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0654": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0655": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0659": {
+    "description": "auto i18n extracted"
+  },
+  "@z0662": {
+    "description": "auto i18n extracted"
+  },
+  "@z0646": {
+    "description": "auto i18n extracted"
+  },
+  "@z0651": {
+    "description": "auto i18n extracted"
+  },
+  "@z0648": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0652": {
+    "description": "auto i18n extracted"
+  },
+  "@z0660": {
+    "description": "auto i18n extracted"
+  },
+  "@z0645": {
+    "description": "auto i18n extracted"
+  },
+  "@z0656": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0661": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0647": {
+    "description": "auto i18n extracted"
+  },
+  "@z0649": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0658": {
+    "description": "auto i18n extracted"
+  },
+  "@z0653": {
+    "description": "auto i18n extracted"
+  },
+  "@z0657": {
+    "description": "auto i18n extracted"
+  },
+  "@z0650": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0666": {
+    "description": "auto i18n extracted"
+  },
+  "@z0029": {
+    "description": "auto i18n extracted"
+  },
+  "@z0668": {
+    "description": "auto i18n extracted"
+  },
+  "@z0671": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0667": {
+    "description": "auto i18n extracted"
+  },
+  "@z0669": {
+    "description": "auto i18n extracted"
+  },
+  "@z0672": {
+    "description": "auto i18n extracted"
+  },
+  "@z0670": {
+    "description": "auto i18n extracted"
+  },
+  "@z0635": {
+    "description": "auto i18n extracted"
+  },
+  "@z0634": {
+    "description": "auto i18n extracted"
+  },
+  "@z0028": {
+    "description": "auto i18n extracted"
+  },
+  "@z0632": {
+    "description": "auto i18n extracted"
+  },
+  "@z0633": {
+    "description": "auto i18n extracted"
+  },
+  "@z0629": {
+    "description": "auto i18n extracted"
+  },
+  "@z0644": {
+    "description": "auto i18n extracted"
+  },
+  "@z0643": {
+    "description": "auto i18n extracted"
+  },
+  "@z0638": {
+    "description": "auto i18n extracted"
+  },
+  "@z0639": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0627": {
+    "description": "auto i18n extracted"
+  },
+  "@z0628": {
+    "description": "auto i18n extracted"
+  },
+  "@z0640": {
+    "description": "auto i18n extracted"
+  },
+  "@z0636": {
+    "description": "auto i18n extracted"
+  },
+  "@z0630": {
+    "description": "auto i18n extracted"
+  },
+  "@z0631": {
+    "description": "auto i18n extracted"
+  },
+  "@z0641": {
+    "description": "auto i18n extracted"
+  },
+  "@z0642": {
+    "description": "auto i18n extracted"
+  },
+  "@z0637": {
+    "description": "auto i18n extracted"
+  },
+  "@z0772": {
+    "description": "auto i18n extracted"
+  },
+  "@z0774": {
+    "description": "auto i18n extracted"
+  },
+  "@z0773": {
+    "description": "auto i18n extracted"
+  },
+  "@z0010": {
+    "description": "auto i18n extracted"
+  },
+  "@z0771": {
+    "description": "auto i18n extracted"
+  },
+  "@z0775": {
+    "description": "auto i18n extracted"
+  },
+  "@z0722": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0732": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0734": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0727": {
+    "description": "auto i18n extracted"
+  },
+  "@z0709": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0741": {
+    "description": "auto i18n extracted"
+  },
+  "@z0712": {
+    "description": "auto i18n extracted"
+  },
+  "@z0713": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0728": {
+    "description": "auto i18n extracted"
+  },
+  "@z0733": {
+    "description": "auto i18n extracted"
+  },
+  "@z0030": {
+    "description": "auto i18n extracted"
+  },
+  "@z0719": {
+    "description": "auto i18n extracted"
+  },
+  "@z0716": {
+    "description": "auto i18n extracted"
+  },
+  "@z0737": {
+    "description": "auto i18n extracted"
+  },
+  "@z0742": {
+    "description": "auto i18n extracted"
+  },
+  "@z0740": {
+    "description": "auto i18n extracted"
+  },
+  "@z0738": {
+    "description": "auto i18n extracted"
+  },
+  "@z0708": {
+    "description": "auto i18n extracted"
+  },
+  "@z0711": {
+    "description": "auto i18n extracted"
+  },
+  "@z0721": {
+    "description": "auto i18n extracted"
+  },
+  "@z0735": {
+    "description": "auto i18n extracted"
+  },
+  "@z0720": {
+    "description": "auto i18n extracted"
+  },
+  "@z0718": {
+    "description": "auto i18n extracted"
+  },
+  "@z0717": {
+    "description": "auto i18n extracted"
+  },
+  "@z0724": {
+    "description": "auto i18n extracted"
+  },
+  "@z0739": {
+    "description": "auto i18n extracted"
+  },
+  "@z0707": {
+    "description": "auto i18n extracted"
+  },
+  "@z0736": {
+    "description": "auto i18n extracted"
+  },
+  "@z0729": {
+    "description": "auto i18n extracted"
+  },
+  "@z0725": {
+    "description": "auto i18n extracted"
+  },
+  "@z0743": {
+    "description": "auto i18n extracted"
+  },
+  "@z0723": {
+    "description": "auto i18n extracted"
+  },
+  "@z0731": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0726": {
+    "description": "auto i18n extracted"
+  },
+  "@z0730": {
+    "description": "auto i18n extracted"
+  },
+  "@z0031": {
+    "description": "auto i18n extracted"
+  },
+  "@z0715": {
+    "description": "auto i18n extracted"
+  },
+  "@z0714": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0710": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0744": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0675": {
+    "description": "auto i18n extracted"
+  },
+  "@z0696": {
+    "description": "auto i18n extracted"
+  },
+  "@z0687": {
+    "description": "auto i18n extracted"
+  },
+  "@z0695": {
+    "description": "auto i18n extracted"
+  },
+  "@z0679": {
+    "description": "auto i18n extracted"
+  },
+  "@z0682": {
+    "description": "auto i18n extracted"
+  },
+  "@z0681": {
+    "description": "auto i18n extracted"
+  },
+  "@z0690": {
+    "description": "auto i18n extracted"
+  },
+  "@z0700": {
+    "description": "auto i18n extracted"
+  },
+  "@z0678": {
+    "description": "auto i18n extracted"
+  },
+  "@z0685": {
+    "description": "auto i18n extracted"
+  },
+  "@z0691": {
+    "description": "auto i18n extracted"
+  },
+  "@z0697": {
+    "description": "auto i18n extracted"
+  },
+  "@z0692": {
+    "description": "auto i18n extracted"
+  },
+  "@z0680": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0689": {
+    "description": "auto i18n extracted"
+  },
+  "@z0683": {
+    "description": "auto i18n extracted"
+  },
+  "@z0686": {
+    "description": "auto i18n extracted"
+  },
+  "@z0693": {
+    "description": "auto i18n extracted"
+  },
+  "@z0676": {
+    "description": "auto i18n extracted"
+  },
+  "@z0688": {
+    "description": "auto i18n extracted"
+  },
+  "@z0699": {
+    "description": "auto i18n extracted"
+  },
+  "@z0674": {
+    "description": "auto i18n extracted"
+  },
+  "@z0684": {
+    "description": "auto i18n extracted"
+  },
+  "@z0694": {
+    "description": "auto i18n extracted"
+  },
+  "@z0698": {
+    "description": "auto i18n extracted"
+  },
+  "@z0677": {
+    "description": "auto i18n extracted"
+  },
+  "@z0673": {
+    "description": "auto i18n extracted"
+  },
+  "@z0875": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      },
+      "p4": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0879": {
+    "description": "auto i18n extracted"
+  },
+  "@z0876": {
+    "description": "auto i18n extracted"
+  },
+  "@z0874": {
+    "description": "auto i18n extracted"
+  },
+  "@z0877": {
+    "description": "auto i18n extracted"
+  },
+  "@z0005": {
+    "description": "auto i18n extracted"
+  },
+  "@z0878": {
+    "description": "auto i18n extracted"
+  },
+  "@z0873": {
+    "description": "auto i18n extracted"
+  },
+  "@z0505": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0506": {
+    "description": "auto i18n extracted"
+  },
+  "@z0503": {
+    "description": "auto i18n extracted"
+  },
+  "@z0504": {
+    "description": "auto i18n extracted"
+  },
+  "@z0511": {
+    "description": "auto i18n extracted"
+  },
+  "@z0508": {
+    "description": "auto i18n extracted"
+  },
+  "@z0510": {
+    "description": "auto i18n extracted"
+  },
+  "@z0509": {
+    "description": "auto i18n extracted"
+  },
+  "@z0507": {
+    "description": "auto i18n extracted"
+  },
+  "@z0470": {
+    "description": "auto i18n extracted"
+  },
+  "@z0491": {
+    "description": "auto i18n extracted"
+  },
+  "@z0477": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0471": {
+    "description": "auto i18n extracted"
+  },
+  "@z0481": {
+    "description": "auto i18n extracted"
+  },
+  "@z0474": {
+    "description": "auto i18n extracted"
+  },
+  "@z0500": {
+    "description": "auto i18n extracted"
+  },
+  "@z0484": {
+    "description": "auto i18n extracted"
+  },
+  "@z0465": {
+    "description": "auto i18n extracted"
+  },
+  "@z0466": {
+    "description": "auto i18n extracted"
+  },
+  "@z0492": {
+    "description": "auto i18n extracted"
+  },
+  "@z0499": {
+    "description": "auto i18n extracted"
+  },
+  "@z0480": {
+    "description": "auto i18n extracted"
+  },
+  "@z0482": {
+    "description": "auto i18n extracted"
+  },
+  "@z0487": {
+    "description": "auto i18n extracted"
+  },
+  "@z0496": {
+    "description": "auto i18n extracted"
+  },
+  "@z0493": {
+    "description": "auto i18n extracted"
+  },
+  "@z0475": {
+    "description": "auto i18n extracted"
+  },
+  "@z0502": {
+    "description": "auto i18n extracted"
+  },
+  "@z0498": {
+    "description": "auto i18n extracted"
+  },
+  "@z0495": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0467": {
+    "description": "auto i18n extracted"
+  },
+  "@z0472": {
+    "description": "auto i18n extracted"
+  },
+  "@z0476": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@z0469": {
+    "description": "auto i18n extracted"
+  },
+  "@z0479": {
+    "description": "auto i18n extracted"
+  },
+  "@z0501": {
+    "description": "auto i18n extracted"
+  },
+  "@z0478": {
+    "description": "auto i18n extracted"
+  },
+  "@z0489": {
+    "description": "auto i18n extracted"
+  },
+  "@z0468": {
+    "description": "auto i18n extracted"
+  },
+  "@z0485": {
+    "description": "auto i18n extracted"
+  },
+  "@z0490": {
+    "description": "auto i18n extracted"
+  },
+  "@z0488": {
+    "description": "auto i18n extracted"
+  },
+  "@z0021": {
+    "description": "auto i18n extracted"
+  },
+  "@z0473": {
+    "description": "auto i18n extracted"
+  },
+  "@z0497": {
+    "description": "auto i18n extracted"
+  },
+  "@z0494": {
+    "description": "auto i18n extracted"
+  },
+  "@z0483": {
+    "description": "auto i18n extracted"
+  },
+  "@z0486": {
+    "description": "auto i18n extracted"
+  },
+  "@z0303": {
+    "description": "auto i18n extracted"
+  },
+  "@z0014": {
+    "description": "auto i18n extracted"
+  },
+  "@z0304": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0305": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0306": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0307": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0308": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0309": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0310": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0311": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0312": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0313": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0314": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0315": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0316": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0317": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0318": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0319": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0320": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0333": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      },
+      "p4": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0334": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0335": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0336": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0337": {
+    "description": "auto i18n extracted"
+  },
+  "@z0338": {
+    "description": "auto i18n extracted"
+  },
+  "@z0339": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0340": {
+    "description": "auto i18n extracted"
+  },
+  "@z0341": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0006": {
+    "description": "auto i18n extracted"
+  },
+  "@z0007": {
+    "description": "auto i18n extracted"
+  },
+  "@z0342": {
+    "description": "auto i18n extracted"
+  },
+  "@z0343": {
+    "description": "auto i18n extracted"
+  },
+  "@z0344": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0345": {
+    "description": "auto i18n extracted"
+  },
+  "@z0346": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0347": {
+    "description": "auto i18n extracted"
+  },
+  "@z0348": {
+    "description": "auto i18n extracted"
+  },
+  "@z0349": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0350": {
+    "description": "auto i18n extracted"
+  },
+  "@z0351": {
+    "description": "auto i18n extracted"
+  },
+  "@z0352": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0353": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0354": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0355": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0356": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0357": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0358": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0359": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0360": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0361": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0362": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0008": {
+    "description": "auto i18n extracted"
+  },
+  "@z0009": {
+    "description": "auto i18n extracted"
+  },
+  "@z0016": {
+    "description": "auto i18n extracted"
+  },
+  "@z0017": {
+    "description": "auto i18n extracted"
+  },
+  "@z0018": {
+    "description": "auto i18n extracted"
+  },
+  "@z0019": {
+    "description": "auto i18n extracted"
+  },
+  "@z0363": {
+    "description": "auto i18n extracted"
+  },
+  "@z0364": {
+    "description": "auto i18n extracted"
+  },
+  "@z0365": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0366": {
+    "description": "auto i18n extracted"
+  },
+  "@z0367": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0368": {
+    "description": "auto i18n extracted"
+  },
+  "@z0369": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0370": {
+    "description": "auto i18n extracted"
+  },
+  "@z0371": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0372": {
+    "description": "auto i18n extracted"
+  },
+  "@z0373": {
+    "description": "auto i18n extracted"
+  },
+  "@z0374": {
+    "description": "auto i18n extracted"
+  },
+  "@z0375": {
+    "description": "auto i18n extracted"
+  },
+  "@z0376": {
+    "description": "auto i18n extracted"
+  },
+  "@z0377": {
+    "description": "auto i18n extracted"
+  },
+  "@z0378": {
+    "description": "auto i18n extracted"
+  },
+  "@z0379": {
+    "description": "auto i18n extracted"
+  },
+  "@z0380": {
+    "description": "auto i18n extracted"
+  },
+  "@z0381": {
+    "description": "auto i18n extracted"
+  },
+  "@z0382": {
+    "description": "auto i18n extracted"
+  },
+  "@z0383": {
+    "description": "auto i18n extracted"
+  },
+  "@z0384": {
+    "description": "auto i18n extracted"
+  },
+  "@z0385": {
+    "description": "auto i18n extracted"
+  },
+  "@z0386": {
+    "description": "auto i18n extracted"
+  },
+  "@z0387": {
+    "description": "auto i18n extracted"
+  },
+  "@z0388": {
+    "description": "auto i18n extracted"
+  },
+  "@z0389": {
+    "description": "auto i18n extracted"
+  },
+  "@z0390": {
+    "description": "auto i18n extracted"
+  },
+  "@z0391": {
+    "description": "auto i18n extracted"
+  },
+  "@z0392": {
+    "description": "auto i18n extracted"
+  },
+  "@z0393": {
+    "description": "auto i18n extracted"
+  },
+  "@z0394": {
+    "description": "auto i18n extracted"
+  },
+  "@z0395": {
+    "description": "auto i18n extracted"
+  },
+  "@z0396": {
+    "description": "auto i18n extracted"
+  },
+  "@z0397": {
+    "description": "auto i18n extracted"
+  },
+  "@z0398": {
+    "description": "auto i18n extracted"
+  },
+  "@z0399": {
+    "description": "auto i18n extracted"
+  },
+  "@z0400": {
+    "description": "auto i18n extracted"
+  },
+  "@z0401": {
+    "description": "auto i18n extracted"
+  },
+  "@z0402": {
+    "description": "auto i18n extracted"
+  },
+  "@z0403": {
+    "description": "auto i18n extracted"
+  },
+  "@z0404": {
+    "description": "auto i18n extracted"
+  },
+  "@z0405": {
+    "description": "auto i18n extracted"
+  },
+  "@z0406": {
+    "description": "auto i18n extracted"
+  },
+  "@z0407": {
+    "description": "auto i18n extracted"
+  },
+  "@z0408": {
+    "description": "auto i18n extracted"
+  },
+  "@z0409": {
+    "description": "auto i18n extracted"
+  },
+  "@z0410": {
+    "description": "auto i18n extracted"
+  },
+  "@z0411": {
+    "description": "auto i18n extracted"
+  },
+  "@z0412": {
+    "description": "auto i18n extracted"
+  },
+  "@z0413": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0414": {
+    "description": "auto i18n extracted"
+  },
+  "@z0415": {
+    "description": "auto i18n extracted"
+  },
+  "@z0020": {
+    "description": "auto i18n extracted"
+  },
+  "@z0416": {
+    "description": "auto i18n extracted"
+  },
+  "@z0417": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0418": {
+    "description": "auto i18n extracted"
+  },
+  "@z0419": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0420": {
+    "description": "auto i18n extracted"
+  },
+  "@z0421": {
+    "description": "auto i18n extracted"
+  },
+  "@z0422": {
+    "description": "auto i18n extracted"
+  },
+  "@z0423": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0424": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0425": {
+    "description": "auto i18n extracted"
+  },
+  "@z0426": {
+    "description": "auto i18n extracted"
+  },
+  "@z0427": {
+    "description": "auto i18n extracted"
+  },
+  "@z0428": {
+    "description": "auto i18n extracted"
+  },
+  "@z0429": {
+    "description": "auto i18n extracted"
+  },
+  "@z0430": {
+    "description": "auto i18n extracted"
+  },
+  "@z0431": {
+    "description": "auto i18n extracted"
+  },
+  "@z0432": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0433": {
+    "description": "auto i18n extracted"
+  },
+  "@z0434": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0435": {
+    "description": "auto i18n extracted"
+  },
+  "@z0436": {
+    "description": "auto i18n extracted"
+  },
+  "@z0437": {
+    "description": "auto i18n extracted"
+  },
+  "@z0438": {
+    "description": "auto i18n extracted"
+  },
+  "@z0439": {
+    "description": "auto i18n extracted"
+  },
+  "@z0440": {
+    "description": "auto i18n extracted"
+  },
+  "@z0441": {
+    "description": "auto i18n extracted"
+  },
+  "@z0442": {
+    "description": "auto i18n extracted"
+  },
+  "@z0443": {
+    "description": "auto i18n extracted"
+  },
+  "@z0444": {
+    "description": "auto i18n extracted"
+  },
+  "@z0445": {
+    "description": "auto i18n extracted"
+  },
+  "@z0446": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0447": {
+    "description": "auto i18n extracted"
+  },
+  "@z0448": {
+    "description": "auto i18n extracted"
+  },
+  "@z0449": {
+    "description": "auto i18n extracted"
+  },
+  "@z0450": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0451": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0452": {
+    "description": "auto i18n extracted"
+  },
+  "@z0453": {
+    "description": "auto i18n extracted"
+  },
+  "@z0454": {
+    "description": "auto i18n extracted"
+  },
+  "@z0455": {
+    "description": "auto i18n extracted"
+  },
+  "@z0456": {
+    "description": "auto i18n extracted"
+  },
+  "@z0457": {
+    "description": "auto i18n extracted"
+  },
+  "@z0458": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0027": {
+    "description": "auto i18n extracted"
+  },
+  "@z0612": {
+    "description": "auto i18n extracted"
+  },
+  "@z0613": {
+    "description": "auto i18n extracted"
+  },
+  "@z0614": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0615": {
+    "description": "auto i18n extracted"
+  },
+  "@z0616": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0617": {
+    "description": "auto i18n extracted"
+  },
+  "@z0618": {
+    "description": "auto i18n extracted"
+  },
+  "@z0619": {
+    "description": "auto i18n extracted"
+  },
+  "@z0620": {
+    "description": "auto i18n extracted"
+  },
+  "@z0621": {
+    "description": "auto i18n extracted"
+  },
+  "@z0622": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0623": {
+    "description": "auto i18n extracted"
+  },
+  "@z0624": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0512": {
+    "description": "auto i18n extracted"
+  },
+  "@z0513": {
+    "description": "auto i18n extracted"
+  },
+  "@z0514": {
+    "description": "auto i18n extracted"
+  },
+  "@z0515": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0516": {
+    "description": "auto i18n extracted"
+  },
+  "@z0517": {
+    "description": "auto i18n extracted"
+  },
+  "@z0518": {
+    "description": "auto i18n extracted"
+  },
+  "@z0519": {
+    "description": "auto i18n extracted"
+  },
+  "@z0859": {
+    "description": "auto i18n extracted"
+  },
+  "@z0860": {
+    "description": "auto i18n extracted"
+  },
+  "@z0861": {
+    "description": "auto i18n extracted"
+  },
+  "@z0862": {
+    "description": "auto i18n extracted"
+  },
+  "@z0863": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0864": {
+    "description": "auto i18n extracted"
+  },
+  "@z0865": {
+    "description": "auto i18n extracted"
+  },
+  "@z0866": {
+    "description": "auto i18n extracted"
+  },
+  "@z0867": {
+    "description": "auto i18n extracted"
+  },
+  "@z0868": {
+    "description": "auto i18n extracted"
+  },
+  "@z0869": {
+    "description": "auto i18n extracted"
+  },
+  "@z0870": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0871": {
+    "description": "auto i18n extracted"
+  },
+  "@z0872": {
+    "description": "auto i18n extracted"
+  },
+  "@z0052": {
+    "description": "auto i18n extracted"
+  },
+  "@z0053": {
+    "description": "auto i18n extracted"
+  },
+  "@z0054": {
+    "description": "auto i18n extracted"
+  },
+  "@z0055": {
+    "description": "auto i18n extracted"
+  },
+  "@z0056": {
+    "description": "auto i18n extracted"
+  },
+  "@z0057": {
+    "description": "auto i18n extracted"
+  },
+  "@z0058": {
+    "description": "auto i18n extracted"
+  },
+  "@z0059": {
+    "description": "auto i18n extracted"
+  },
+  "@z0060": {
+    "description": "auto i18n extracted"
+  },
+  "@z0061": {
+    "description": "auto i18n extracted"
+  },
+  "@z0062": {
+    "description": "auto i18n extracted"
+  },
+  "@z0063": {
+    "description": "auto i18n extracted"
+  },
+  "@z0064": {
+    "description": "auto i18n extracted"
+  },
+  "@z0065": {
+    "description": "auto i18n extracted"
+  },
+  "@z0066": {
+    "description": "auto i18n extracted"
+  },
+  "@z0067": {
+    "description": "auto i18n extracted"
+  },
+  "@z0068": {
+    "description": "auto i18n extracted"
+  },
+  "@z0069": {
+    "description": "auto i18n extracted"
+  },
+  "@z0070": {
+    "description": "auto i18n extracted"
+  },
+  "@z0071": {
+    "description": "auto i18n extracted"
+  },
+  "@z0072": {
+    "description": "auto i18n extracted"
+  },
+  "@z0073": {
+    "description": "auto i18n extracted"
+  },
+  "@z0074": {
+    "description": "auto i18n extracted"
+  },
+  "@z0075": {
+    "description": "auto i18n extracted"
+  },
+  "@z0076": {
+    "description": "auto i18n extracted"
+  },
+  "@z0077": {
+    "description": "auto i18n extracted"
+  },
+  "@z0078": {
+    "description": "auto i18n extracted"
+  },
+  "@z0079": {
+    "description": "auto i18n extracted"
+  },
+  "@z0080": {
+    "description": "auto i18n extracted"
+  },
+  "@z0081": {
+    "description": "auto i18n extracted"
+  },
+  "@z0082": {
+    "description": "auto i18n extracted"
+  },
+  "@z0083": {
+    "description": "auto i18n extracted"
+  },
+  "@z0011": {
+    "description": "auto i18n extracted"
+  },
+  "@z0084": {
+    "description": "auto i18n extracted"
+  },
+  "@z0085": {
+    "description": "auto i18n extracted"
+  },
+  "@z0086": {
+    "description": "auto i18n extracted"
+  },
+  "@z0087": {
+    "description": "auto i18n extracted"
+  },
+  "@z0088": {
+    "description": "auto i18n extracted"
+  },
+  "@z0089": {
+    "description": "auto i18n extracted"
+  },
+  "@z0090": {
+    "description": "auto i18n extracted"
+  },
+  "@z0091": {
+    "description": "auto i18n extracted"
+  },
+  "@z0092": {
+    "description": "auto i18n extracted"
+  },
+  "@z0093": {
+    "description": "auto i18n extracted"
+  },
+  "@z0094": {
+    "description": "auto i18n extracted"
+  },
+  "@z0095": {
+    "description": "auto i18n extracted"
+  },
+  "@z0096": {
+    "description": "auto i18n extracted"
+  },
+  "@z0097": {
+    "description": "auto i18n extracted"
+  },
+  "@z0098": {
+    "description": "auto i18n extracted"
+  },
+  "@z0099": {
+    "description": "auto i18n extracted"
+  },
+  "@z0100": {
+    "description": "auto i18n extracted"
+  },
+  "@z0101": {
+    "description": "auto i18n extracted"
+  },
+  "@z0102": {
+    "description": "auto i18n extracted"
+  },
+  "@z0103": {
+    "description": "auto i18n extracted"
+  },
+  "@z0104": {
+    "description": "auto i18n extracted"
+  },
+  "@z0105": {
+    "description": "auto i18n extracted"
+  },
+  "@z0106": {
+    "description": "auto i18n extracted"
+  },
+  "@z0107": {
+    "description": "auto i18n extracted"
+  },
+  "@z0108": {
+    "description": "auto i18n extracted"
+  },
+  "@z0109": {
+    "description": "auto i18n extracted"
+  },
+  "@z0110": {
+    "description": "auto i18n extracted"
+  },
+  "@z0012": {
+    "description": "auto i18n extracted"
+  },
+  "@z0111": {
+    "description": "auto i18n extracted"
+  },
+  "@z0112": {
+    "description": "auto i18n extracted"
+  },
+  "@z0113": {
+    "description": "auto i18n extracted"
+  },
+  "@z0114": {
+    "description": "auto i18n extracted"
+  },
+  "@z0115": {
+    "description": "auto i18n extracted"
+  },
+  "@z0116": {
+    "description": "auto i18n extracted"
+  },
+  "@z0117": {
+    "description": "auto i18n extracted"
+  },
+  "@z0118": {
+    "description": "auto i18n extracted"
+  },
+  "@z0119": {
+    "description": "auto i18n extracted"
+  },
+  "@z0120": {
+    "description": "auto i18n extracted"
+  },
+  "@z0121": {
+    "description": "auto i18n extracted"
+  },
+  "@z0122": {
+    "description": "auto i18n extracted"
+  },
+  "@z0123": {
+    "description": "auto i18n extracted"
+  },
+  "@z0124": {
+    "description": "auto i18n extracted"
+  },
+  "@z0125": {
+    "description": "auto i18n extracted"
+  },
+  "@z0126": {
+    "description": "auto i18n extracted"
+  },
+  "@z0127": {
+    "description": "auto i18n extracted"
+  },
+  "@z0128": {
+    "description": "auto i18n extracted"
+  },
+  "@z0129": {
+    "description": "auto i18n extracted"
+  },
+  "@z0130": {
+    "description": "auto i18n extracted"
+  },
+  "@z0131": {
+    "description": "auto i18n extracted"
+  },
+  "@z0132": {
+    "description": "auto i18n extracted"
+  },
+  "@z0133": {
+    "description": "auto i18n extracted"
+  },
+  "@z0134": {
+    "description": "auto i18n extracted"
+  },
+  "@z0135": {
+    "description": "auto i18n extracted"
+  },
+  "@z0136": {
+    "description": "auto i18n extracted"
+  },
+  "@z0137": {
+    "description": "auto i18n extracted"
+  },
+  "@z0138": {
+    "description": "auto i18n extracted"
+  },
+  "@z0139": {
+    "description": "auto i18n extracted"
+  },
+  "@z0140": {
+    "description": "auto i18n extracted"
+  },
+  "@z0141": {
+    "description": "auto i18n extracted"
+  },
+  "@z0142": {
+    "description": "auto i18n extracted"
+  },
+  "@z0143": {
+    "description": "auto i18n extracted"
+  },
+  "@z0144": {
+    "description": "auto i18n extracted"
+  },
+  "@z0145": {
+    "description": "auto i18n extracted"
+  },
+  "@z0146": {
+    "description": "auto i18n extracted"
+  },
+  "@z0147": {
+    "description": "auto i18n extracted"
+  },
+  "@z0148": {
+    "description": "auto i18n extracted"
+  },
+  "@z0013": {
+    "description": "auto i18n extracted"
+  },
+  "@z0149": {
+    "description": "auto i18n extracted"
+  },
+  "@z0150": {
+    "description": "auto i18n extracted"
+  },
+  "@z0151": {
+    "description": "auto i18n extracted"
+  },
+  "@z0152": {
+    "description": "auto i18n extracted"
+  },
+  "@z0153": {
+    "description": "auto i18n extracted"
+  },
+  "@z0154": {
+    "description": "auto i18n extracted"
+  },
+  "@z0155": {
+    "description": "auto i18n extracted"
+  },
+  "@z0156": {
+    "description": "auto i18n extracted"
+  },
+  "@z0157": {
+    "description": "auto i18n extracted"
+  },
+  "@z0158": {
+    "description": "auto i18n extracted"
+  },
+  "@z0159": {
+    "description": "auto i18n extracted"
+  },
+  "@z0160": {
+    "description": "auto i18n extracted"
+  },
+  "@z0161": {
+    "description": "auto i18n extracted"
+  },
+  "@z0162": {
+    "description": "auto i18n extracted"
+  },
+  "@z0163": {
+    "description": "auto i18n extracted"
+  },
+  "@z0164": {
+    "description": "auto i18n extracted"
+  },
+  "@z0165": {
+    "description": "auto i18n extracted"
+  },
+  "@z0166": {
+    "description": "auto i18n extracted"
+  },
+  "@z0167": {
+    "description": "auto i18n extracted"
+  },
+  "@z0168": {
+    "description": "auto i18n extracted"
+  },
+  "@z0169": {
+    "description": "auto i18n extracted"
+  },
+  "@z0170": {
+    "description": "auto i18n extracted"
+  },
+  "@z0171": {
+    "description": "auto i18n extracted"
+  },
+  "@z0172": {
+    "description": "auto i18n extracted"
+  },
+  "@z0173": {
+    "description": "auto i18n extracted"
+  },
+  "@z0174": {
+    "description": "auto i18n extracted"
+  },
+  "@z0175": {
+    "description": "auto i18n extracted"
+  },
+  "@z0176": {
+    "description": "auto i18n extracted"
+  },
+  "@z0177": {
+    "description": "auto i18n extracted"
+  },
+  "@z0178": {
+    "description": "auto i18n extracted"
+  },
+  "@z0179": {
+    "description": "auto i18n extracted"
+  },
+  "@z0180": {
+    "description": "auto i18n extracted"
+  },
+  "@z0181": {
+    "description": "auto i18n extracted"
+  },
+  "@z0182": {
+    "description": "auto i18n extracted"
+  },
+  "@z0183": {
+    "description": "auto i18n extracted"
+  },
+  "@z0184": {
+    "description": "auto i18n extracted"
+  },
+  "@z0185": {
+    "description": "auto i18n extracted"
+  },
+  "@z0186": {
+    "description": "auto i18n extracted"
+  },
+  "@z0187": {
+    "description": "auto i18n extracted"
+  },
+  "@z0188": {
+    "description": "auto i18n extracted"
+  },
+  "@z0189": {
+    "description": "auto i18n extracted"
+  },
+  "@z0190": {
+    "description": "auto i18n extracted"
+  },
+  "@z0191": {
+    "description": "auto i18n extracted"
+  },
+  "@z0192": {
+    "description": "auto i18n extracted"
+  },
+  "@z0193": {
+    "description": "auto i18n extracted"
+  },
+  "@z0194": {
+    "description": "auto i18n extracted"
+  },
+  "@z0195": {
+    "description": "auto i18n extracted"
+  },
+  "@z0196": {
+    "description": "auto i18n extracted"
+  },
+  "@z0197": {
+    "description": "auto i18n extracted"
+  },
+  "@z0198": {
+    "description": "auto i18n extracted"
+  },
+  "@z0199": {
+    "description": "auto i18n extracted"
+  },
+  "@z0200": {
+    "description": "auto i18n extracted"
+  },
+  "@z0201": {
+    "description": "auto i18n extracted"
+  },
+  "@z0202": {
+    "description": "auto i18n extracted"
+  },
+  "@z0203": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0204": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0205": {
+    "description": "auto i18n extracted"
+  },
+  "@z0206": {
+    "description": "auto i18n extracted"
+  },
+  "@z0207": {
+    "description": "auto i18n extracted"
+  },
+  "@z0208": {
+    "description": "auto i18n extracted"
+  },
+  "@z0209": {
+    "description": "auto i18n extracted"
+  },
+  "@z0210": {
+    "description": "auto i18n extracted"
+  },
+  "@z0211": {
+    "description": "auto i18n extracted"
+  },
+  "@z0212": {
+    "description": "auto i18n extracted"
+  },
+  "@z0213": {
+    "description": "auto i18n extracted"
+  },
+  "@z0214": {
+    "description": "auto i18n extracted"
+  },
+  "@z0215": {
+    "description": "auto i18n extracted"
+  },
+  "@z0216": {
+    "description": "auto i18n extracted"
+  },
+  "@z0217": {
+    "description": "auto i18n extracted"
+  },
+  "@z0218": {
+    "description": "auto i18n extracted"
+  },
+  "@z0219": {
+    "description": "auto i18n extracted"
+  },
+  "@z0220": {
+    "description": "auto i18n extracted"
+  },
+  "@z0221": {
+    "description": "auto i18n extracted"
+  },
+  "@z0222": {
+    "description": "auto i18n extracted"
+  },
+  "@z0223": {
+    "description": "auto i18n extracted"
+  },
+  "@z0224": {
+    "description": "auto i18n extracted"
+  },
+  "@z0225": {
+    "description": "auto i18n extracted"
+  },
+  "@z0226": {
+    "description": "auto i18n extracted"
+  },
+  "@z0227": {
+    "description": "auto i18n extracted"
+  },
+  "@z0228": {
+    "description": "auto i18n extracted"
+  },
+  "@z0229": {
+    "description": "auto i18n extracted"
+  },
+  "@z0230": {
+    "description": "auto i18n extracted"
+  },
+  "@z0231": {
+    "description": "auto i18n extracted"
+  },
+  "@z0232": {
+    "description": "auto i18n extracted"
+  },
+  "@z0233": {
+    "description": "auto i18n extracted"
+  },
+  "@z0234": {
+    "description": "auto i18n extracted"
+  },
+  "@z0235": {
+    "description": "auto i18n extracted"
+  },
+  "@z0236": {
+    "description": "auto i18n extracted"
+  },
+  "@z0237": {
+    "description": "auto i18n extracted"
+  },
+  "@z0238": {
+    "description": "auto i18n extracted"
+  },
+  "@z0239": {
+    "description": "auto i18n extracted"
+  },
+  "@z0240": {
+    "description": "auto i18n extracted"
+  },
+  "@z0241": {
+    "description": "auto i18n extracted"
+  },
+  "@z0242": {
+    "description": "auto i18n extracted"
+  },
+  "@z0243": {
+    "description": "auto i18n extracted"
+  },
+  "@z0244": {
+    "description": "auto i18n extracted"
+  },
+  "@z0245": {
+    "description": "auto i18n extracted"
+  },
+  "@z0246": {
+    "description": "auto i18n extracted"
+  },
+  "@z0247": {
+    "description": "auto i18n extracted"
+  },
+  "@z0248": {
+    "description": "auto i18n extracted"
+  },
+  "@z0249": {
+    "description": "auto i18n extracted"
+  },
+  "@z0250": {
+    "description": "auto i18n extracted"
+  },
+  "@z0251": {
+    "description": "auto i18n extracted"
+  },
+  "@z0252": {
+    "description": "auto i18n extracted"
+  },
+  "@z0253": {
+    "description": "auto i18n extracted"
+  },
+  "@z0254": {
+    "description": "auto i18n extracted"
+  },
+  "@z0255": {
+    "description": "auto i18n extracted"
+  },
+  "@z0256": {
+    "description": "auto i18n extracted"
+  },
+  "@z0257": {
+    "description": "auto i18n extracted"
+  },
+  "@z0258": {
+    "description": "auto i18n extracted"
+  },
+  "@z0259": {
+    "description": "auto i18n extracted"
+  },
+  "@z0260": {
+    "description": "auto i18n extracted"
+  },
+  "@z0261": {
+    "description": "auto i18n extracted"
+  },
+  "@z0262": {
+    "description": "auto i18n extracted"
+  },
+  "@z0263": {
+    "description": "auto i18n extracted"
+  },
+  "@z0264": {
+    "description": "auto i18n extracted"
+  },
+  "@z0265": {
+    "description": "auto i18n extracted"
+  },
+  "@z0266": {
+    "description": "auto i18n extracted"
+  },
+  "@z0267": {
+    "description": "auto i18n extracted"
+  },
+  "@z0268": {
+    "description": "auto i18n extracted"
+  },
+  "@z0269": {
+    "description": "auto i18n extracted"
+  },
+  "@z0270": {
+    "description": "auto i18n extracted"
+  },
+  "@z0271": {
+    "description": "auto i18n extracted"
+  },
+  "@z0272": {
+    "description": "auto i18n extracted"
+  },
+  "@z0273": {
+    "description": "auto i18n extracted"
+  },
+  "@z0274": {
+    "description": "auto i18n extracted"
+  },
+  "@z0275": {
+    "description": "auto i18n extracted"
+  },
+  "@z0276": {
+    "description": "auto i18n extracted"
+  },
+  "@z0277": {
+    "description": "auto i18n extracted"
+  },
+  "@z0776": {
+    "description": "auto i18n extracted"
+  },
+  "@z0777": {
+    "description": "auto i18n extracted"
+  },
+  "@z0778": {
+    "description": "auto i18n extracted"
+  },
+  "@z0779": {
+    "description": "auto i18n extracted"
+  },
+  "@z0780": {
+    "description": "auto i18n extracted"
+  },
+  "@z0781": {
+    "description": "auto i18n extracted"
+  },
+  "@z0782": {
+    "description": "auto i18n extracted"
+  },
+  "@z0783": {
+    "description": "auto i18n extracted"
+  },
+  "@z0032": {
+    "description": "auto i18n extracted"
+  },
+  "@z0784": {
+    "description": "auto i18n extracted"
+  },
+  "@z0033": {
+    "description": "auto i18n extracted"
+  },
+  "@z0785": {
+    "description": "auto i18n extracted"
+  },
+  "@z0034": {
+    "description": "auto i18n extracted"
+  },
+  "@z0786": {
+    "description": "auto i18n extracted"
+  },
+  "@z0787": {
+    "description": "auto i18n extracted"
+  },
+  "@z0788": {
+    "description": "auto i18n extracted"
+  },
+  "@z0789": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0790": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0791": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0792": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0793": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0794": {
+    "description": "auto i18n extracted"
+  },
+  "@z0795": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0796": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0797": {
+    "description": "auto i18n extracted"
+  },
+  "@z0798": {
+    "description": "auto i18n extracted"
+  },
+  "@z0799": {
+    "description": "auto i18n extracted"
+  },
+  "@z0800": {
+    "description": "auto i18n extracted"
+  },
+  "@z0801": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0802": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0803": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0804": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0805": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0806": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0807": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0808": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0809": {
+    "description": "auto i18n extracted"
+  },
+  "@z0810": {
+    "description": "auto i18n extracted"
+  },
+  "@z0811": {
+    "description": "auto i18n extracted"
+  },
+  "@z0812": {
+    "description": "auto i18n extracted"
+  },
+  "@z0813": {
+    "description": "auto i18n extracted"
+  },
+  "@z0814": {
+    "description": "auto i18n extracted"
+  },
+  "@z0815": {
+    "description": "auto i18n extracted"
+  },
+  "@z0816": {
+    "description": "auto i18n extracted"
+  },
+  "@z0817": {
+    "description": "auto i18n extracted"
+  },
+  "@z0818": {
+    "description": "auto i18n extracted"
+  },
+  "@z0819": {
+    "description": "auto i18n extracted"
+  },
+  "@z0820": {
+    "description": "auto i18n extracted"
+  },
+  "@z0821": {
+    "description": "auto i18n extracted"
+  },
+  "@z0822": {
+    "description": "auto i18n extracted"
+  },
+  "@z0823": {
+    "description": "auto i18n extracted"
+  },
+  "@z0824": {
+    "description": "auto i18n extracted"
+  },
+  "@z0825": {
+    "description": "auto i18n extracted"
+  },
+  "@z0826": {
+    "description": "auto i18n extracted"
+  },
+  "@z0827": {
+    "description": "auto i18n extracted"
+  },
+  "@z0828": {
+    "description": "auto i18n extracted"
+  },
+  "@z0829": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0830": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0831": {
+    "description": "auto i18n extracted"
+  },
+  "@z0832": {
+    "description": "auto i18n extracted"
+  },
+  "@z0833": {
+    "description": "auto i18n extracted"
+  },
+  "@z0834": {
+    "description": "auto i18n extracted"
+  },
+  "@z0835": {
+    "description": "auto i18n extracted"
+  },
+  "@z0836": {
+    "description": "auto i18n extracted"
+  },
+  "@z0837": {
+    "description": "auto i18n extracted"
+  },
+  "@z0838": {
+    "description": "auto i18n extracted"
+  },
+  "@z0839": {
+    "description": "auto i18n extracted"
+  },
+  "@z0840": {
+    "description": "auto i18n extracted"
+  },
+  "@z0841": {
+    "description": "auto i18n extracted"
+  },
+  "@z0842": {
+    "description": "auto i18n extracted"
+  },
+  "@z0843": {
+    "description": "auto i18n extracted"
+  },
+  "@z0844": {
+    "description": "auto i18n extracted"
+  },
+  "@z0845": {
+    "description": "auto i18n extracted"
+  },
+  "@z0846": {
+    "description": "auto i18n extracted"
+  },
+  "@z0847": {
+    "description": "auto i18n extracted"
+  },
+  "@z0848": {
+    "description": "auto i18n extracted"
+  },
+  "@z0035": {
+    "description": "auto i18n extracted"
+  },
+  "@z0849": {
+    "description": "auto i18n extracted"
+  },
+  "@z0850": {
+    "description": "auto i18n extracted"
+  },
+  "@z0851": {
+    "description": "auto i18n extracted"
+  },
+  "@z0852": {
+    "description": "auto i18n extracted"
+  },
+  "@z0853": {
+    "description": "auto i18n extracted"
+  },
+  "@z0854": {
+    "description": "auto i18n extracted"
+  },
+  "@z0855": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0856": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0857": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0858": {
+    "description": "auto i18n extracted"
+  },
+  "@z0326": {
+    "description": "auto i18n extracted"
+  },
+  "@z0327": {
+    "description": "auto i18n extracted"
+  },
+  "@z0328": {
+    "description": "auto i18n extracted"
+  },
+  "@z0329": {
+    "description": "auto i18n extracted"
+  },
+  "@z0330": {
+    "description": "auto i18n extracted"
+  },
+  "@z0331": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0332": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0279": {
+    "description": "auto i18n extracted"
+  },
+  "@z0280": {
+    "description": "auto i18n extracted"
+  },
+  "@z0281": {
+    "description": "auto i18n extracted"
+  },
+  "@z0282": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0283": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0284": {
+    "description": "auto i18n extracted"
+  },
+  "@z0285": {
+    "description": "auto i18n extracted"
+  },
+  "@z0765": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0766": {
+    "description": "auto i18n extracted"
+  },
+  "@z0767": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0768": {
+    "description": "auto i18n extracted"
+  },
+  "@z0769": {
+    "description": "auto i18n extracted"
+  },
+  "@z0770": {
+    "description": "auto i18n extracted"
+  },
+  "@z0295": {
+    "description": "auto i18n extracted"
+  },
+  "@z0296": {
+    "description": "auto i18n extracted"
+  },
+  "@z0297": {
+    "description": "auto i18n extracted"
+  },
+  "@z0298": {
+    "description": "auto i18n extracted"
+  },
+  "@z0299": {
+    "description": "auto i18n extracted"
+  },
+  "@z0036": {
+    "description": "auto i18n extracted"
+  },
+  "@z0037": {
+    "description": "auto i18n extracted"
+  },
+  "@z0038": {
+    "description": "auto i18n extracted"
+  },
+  "@z0461": {
+    "description": "auto i18n extracted"
+  },
+  "@z0462": {
+    "description": "auto i18n extracted"
+  },
+  "@z0463": {
+    "description": "auto i18n extracted"
+  },
+  "@z0464": {
+    "description": "auto i18n extracted"
+  },
+  "@z0745": {
+    "description": "auto i18n extracted"
+  },
+  "@z0746": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0747": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0748": {
+    "description": "auto i18n extracted"
+  },
+  "@z0898": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0899": {
+    "description": "auto i18n extracted"
+  },
+  "@z0900": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0901": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0625": {
+    "description": "auto i18n extracted"
+  },
+  "@z0626": {
+    "description": "auto i18n extracted"
+  },
+  "@z0286": {
+    "description": "auto i18n extracted"
+  },
+  "@z0287": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      },
+      "p4": {
+        "type": "Object?"
+      },
+      "p5": {
+        "type": "Object?"
+      },
+      "p6": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0288": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0289": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0290": {
+    "description": "auto i18n extracted"
+  },
+  "@z0291": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0300": {
+    "description": "auto i18n extracted"
+  },
+  "@z0301": {
+    "description": "auto i18n extracted"
+  },
+  "@z0302": {
+    "description": "auto i18n extracted"
+  },
+  "@z0323": {
+    "description": "auto i18n extracted"
+  },
+  "@z0324": {
+    "description": "auto i18n extracted"
+  },
+  "@z0325": {
+    "description": "auto i18n extracted"
+  },
+  "@z0522": {
+    "description": "auto i18n extracted"
+  },
+  "@z0523": {
+    "description": "auto i18n extracted"
+  },
+  "@z0524": {
+    "description": "auto i18n extracted"
+  },
+  "@z0762": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0763": {
+    "description": "auto i18n extracted"
+  },
+  "@z0764": {
+    "description": "auto i18n extracted"
+  },
+  "@z0880": {
+    "description": "auto i18n extracted"
+  },
+  "@z0881": {
+    "description": "auto i18n extracted"
+  },
+  "@z0882": {
+    "description": "auto i18n extracted"
+  },
+  "@z0039": {
+    "description": "auto i18n extracted"
+  },
+  "@z0040": {
+    "description": "auto i18n extracted"
+  },
+  "@z0321": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0322": {
+    "description": "auto i18n extracted"
+  },
+  "@z0520": {
+    "description": "auto i18n extracted"
+  },
+  "@z0521": {
+    "description": "auto i18n extracted"
+  },
+  "@z0664": {
+    "description": "auto i18n extracted"
+  },
+  "@z0665": {
+    "description": "auto i18n extracted"
+  },
+  "@z0760": {
+    "description": "auto i18n extracted"
+  },
+  "@z0761": {
+    "description": "auto i18n extracted"
+  },
+  "@z0278": {
+    "description": "auto i18n extracted"
+  },
+  "@z0292": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0293": {
+    "description": "auto i18n extracted"
+  },
+  "@z0294": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      },
+      "p3": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0459": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0460": {
+    "description": "auto i18n extracted"
+  },
+  "@z0749": {
+    "description": "auto i18n extracted"
+  },
+  "@z0750": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0751": {
+    "description": "auto i18n extracted"
+  },
+  "@z0752": {
+    "description": "auto i18n extracted"
+  },
+  "@z0753": {
+    "description": "auto i18n extracted"
+  },
+  "@z0754": {
+    "description": "auto i18n extracted"
+  },
+  "@z0755": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0756": {
+    "description": "auto i18n extracted"
+  },
+  "@z0757": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0758": {
+    "description": "auto i18n extracted"
+  },
+  "@z0759": {
+    "description": "auto i18n extracted"
+  },
+  "@z0701": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0702": {
+    "description": "auto i18n extracted"
+  },
+  "@z0703": {
+    "description": "auto i18n extracted"
+  },
+  "@z0704": {
+    "description": "auto i18n extracted"
+  },
+  "@z0705": {
+    "description": "auto i18n extracted"
+  },
+  "@z0706": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0041": {
+    "description": "auto i18n extracted"
+  },
+  "@z0042": {
+    "description": "auto i18n extracted"
+  },
+  "@z0043": {
+    "description": "auto i18n extracted"
+  },
+  "@z0044": {
+    "description": "auto i18n extracted"
+  },
+  "@z0045": {
+    "description": "auto i18n extracted"
+  },
+  "@z0046": {
+    "description": "auto i18n extracted"
+  },
+  "@z0047": {
+    "description": "auto i18n extracted"
+  },
+  "@z0048": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0049": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0050": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0051": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0902": {
+    "description": "auto i18n extracted"
+  },
+  "@z0903": {
+    "description": "auto i18n extracted"
+  },
+  "@z0904": {
+    "description": "auto i18n extracted"
+  },
+  "@z0905": {
+    "description": "auto i18n extracted"
+  },
+  "@z0906": {
+    "description": "auto i18n extracted"
+  },
+  "@z0907": {
+    "description": "auto i18n extracted"
+  },
+  "@z0908": {
+    "description": "auto i18n extracted"
+  },
+  "@z0909": {
+    "description": "auto i18n extracted"
+  },
+  "@z0910": {
+    "description": "auto i18n extracted"
+  },
+  "@z0911": {
+    "description": "auto i18n extracted"
+  },
+  "@z0912": {
+    "description": "auto i18n extracted"
+  },
+  "@z0913": {
+    "description": "auto i18n extracted"
+  },
+  "@z0914": {
+    "description": "auto i18n extracted"
+  },
+  "@z0915": {
+    "description": "auto i18n extracted"
+  },
+  "@z0916": {
+    "description": "auto i18n extracted"
+  },
+  "@z0925": {
+    "description": "auto i18n extracted"
+  },
+  "@z0926": {
+    "description": "auto i18n extracted",
+    "placeholders": {
+      "p1": {
+        "type": "Object?"
+      },
+      "p2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "@z0917": {
+    "description": "auto i18n extracted"
+  },
+  "@z0918": {
+    "description": "auto i18n extracted"
+  },
+  "@z0919": {
+    "description": "auto i18n extracted"
+  },
+  "@z0920": {
+    "description": "auto i18n extracted"
+  },
+  "@z0921": {
+    "description": "auto i18n extracted"
+  },
+  "@z0922": {
+    "description": "auto i18n extracted"
+  },
+  "@z0923": {
+    "description": "auto i18n extracted"
+  },
+  "@z0924": {
+    "description": "auto i18n extracted"
+  },
+  "@z1000": {
+    "description": "auto i18n extracted"
+  },
+  "@z1001": {
+    "description": "auto i18n extracted"
+  },
+  "@s887": {
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@s072": {
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "@homeArrivalTitle": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalDesc": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalEnable": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalModeBNotify": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@homeArrivalModeBDetail": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@homeArrivalSetHome": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalUseCurrent": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalHomeSet": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalHomeNotSet": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalNeedLocationPerm": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalSetHomeHint": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalSetHomeFailed": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalLocalTitle": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalLocalBody": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalNewUserTitle": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalNewUserBody": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalNewUserEnable": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalNewUserLater": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalLocationFailed": {
+    "description": "v1.98.0 home arrival feature"
+  },
+  "@homeArrivalPickOnMap": {
+    "description": "v1.98.0 home arrival pick home on Apple Maps"
+  },
+  "@homeArrivalNeedAlways": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@homeArrivalGoSettings": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@homeArrivalAlwaysPrompt": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@homeArrivalAlwaysGranted": {
+    "description": "v1.98.1 home arrival permission / copy tweaks"
+  },
+  "@s1196": {
+    "description": "我的守护码页：生成失败提示"
+  },
+  "@s1197": {
+    "description": "我的守护码页：网络异常"
+  },
+  "@s1198": {
+    "description": "我的守护码页：复制成功"
+  },
+  "@s1199": {
+    "description": "我的守护码页：分享失败"
+  },
+  "@s1200": {
+    "description": "我的守护码页：重试按钮"
+  },
+  "@s1201": {
+    "description": "我的守护码页：复制按钮 label"
+  },
+  "@s1202": {
+    "description": "我的守护码页：说明文字第 1 行"
+  },
+  "@s1203": {
+    "description": "我的守护码页：说明文字第 2 行"
+  },
+  "@s1204": {
+    "description": "输入守护码页：用户拒绝单独同意"
+  },
+  "@s1205": {
+    "description": "输入守护码页：扫码按钮 label"
+  },
+  "@s1206": {
+    "description": "输入守护码页：绑定成功（带对方昵称）",
+    "placeholders": {
+      "senderName": {}
+    }
+  },
+  "@s1207": {
+    "description": "扫码页：图片识别失败"
+  },
+  "@s1208": {
+    "description": "扫码页：AppBar 标题"
+  },
+  "@s1209": {
+    "description": "扫码页：取景框提示"
+  },
+  "@s1215": {
+    "description": "首页健康卡/守护指标：睡眠"
+  },
+  "@s1216": {
+    "description": "守护指标页 L2：睡眠呼吸暂停事件"
+  },
+  "@s1217": {
+    "description": "守护指标页 L2：近30天睡眠呼吸暂停次数"
+  },
+  "@s1218": {
+    "description": "守护圈卡片：对方回复平安确认的时间"
+  },
+  "appTitle": "Zaine",
+  "signInButtonCheckedIn": "오늘 체크인 완료",
+  "signInButtonTapToCheckIn": "탭하여 체크인",
+  "continuousDays": "{count}일 연속",
+  "s003": "시스템 설정에서 알림 권한을 허용해 주세요. 체크인 알림을 받을 수 있습니다",
+  "s004": "체크인 끊김 경고",
+  "s005": "연속 미체크인 시 단계적 알림",
+  "s006": "오늘 아직 체크인하지 않았어요",
+  "s007": "3초만에 Zaine을 열어 체크인하고, 보호자가 당신이 안전하다는 걸 알게 해 주세요 💙",
+  "s008": "2일 연속 체크인하지 않았어요",
+  "s009": "보호자가 조금 걱정하고 있을 수 있어요. 안부를 전해 주세요 🏠",
+  "s011": "오늘 3초만에 Zaine을 열어 체크인하고, 마음의 평온을 선물하세요 ❤️",
+  "s012": "시스템 알림이 켜져 있습니다. 당일 체크인을 하지 않으면 추가 알림을 보냅니다",
+  "s013": "알 수 없음",
+  "s014": "로그아웃",
+  "s015": "로그아웃하면 로컬 데이터가 삭제되고 로그인 화면으로 돌아갑니다. 다음에 사용하려면 휴대폰 번호로 다시 로그인해야 합니다.\n\n정말 로그아웃하시겠습니까?",
+  "s016": "취소",
+  "s017": "로그아웃",
+  "s018": "로그아웃되었습니다",
+  "s019": "테마 선택",
+  "s020": "라이트 모드",
+  "s021": "산뜻하고 밝은, 부드러운 따뜻한 화이트",
+  "s022": "다크 모드",
+  "s023": "야간용 눈 보호, 깊고 고요한 모드",
+  "s024": "소프트 라이트 모드",
+  "s025": "따뜻한 오프화이트, 편안하고 부드러움",
+  "s026": "개인정보 처리방침 페이지를 열 수 없습니다",
+  "s027": "계정 삭제",
+  "s028": "이 작업은 귀하의 계정과 모든 데이터를 영구적으로 삭제합니다:",
+  "s029": "• 프로필 및 건강 기록",
+  "s030": "• 체크인 기록 및 보호 관계",
+  "s031": "• 긴급 연락처 목록",
+  "s032": "• 멤버십 구독 기록",
+  "s033": "이 작업은 되돌릴 수 없습니다!",
+  "s034": "삭제 확인",
+  "s035": "최종 확인",
+  "s036": "계정 삭제를 확인하려면 \"删除\"를 입력해 주세요:",
+  "s037": "\"删除\" 입력",
+  "s038": "삭제",
+  "s039": "완전 삭제",
+  "s040": "계정이 삭제되었습니다",
+  "s041": "귀하의 계정과 모든 데이터가 영구적으로 삭제되었습니다. 앱이 종료되니 다시 열어 주세요.",
+  "s042": "확인",
+  "s043": "삭제 실패",
+  "s045": "매 체크인과 소중한 마음을 지켜드립니다.",
+  "s046": "Zaine은 도시에서 혼자 사는 청년들을 위해 만들어진 보호 앱입니다. 매일 체크인으로 안부를 전하고, 긴급할 때는 원터치로 도움을 요청해 당신을 걱정하는 사람들을 안심시켜 드립니다.",
+  "s047": "업데이트 확인",
+  "s048": "닫기",
+  "s050": "최신 버전입니다!",
+  "s051": "Zaine을 이용해 주셔서 감사합니다 ❤️",
+  "s052": "확인",
+  "s053": "다크",
+  "s054": "소프트 라이트",
+  "s055": "라이트",
+  "s056": "설정",
+  "s057": "Zaine 사용자",
+  "s058": "건강 프로필 완료",
+  "s059": "건강 프로필을 완성해 주세요",
+  "s060": "프로필을 완성하면 전체 도움 기능 잠금 해제",
+  "s061": "작성하러 가기",
+  "s062": "외관",
+  "s063": "테마 모드",
+  "s065": "체크인 알림",
+  "s066": "매일 알림",
+  "s067": "매일 체크인하도록 알림",
+  "s068": "알림 시간",
+  "s069": "시스템 알림",
+  "s070": "당일 체크인을 하지 않으면 시스템이 추가 알림을 보냅니다",
+  "s071": "도움 설정",
+  "s072": "긴급 호출 {num}",
+  "s073": "도움 페이지에서 이 기능을 사용해 주세요",
+  "s074": "멤버십",
+  "s075": "Zaine 스마트",
+  "s076": "더 많은 보호 기능 잠금 해제",
+  "s077": "구독 중",
+  "s078": "업그레이드",
+  "s079": "계정",
+  "s080": "모든 데이터를 영구 삭제, 되돌릴 수 없음",
+  "s081": "개인정보 및 데이터",
+  "s082": "개인정보 처리방침",
+  "s083": "데이터 보안",
+  "s084": "클라우드 동기화 저장, 기기 변경해도 유실 없음",
+  "s085": "데이터 보안 보장",
+  "s086": "귀하의 건강 프로필, 긴급 연락처, 체크인 기록은 모두 암호화되어 클라우드 서버에 동기화됩니다. 새 기기에서 로그인하면 데이터가 자동으로 복원됩니다.\n\n약속드립니다:\n• 업계 표준 암호화 기술로 데이터 전송과 저장을 보호합니다\n• 귀하의 정보를 어떠한 상업적 목적으로도 사용하지 않습니다\n• 제3자에게 귀하의 개인정보를 절대 노출하지 않습니다\n• 언제든 건강 프로필 페이지나 설정에서 모든 데이터를 삭제할 수 있습니다",
+  "s087": "알겠습니다",
+  "s088": "저장소 관리",
+  "s089": "캐시 지우기",
+  "s090": "임시 파일 및 이미지 캐시 정리",
+  "s091": "모든 데이터 초기화",
+  "s092": "모든 로컬 데이터(체크인, 프로필, 연락처) 삭제",
+  "s093": "정보",
+  "s094": "Zaine 정보",
+  "s095": "버전",
+  "s096": "개발자 모드 ✅",
+  "s098": "당신을 걱정하는 사람들을 안심시켜 드립니다",
+  "s099": "이미지 캐시와 임시 파일을 삭제하며, 체크인 데이터와 건강 프로필에는 영향을 주지 않습니다.",
+  "s100": "지우기",
+  "s101": "캐시가 지워졌습니다 ✓",
+  "s102": "⚠️ 위험한 작업",
+  "s103": "이 작업은 다음의 모든 데이터를 영구적으로 삭제합니다:",
+  "s104": "• 체크인 기록 및 연속 일수",
+  "s105": "• 건강 프로필 정보",
+  "s106": "• 로그인 상태",
+  "s107": "• 테마 환경설정",
+  "s108": "참고: 본 기기의 데이터만 삭제됩니다. 클라우드 계정 및 서버 데이터는 영향을 받지 않습니다.",
+  "s109": "클라우드 계정과 모든 데이터를 완전히 삭제하려면 아래 \"계정 삭제\"를 사용하세요.",
+  "s110": "초기화 확인",
+  "s111": "모든 데이터가 초기화되었습니다 ✓ 앱이 재시작됩니다...",
+  "s113": "🔒 최종 확인",
+  "s114": "모든 데이터 삭제를 확인하려면 \"重置\"을(를) 입력하세요:",
+  "s115": "\"重置\" 입력",
+  "s116": "초기화",
+  "s125": "매일 {p1}에 체크인 알림이 설정되었습니다",
+  "s126": "체크인 알림이 켜져 있습니다. 매일 {p1}",
+  "s127": "[알림] {daysSinceLastCheckIn}일 연속 체크인하지 않았습니다",
+  "s128": "삭제 실패: {e}",
+  "s129": "현재 버전 v{p1} (빌드 {p2})",
+  "s130": "현재: {p1}",
+  "s131": "{p1}회 더 탭하면 활성화",
+  "s132": "초기화 실패: {e}",
+  "s133": "💓 워치가 당신을 감지하여 체크인을 기록했습니다",
+  "s134": "⌚ Apple Watch 체크인 성공",
+  "s135": "체크인 성공",
+  "s136": "안심 보호 · {streak}일 연속",
+  "s137": "🔥 {streak}일 연속 · 총 {total}일",
+  "s138": "나의 친구",
+  "s139": "당신과 보호 관계를 맺고 싶어 합니다",
+  "s140": "안부 전달 완료 ❤️",
+  "s141": "{_entryTag} 진입점 _isLoggedIn={_isLoggedIn} _checkedInToday={_checkedInToday}",
+  "s142": "진입점 _isLoggedIn={_isLoggedIn} _checkedInToday={_checkedInToday}",
+  "s143": "먼저 로그인한 후 체크인해 주세요",
+  "s144": "user_id 없음",
+  "s145": "token 없음",
+  "s146": "디코딩 예외:{e}",
+  "s147": "체크인 전 uid(로컬)={p1} tokenUid(서버 인식)={_tokenUid}",
+  "s148": "do_checkin 호출 date={today} uid={uid}",
+  "s149": "do_checkin 응답: {res}",
+  "s150": "do_checkin 성공 res={res}",
+  "s151": "☀️ 체크인이 동기화되었습니다",
+  "s152": "비즈니스 오류: {errorMsg}",
+  "s153": "☀️ 오늘 체크인 완료",
+  "s154": "체크인이 기록되었으나 클라우드 동기화에 실패했습니다: {errorMsg}",
+  "s155": "예외: {e}",
+  "s156": "체크인이 기록되었고 오프라인 큐에 저장되었습니다. 네트워크 연결 시 자동 동기화됩니다 ☁️",
+  "s157": "먼저 정보를 입력해 주세요",
+  "s158": "긴급 도움 기능을 사용하기 전에 건강 프로필과 긴급 연락처 정보를 입력해 주세요.\n\n이렇게 하면 응급 상황 시 구조대가 귀하의 핵심 건강 정보를 확인할 수 있습니다.",
+  "s159": "나중에",
+  "s160": "스마트 버전으로 업그레이드",
+  "s161": "모든 기능 잠금 해제",
+  "s162": "{p1}년 {p2}월",
+  "s163": "{monthCheckInCount}/{daysInMonth}일 체크인 완료",
+  "s164": "오늘",
+  "s165": "이번 달",
+  "s166": "월",
+  "s167": "화",
+  "s168": "수",
+  "s169": "목",
+  "s170": "금",
+  "s171": "토",
+  "s172": "일",
+  "s173": "적음",
+  "s174": "  많음",
+  "s175": "{dateStr} {p1}",
+  "s176": "월 선택",
+  "s177": "{selectedYear}년",
+  "s178": "{month}월",
+  "s179": "남성",
+  "s180": "A형",
+  "s181": "B형",
+  "s182": "O형",
+  "s183": "AB형",
+  "s184": "기타",
+  "s185": "프로필 사진 저장 실패, 다시 시도해 주세요",
+  "s186": "프로필 사진이 클라우드에 동기화되었습니다 ✓",
+  "s187": "프로필 사진 동기화 실패, 나중에 다시 시도해 주세요",
+  "s188": "프로필 사진 저장 실패: {e}",
+  "s189": "건강 프로필 저장 성공!",
+  "s190": "로컬 저장 성공, 클라우드 동기화 실패, 네트워크를 확인해 주세요",
+  "s191": "테마 설정",
+  "s192": "문제 신고",
+  "s193": "귀하의 피드백은 저희에게 매우 중요하며 최대한 빨리 처리하겠습니다.",
+  "s194": "겪으신 문제나 제안을 설명해 주세요...",
+  "s195": "피드백 감사합니다, 최대한 빨리 처리하겠습니다! ✓",
+  "s196": "피드백 제출",
+  "s197": "피드백 기록이 없습니다",
+  "s198": "사용자 피드백 ({p1}건)",
+  "s199": "비우기 확인",
+  "s200": "모든 피드백 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
+  "s201": "피드백 기록이 비워졌습니다",
+  "s202": "비우기",
+  "s203": "알 수 없는 시간",
+  "s204": "보호 관계",
+  "s205": "보호 코드 입력",
+  "s206": "보호 코드를 직접 입력하여 상대방과 보호 관계를 맺습니다",
+  "s207": "개발자 모드",
+  "s208": "로그인하지 않음",
+  "s209": "USER-ID가 클립보드에 복사되었습니다",
+  "s210": "복사",
+  "s211": "없음",
+  "s212": "체크인 시뮬레이터",
+  "s213": "연속 체크인 일수를 설정하여 배지와 마일스톤 팝업을 테스트합니다",
+  "s214": "보호 관계 초기화",
+  "s215": "초기 3장 카드 상태로 복원하여 카드 발급 전체 흐름을 테스트하기 편하게 합니다",
+  "s216": "가이드 페이지 다시 표시",
+  "s217": "다음 앱 실행 시 시작 가이드를 다시 표시합니다",
+  "s218": "설정되었습니다. 다음 실행 시 가이드 페이지가 표시됩니다 ✓",
+  "s219": "초보 미션 초기화",
+  "s220": "초보 미션 완료 상태를 지우고 5단계 가이드를 다시 경험합니다",
+  "s221": "초보 미션이 초기화되었습니다. 홈으로 돌아가면 다시 경험할 수 있습니다 ✓",
+  "s222": "멤버십 등급 전환",
+  "s223": "체험판 ↔ 스마트판 전환, 멤버십 혜택 차이 테스트",
+  "s224": "멤버십 만료 강등 시뮬레이션",
+  "s225": "스마트판 → 체험판, 연락처는 유지되지만 잠금",
+  "s226": "사용자 피드백 보기",
+  "s227": "제출된 모든 피드백 내용 보기",
+  "s228": "건강 프로필",
+  "s229": "프로필 사진을 탭하여 설정",
+  "s230": "프로필 사진을 탭하여 사진 변경",
+  "s231": "프로필 완성됨",
+  "s232": "건강 프로필을 완성해 주세요",
+  "s233": "도움 기능이 잠금 해제되었습니다. 지금부터 자신을 지키세요",
+  "s234": "긴급 도움에는 귀하의 건강 정보가 필요합니다",
+  "s235": "안전 센터",
+  "s236": "정기 안부 확인 · 위치 공유 · 낙상 감지",
+  "s237": "데이터 통계",
+  "s238": "체크인 달력 · 건강 추세 · 생리 주기",
+  "s239": "나의 성취",
+  "s240": "연속 체크인 · 돌봄 · 마일스톤",
+  "s241": "의료 응급 카드 ✓ 설정됨",
+  "s242": "의료 응급 카드",
+  "s243": "iOS 네이티브",
+  "s244": "잠금 화면에서 확인 가능 · 휴대폰 잠금 해제 불필요",
+  "s245": "의료 응급 카드 설정 안내",
+  "s246": "의료 응급 카드란?",
+  "s247": "의료 응급 카드는 iPhone 시스템 수준 기능으로, 잠금 화면 상태에서 누구나 휴대폰을 잠금 해제하지 않고도 귀하의 응급 의료 정보를 볼 수 있습니다.",
+  "s248": "설정 단계(총 4단계)",
+  "s249": "\"건강\" 앱 열기",
+  "s250": "iPhone에서 \"건강\" 앱(녹색 하트 아이콘)을 찾아 엽니다",
+  "s251": "오른쪽 상단 프로필 탭",
+  "s252": "\"요약\" 페이지에서 오른쪽 상단의 프로필을 탭하여 개인 정보로 들어갑니다",
+  "s253": "\"의료 응급 카드\" 선택",
+  "s254": "아래로 스크롤하여 \"의료 응급 카드\" 옵션을 찾고 탭하여 들어갑니다",
+  "s255": "작성 후 저장",
+  "s256": "이름, 혈액형, 알레르기 정보, 긴급 연락처 등을 입력하고 완료되면 \"완료\"를 탭합니다",
+  "s257": "팁: 설정 완료 후 잠금 화면에서 \"긴급\"→\"의료 응급 카드\"를 탭하면 확인할 수 있습니다",
+  "s258": "설정을 완료했습니다",
+  "s259": "iPhone에서 \"건강\" 앱을 직접 열어 설정해 주세요",
+  "s260": "건강 앱을 열 수 없습니다. 직접 찾아 주세요: {e}",
+  "s261": "건강 앱에서 설정하러 가기",
+  "s262": "iPhone에서 \"건강\" 앱을 직접 열어 수정해 주세요",
+  "s263": "건강 앱을 열 수 없습니다: {e}",
+  "s264": "건강 앱에서 수정하러 가기",
+  "s265": "설정 완료 확인",
+  "s266": "iPhone \"건강\" 앱에서 의료 응급 카드 작성과 저장을 완료했습니까?",
+  "s267": "설정 후 잠금 화면에서 \"긴급\"→\"의료 응급 카드\"로 정보를 확인할 수 있습니다",
+  "s268": "다시 확인하기",
+  "s269": "✅ 의료 응급 카드가 완료로 표시되었습니다!",
+  "s270": "✅ 설정 완료 확인",
+  "s271": "테마 색상",
+  "s272": "보호 코드",
+  "s273": "보호 코드 연결",
+  "s274": "알려주세요",
+  "s275": "기본 정보",
+  "s276": "필수",
+  "s277": "이름",
+  "s278": "이름을 입력해 주세요",
+  "s279": "이름을 입력해 주세요",
+  "s280": "나이",
+  "s281": "나이를 입력해 주세요",
+  "s282": "유효한 나이를 입력해 주세요",
+  "s283": "성별",
+  "s284": "여성",
+  "s285": "알레르기 병력",
+  "s286": "예: 페니실린, 망고, 해산물(없으면 \"없음\"으로 기재)",
+  "s287": "알레르기 병력을 입력해 주세요",
+  "s288": "건강 정보",
+  "s289": "선택",
+  "s290": "기저 질환",
+  "s291": "예: 고혈압, 당뇨병 등",
+  "s292": "상용 약물",
+  "s293": "예: 혈압약, 인슐린 등",
+  "s294": "긴급 메모",
+  "s295": "구조대가 알아야 할 정보",
+  "s296": "프로필 업데이트",
+  "s297": "저장하고 도움 사용",
+  "s298": "귀하의 건강 프로필과 긴급 연락처 정보는 암호화되어 클라우드에 동기화되므로 기기를 바꿔 로그인해도 데이터가 유실되지 않습니다. 저희는 귀하의 개인정보 보호를 엄격히 보장합니다.",
+  "s299": "가족",
+  "s300": "친구",
+  "s301": "동료",
+  "s302": "부모",
+  "s303": "배우자",
+  "s304": "자녀",
+  "s305": "보호자",
+  "s306": "직접 입력...",
+  "s307": "형제자매",
+  "s308": "스마트 버전은 최대 {maxContacts}명의 연락처를 추가할 수 있습니다",
+  "s309": "연락처가 한도에 도달했습니다",
+  "s310": "체험판은 긴급 연락처를 최대 {maxContacts}명까지 추가할 수 있습니다.",
+  "s311": "스마트 버전으로 업그레이드하면 다음을 얻을 수 있습니다:",
+  "s312": "긴급 연락처 5명 → {p1}명",
+  "s313": "긴급 빠른 전화 1명 → {p1}명",
+  "s314": "긴급 빠른 문자 1명 → {p1}명",
+  "s315": "나중에 하기",
+  "s316": "지금 업그레이드",
+  "s317": "{contactName}님이 보호자로 추가되었습니다",
+  "s318": "스마트 버전 업그레이드로 더 많은 연락처 추가 가능",
+  "s319": "업그레이드하러 가기",
+  "s320": "나",
+  "s321": "[Zaine] 안녕하세요 {p1}님! 저는 {senderName}입니다. 방금 당신을 제 긴급 연락처로 등록했어요 🛡️\n\n저는 «Zaine» 앱으로 안전을 지키고 있습니다—매일 체크인으로 안부를 전하고, 응급 상황 시 원터치로 도움을 요청하며, 확인 후에는 나의 실시간 위치를 알려드릴 수 있어요.\n\n당신도 «Zaine»을(를) 다운로드하시면 우리 서로를 지키며 더 안심할 수 있습니다. ❤️\n\n초대 링크를 탭하여 수락하세요: {p2}",
+  "s322": "초대 문자 보내기",
+  "s323": "{name}님을 긴급 연락처로 설정했습니다.",
+  "s324": "문자 내용 편집(양측 닉네임 선택 사항)",
+  "s325": "나의 닉네임",
+  "s326": "문자 보낼 때 누구인지 표시",
+  "s327": "상대방 호칭",
+  "s328": "상대방을 어떻게 부를지",
+  "s329": "문자 미리보기:",
+  "s330": "[Zaine] 안녕하세요 {recipientDisplayName}님! 저는 {finalSender}입니다. 방금 당신을 제 긴급 연락처로 등록했어요 🛡️\n\n당신이 계셔서 저는 한결 안심입니다. 저는 매일 «Zaine»에서 안부를 전하고, 급할 때는 알려드릴게요.\n\n제가 사용하는 보호 앱을 보시려면 여기를 탭하세요:\n{inviteShortUrl}",
+  "s331": "문자 보내기",
+  "s332": "{p1}님에 대한 초대가 문자 앱에 준비되었습니다",
+  "s333": "문자 앱을 열 수 없습니다. 시스템 설정을 확인해 주세요",
+  "s334": "문자 발송 실패: {e}",
+  "s335": "임시",
+  "s336": "저장 실패: {p1}",
+  "s337": "로그 보기",
+  "s338": "저장 예외: {e}",
+  "s339": "연락처 삭제",
+  "s340": "{p1}님을 정말 삭제할까요?",
+  "s341": "👑 우선",
+  "s342": "일곱",
+  "s343": "여덟",
+  "s344": "아홉",
+  "s345": "열",
+  "s346": "긴급 연락처",
+  "s347": "연락처 추가",
+  "s348": "도움 요청 시 우선순위 순으로 전화하며, 왼쪽 ☰을(를) 드래그하여 순서를 조정하세요",
+  "s349": "첫 번째 연락처 = 제1 긴급 연락처(최우선)",
+  "s350": "긴급 연락처 편집",
+  "s351": "긴급 연락처 추가",
+  "s352": "수정 후 우선순위 순서가 자동 저장됩니다",
+  "s353": "도움 요청 시 우선순위 순으로 전화합니다",
+  "s354": "연락처 이름을 입력해 주세요",
+  "s355": "휴대폰 번호",
+  "s356": "11자리 휴대폰 번호를 입력해 주세요",
+  "s357": "휴대폰 번호를 입력해 주세요",
+  "s358": "올바른 휴대폰 번호를 입력해 주세요",
+  "s359": "관계",
+  "s360": "관계를 선택해 주세요",
+  "s361": "직접 입력할 관계를 입력해 주세요",
+  "s362": "예: 선배, 이웃, 룸메이트",
+  "s363": "수정 저장",
+  "s364": "메모 이름 수정",
+  "s365": "«내가 지키는 사람»에 표시될 이름을 입력하세요",
+  "s366": "저장",
+  "s367": "내가 지키는 사람",
+  "s369": "미활성화",
+  "s370": "오늘 미체크인",
+  "s371": "다시 초대",
+  "s372": "아직 감지 안 됨",
+  "s373": "이름 없음",
+  "s374": "보호자",
+  "s379": "네트워크 오류",
+  "s380": "조회 실패",
+  "s384": "미등록",
+  "s386": "무료 보호 카드 생성 실패",
+  "s387": "네트워크 오류, 나중에 다시 시도해 주세요",
+  "s388": "전용 초대 링크를 생성할 수 없습니다",
+  "s390": "문자가 열렸으며 전체 링크가 복사되었습니다. 상대방이 링크를 받지 못하면 길게 누르고 붙여넣어 재전송하세요",
+  "s392": "알림 실패",
+  "s394": "나의 보호 서클",
+  "s396": "보호자가 없습니다",
+  "s399": "보호 서클 상태 동기화 중…",
+  "s400": "긴급 연락처가 자동으로 귀하의 보호자가 됩니다",
+  "s401": "긴급 연락처를 추가하여 나를 지켜주세요",
+  "s402": "메시지",
+  "s403": "이모티콘",
+  "s404": "성취",
+  "s405": "💌 보호 카드 보내기",
+  "s406": "소중한 사람을 초대하여 그들도 보호받게 하세요",
+  "s408": "연속 보호",
+  "s409": "체크인함",
+  "s410": "미체크인",
+  "s411": "오늘 상태",
+  "s413": "누적 체크인",
+  "s414": "아직 보호자가 없습니다",
+  "s415": "긴급 연락처 추가\n그들을 나의 보호자로 만들어요",
+  "s416": "보호자 추가",
+  "s417": "자주 쓰는 기능",
+  "s418": "긴급 연락처 관리",
+  "s419": "보호자(최대 10명) 추가, 수정, 순서 변경",
+  "s420": "내가 보낸 보호 카드 보기 및 편집",
+  "s422": "안부 확인",
+  "s423": "보호자에게 당신이 무사함을 알리세요",
+  "s424": "보호 서클이란",
+  "s425": "보호 서클의 작동 원리 알아보기",
+  "s426": "당신  오늘 체크인",
+  "s427": "오늘의 보고를 완료했으며 모든 것이 좋습니다",
+  "s429": "보호자가 안부를 전했습니다",
+  "s430": "방금",
+  "s432": "서클 내 동향",
+  "s433": "오늘 서클은 아직 조용합니다",
+  "s434": "체크인하거나 안부를 전하여 보호 서클이 당신을 보게 하세요",
+  "s435": "생체 신호 보호 켜기",
+  "s436": "Apple Watch 심박수, 혈중 산소, 수면 동기화",
+  "s438": "보호 준비 완료 · 데이터 수집 중",
+  "s439": "생체 신호 보호가 켜졌으며 Apple Watch 데이터를 동기화하는 중입니다",
+  "s440": "심박수",
+  "s441": "혈중 산소",
+  "s442": "수면",
+  "s443": "탭하여 전체 신호 보기",
+  "s444": "자동 보호 중 · 탭하여 전체 신호 보기",
+  "s445": "자동 보호가 꺼짐 · 탭하여 전체 신호 보기",
+  "s446": "방금 동기화됨",
+  "s449": "보호 중",
+  "s450": "당신이 그들을 지키고 있습니다 · 안부 확인 전송 및 상대방 응답 확인 가능",
+  "s1213": "나를 지키는 사람",
+  "s1214": "그들이 당신을 지키고 있습니다 · 상대방이 안전하게 온라인인지 확인",
+  "s451": "아직 지키는 사람이 없습니다",
+  "s452": "상대방에게 귀하의 보호 코드를 알려주세요. 상대방이 앱 내에 입력하면 보호 관계가 맺어집니다",
+  "s454": "상호 보호",
+  "s455": "전화 걸기",
+  "s456": "안부",
+  "s457": "알림",
+  "s458": "초대",
+  "s459": "안부 확인 요청",
+  "s460": "다운로드 알림",
+  "s461": "가입 초대",
+  "s462": "이 보호자는 전화번호가 설정되어 있지 않습니다",
+  "s465": "전화",
+  "s466": "전화 화면을 열 수 없습니다. 직접 전화해 주세요",
+  "s470": "요청 보내기",
+  "s471": "이 보호자는 휴대폰 번호가 연결되어 있지 않아 안부 확인을 보낼 수 없습니다",
+  "s473": "네트워크 요청 실패, 네트워크를 확인한 후 다시 시도해 주세요",
+  "s476": "보호 관계 해제",
+  "s479": "보호 해제",
+  "s480": "이 연락처의 기록을 찾을 수 없습니다",
+  "s482": "해제 실패",
+  "s484": "보호 서클은 귀하만의 전용 안전 네트워크입니다.",
+  "s485": "🛡️ 신뢰하는 가족과 친구를 보호자로 추가하세요",
+  "s486": "🔔 귀하의 매일 체크인 상태를 보호자가 볼 수 있습니다",
+  "s487": "🆘 긴급 도움 요청이 발생하면 보호자에게 즉시 알림이 전송됩니다",
+  "s488": "❤️ 당신을 걱정하는 사람들을 안심시켜 드립니다",
+  "s489": "알겠습니다",
+  "s490": "보호자에게 안부 메시지를 보내 그들이 당신이 무사함을 알게 하세요.\n\n\"저는 잘 있으니 걱정하지 마세요 ❤️\"",
+  "s491": "확인 전송",
+  "s492": "아직 보호자를 추가하지 않았습니다. 먼저 긴급 연락처를 추가해 주세요",
+  "s493": "보호자 정보가 비정상입니다. 연락처를 다시 추가해 주세요",
+  "s495": "당신  안부 전달",
+  "s498": "문자 화면을 열 수 없습니다. 직접 안부 메시지를 보내 주세요",
+  "s540": "{p1}명",
+  "s541": "{ph}:체크인={ci},프로필={av},lastSignin={p1},isActive={p2}; ",
+  "s542": "batchLookup RAW_RESULTS_KEYS={p1} | 보호자: {sb}",
+  "s543": "덤프 예외: {e}",
+  "s544": "batchLookup 예외(폴백): {e}",
+  "s545": "연결 안 됨(생체 신호 보호 켜기 탭 · {ts})",
+  "s546": "연결됨(심박수{hr}/혈중산소{bo} · {ts})",
+  "s547": "연결됨 · 데이터 동기화 중({ts})",
+  "s548": "오늘 체크인 완료{p1}",
+  "s549": "[Zaine] {safeName}님이 함께 지키자고 초대합니다 🛡️ 저는 «Zaine» 앱으로 매일 안부를 전하고, 혼자 있을 때도 안심합니다.\n링크를 탭하고 가입하면 서로 보호할 수 있어요:\n{landingUrl}",
+  "s550": "{name}님에게 다운로드 및 체크인을 알렸습니다 ✅",
+  "s551": "알림 전송 실패: {e}",
+  "s552": "{p1}명의 보호자",
+  "s553": "{p1}명의 친구를 보호하게 되었습니다",
+  "s554": "{p1}명과 상호 보호",
+  "s555": "{p1}일",
+  "s556": "{p1}일",
+  "s557": "내가 지키는 {p1}명 관리",
+  "s558": "{name}님 오늘 체크인",
+  "s559": "{p1}분 전",
+  "s560": "진단: {_healthAuthDiag}",
+  "s561": "{diffMin}분 전 동기화됨",
+  "s562": "{diffH}시간 전 동기화됨",
+  "s563": "· {boundAt} 연결",
+  "s564": "{name}에게 전화",
+  "s565": "곧 전화합니다: {p1}\n\n확인을 탭하면 전화 화면이 열립니다.",
+  "s566": "전화 실패: {e}",
+  "s567": "{name}에게 안부 확인 요청",
+  "s568": "{name}에게 안부 확인 요청을 보냅니다.\n상대방이 Zaine 앱을 열면 «안부»를 탭하여 확인할 수 있습니다.\n\n계속할까요?",
+  "s569": "{name}님은 아직 «Zaine»에 가입하지 않아 안부 확인을 보낼 수 없습니다",
+  "s570": "{name}에게 안부 확인 요청을 보냈습니다",
+  "s571": "전송 실패: {p1}",
+  "s572": "{name}({phone})님과의 보호 관계를 정말 해제할까요?\n\n해제하면 상대방은 더 이상 귀하의 도움 요청 알림을 받지 못하며, 귀하도 상대방의 체크인 상태를 볼 수 없게 됩니다.",
+  "s573": "{name}({phone})님을 보호 서클에서 제거할까요?",
+  "s574": "{p1}님과의 보호 관계가 해제되었습니다",
+  "s575": "작업 실패: {e}",
+  "s576": "[Zaine] {senderName}님은 무사합니다. 안심하세요 ❤️",
+  "s577": "{p1}명의 보호자에게 안부 메시지를 보냈습니다",
+  "s578": "{p1}명의 보호자를 위한 문자를 준비했습니다. 문자 앱에서 보내 주세요",
+  "s579": "문자 기능 사용 불가: {e}",
+  "s580": "생리 설정",
+  "s581": "월경 주기 길이",
+  "s582": "월경 길이",
+  "s583": "알림 설정",
+  "s584": "설정 저장",
+  "s585": "{p1}일",
+  "s586": "평균 월경 주기 길이(이번 월경 첫날부터 다음 월경 첫날까지)",
+  "s587": "{p1}일",
+  "s588": "평균 월경 길이",
+  "s589": "월경 알림 켜기",
+  "s590": "월경이 오기 전에 알려줍니다",
+  "s591": "{p1}일 앞서 알림",
+  "s592": "{p1}일",
+  "s593": "배란기 알림 켜기",
+  "s594": "배란기가 다가오면 알려줍니다",
+  "s595": "설정이 저장되었습니다",
+  "s596": "저장 실패, 다시 시도해 주세요",
+  "s597": "분석 실패: {e}",
+  "s598": "AI 건강 분석",
+  "s599": "분석 데이터가 없습니다",
+  "s600": "분석 시작",
+  "s601": "📝 오늘 할 일",
+  "s602": "⚠️ 주의 필요",
+  "s603": "💡 건강 인사이트",
+  "s604": "🎯 맞춤 제안",
+  "s605": "분석 시간: {p1}",
+  "s606": "우수",
+  "s607": "양호",
+  "s608": "개선 필요",
+  "s609": "건강 점수",
+  "s610": "귀하의 건강 데이터 분석 기반",
+  "s611": "현재: {p1}",
+  "s612": "제안: {p1}",
+  "s613": "긴급",
+  "s614": "중요",
+  "s615": "제안",
+  "s616": "팁",
+  "s617": "심각",
+  "s618": "중등도",
+  "s619": "경미",
+  "s620": "{p1}분 전",
+  "s621": "{p1}시간 전",
+  "s622": "낙상 이벤트 기록",
+  "s623": "기능 설명",
+  "s624": "정밀 감지가 활성화되었습니다",
+  "s625": "페어링됨 · 백그라운드 보호 중",
+  "s626": "페어링 안 됨",
+  "s627": "휴대폰",
+  "s628": "보조 감지 준비됨",
+  "s629": "{p1}건 기록",
+  "s630": "낙상 이벤트가 없습니다",
+  "s631": "시스템이 지속적으로 모니터링 중입니다.\nApple Watch가 정밀 낙상 감지를 제공하고,\n휴대폰이 보조 가속도 감지를 제공합니다.",
+  "s632": "위치",
+  "s633": "신뢰도",
+  "s634": "확인됨",
+  "s635": "오탐지로 확인",
+  "s636": "보호자에게 알림됨",
+  "s637": "알림 안 됨",
+  "s638": "낙상 감지 설명",
+  "s639": "Apple Watch 정밀 감지",
+  "s640": "Watch의 고정밀 가속도 센서를 활용하여 낙상 동작을 정밀하게 인식합니다.\nApple Watch Series 4 이상 기종 필요.",
+  "s641": "휴대폰 보조 감지",
+  "s642": "iPhone 가속도 센서를 사용하여 간소화된 낙상 판단을 합니다.\n정밀도는 Watch보다 낮지만 백업 수단으로 기본 보호를 제공합니다.",
+  "s643": "보호자 알림",
+  "s644": "낙상이 감지되고 60초 내에 응답하지 않으면, 확인 후 설정하신 보호인에게 알릴 수 있습니다.",
+  "s645": "면책 조항",
+  "s646": "본 기능은 안전 참고 보조 도구일 뿐, 전문적인 의료 진단이나 구조 서비스를 대체하지 않습니다.",
+  "s647": "펜스를 설정하려면 위치 권한이 필요합니다",
+  "s648": "펜스 삭제",
+  "s649": "«{p1}» 이(가) 안전 펜스를 정말 삭제할까요?",
+  "s650": "모든 펜스 지우기",
+  "s651": "모든 안전 펜스를 삭제할까요? 이 작업은 취소할 수 없습니다.",
+  "s652": "전체 지우기",
+  "s653": "안전 펜스",
+  "s654": "모두 지우기",
+  "s655": "펜스 추가",
+  "s656": "안전 펜스가 없습니다",
+  "s657": "집 위치나 자주 가는 장소를 안전 구역으로 설정하세요\n떠날 때 보호자에게 알릴지 선택할 수 있습니다",
+  "s658": "첫 펜스 추가",
+  "s659": "{p1} · 반경 {p2}미터",
+  "s660": "활성화됨",
+  "s661": "비활성화됨",
+  "s662": "안전 펜스 추가",
+  "s663": "펜스 이름",
+  "s664": "예: 집, 회사, 헬스장",
+  "s665": "유형",
+  "s666": "집",
+  "s667": "회사",
+  "s668": "반경(미터)",
+  "s669": "예: 200",
+  "s670": "미터",
+  "s671": "좌표 수동 설정(선택)",
+  "s672": "위도",
+  "s673": "경도",
+  "s674": "비워 두면 현재 위치 사용",
+  "s675": "펜스 이름을 입력해 주세요",
+  "s676": "추가",
+  "s677": "당신이 매일 평안하고 행복하기를 💙",
+  "s678": "얼마나 멀든, 저는 당신을 걱정해요 🌟",
+  "s679": "잘 챙기세요, 필요하면 언제든 찾아요 🤗",
+  "s680": "당신은 제가 가장 걱정하는 사람이에요 💕",
+  "s681": "평안이야말로 가장 좋은 소식, 매일 잠깐 보고해요 🏠",
+  "s682": "언제든, 당신은 혼자가 아니에요 ✨",
+  "s683": "card/list success=false: {p1}",
+  "s684": "card/list 예외: {e}",
+  "s685": "invite/stats success=false: {p1}",
+  "s686": "invite/stats 예외: {e}",
+  "s687": "card/list과 invite/stats가 모두 0을 반환",
+  "s688": "먼저 로그인한 후 보호 카드를 보내 주세요",
+  "s689": "호칭 편집",
+  "s690": "상대방 호칭(필수)",
+  "s691": "예: 사오 자오",
+  "s692": "상대방이 한눈에 당신이 보낸 선물임을 알게 하세요 💌",
+  "s693": "상대방의 호칭을 입력해 주세요",
+  "s694": "보호 카드 생성",
+  "s695": "네트워크 연결 실패, 재시도 큐에 저장됨\n네트워크 복구 후 자동 재시도",
+  "s696": "로그인이 만료되었습니다. 로그아웃 후 다시 로그인해 주세요",
+  "s697": "사용 가능한 보호 카드가 없습니다(만료되었을 수 있음)\n초대받은 분이 가입하면 새 카드를 받을 수 있습니다",
+  "s698": "카드 발송 실패, 재시도 큐에 저장됨\n«재시도» 버튼을 탭하여 다시 보낼 수 있습니다",
+  "s699": "재시도",
+  "s700": "카드 생성 실패, 다시 시도해 주세요",
+  "s701": "보호 카드 · Zaine",
+  "s702": "보호 카드가 생성되었으나 공유에 실패했습니다: {e}",
+  "s703": "보호 카드를 보냈어요 💌",
+  "s704": "공유 실패, 다시 시도해 주세요",
+  "s705": "앨범에 저장되었습니다 📷",
+  "s706": "저장 실패",
+  "s707": "보호 카드 수량을 동기화할 수 없습니다. 네트워크를 확인한 후 다시 시도해 주세요",
+  "s708": "진단: {_syncError}",
+  "s709": "card/list과 invite/stats가 모두 0을 반환하거나 실패",
+  "s710": "동기화 성공, 보호 카드 {_availableCards}장 남음",
+  "s711": "동기화 실패, 나중에 다시 시도해 주세요",
+  "s712": "발송 실패한 보호 카드가 있어 재시도 가능",
+  "s713": "아직 로그인하지 않았습니다. 보호 카드 발송에는 계정 로그인이 필요합니다",
+  "s714": "로그인하러 가기",
+  "s715": "보호 카드 보내기",
+  "s716": "보호 카드 출시 예정",
+  "s717": "소중한 사람에게 보호 카드를 보내세요\n거리를 넘은 배려를 느끼게 해 주세요",
+  "s718": "아름다운 보호 카드",
+  "s719": "따뜻한 디자인의 다양한 카드 템플릿",
+  "s720": "3D 의식감",
+  "s721": "몰입형 편지 봉투 개봉 애니메이션 경험",
+  "s722": "정서적 확산",
+  "s723": "보호 카드로 진짜 연결을 맺으세요",
+  "s724": "Android 준비 중",
+  "s725": "Android 버전이 전력 개발 중입니다\n가장 완벽한 보호 경험을 드리고자 합니다",
+  "s726": "남은 보호 카드: {_availableCards}장",
+  "s727": "수신자 등록 대기 중...",
+  "s728": "보호 카드가 만료되었습니다 — 체크인하여 새 카드 잠금 해제",
+  "s729": "보호 카드를 모두 사용했습니다 — 친구 초대 가입으로 잠금 해제",
+  "s730": "보호 카드를 모두 사용했습니다",
+  "s731": "{_availableCards}장",
+  "s732": "24시간 내 등록",
+  "s733": "체크인 {remainingDays}일 더",
+  "s734": "잠금 해제 가능",
+  "s735": "로딩 중",
+  "s736": "잠금 해제 대기",
+  "s737": "{_availableCards}장 사용 가능",
+  "s738": "초기 카드 남은 유효기간: {_initialRemainingDays}일",
+  "s739": "24시간 내 미등록 시 자동 반환",
+  "s740": "누적 체크인 {totalDays}일 — 체크인 {targetDays}일 시 보호 카드 1장 잠금 해제",
+  "s741": "📖 체크인 잠금 해제 규칙",
+  "s742": "• 누적 체크인(연속이 아님!)",
+  "s743": "• 끊어진 체크인도 누적 일수를 초기화하지 않음",
+  "s744": "• 잠금 해제 단계: 3/7/14/30일",
+  "s745": "💡 안심하고 체크인하세요, 끊어져도 괜찮아요!",
+  "s746": "이미 {_totalRegistered}명을 보호했어요 — 계속 초대하여 더 많은 보호 카드 획득",
+  "s747": "카드 {p1}장 발송 완료",
+  "s748": "접기",
+  "s749": "펼치기",
+  "s750": "아직 안 왔어요({p1})",
+  "s751": "만료됨",
+  "s752": "{h}시간 {m}분 남음",
+  "s753": "{m}분 {s}초 남음",
+  "s754": "카드가 자동 반환되었습니다",
+  "s755": "곧 만료됨",
+  "s756": "보호 코드가 복사되었습니다",
+  "s757": "TA에게 알림",
+  "s758": "«TA에게 알림»을 탭하여 한마디 걱정 표현을 선택하고, 복사 후 위챗에 붙여넣어 전송",
+  "s759": "보호 카드를 보냈는데, 아직 못 받으셨나요?\n👇 링크를 탭하여 나의 보호를 받아주세요\n{shareUrl}",
+  "s760": "보내드린 보호 카드가 곧 만료돼요~\n링크를 탭하여 당신이 무사히 있다는 걸 알려주세요 💛\n{shareUrl}",
+  "s761": "보호 카드가 다 만료되는데, 당신은 어디 있어요? 😂\n빨리 링크를 탭하여 제가 계속 당신을 지키게 해 주세요!\n{shareUrl}",
+  "s762": "보호 카드를 보냈어요 👇\n링크를 탭하여 받아가세요\n{shareUrl}",
+  "s763": "TA에게 마음 전하기",
+  "s764": "다른 문구로",
+  "s765": "복사하고 위챗 열기",
+  "s766": "재시도 완료: 성공 {succeeded}/{retried}건{p1}",
+  "s767": "재시도 실패, 나중에 다시 시도해 주세요",
+  "s768": "재시도 예외: {e}",
+  "s769": "이미 {_invitedCount}명을 초대하여 가입",
+  "s770": "선물 {_invitedCount}장 획득",
+  "s771": "상대방 호칭(선택), 예\"엄마\"",
+  "s772": "축복 메시지 선택",
+  "s773": "커스텀 축복 메시지",
+  "s774": "전하고 싶은 말을 적어주세요...",
+  "s775": "앨범에 저장",
+  "s776": "생체 신호 보호",
+  "s777": "보호 지표",
+  "s778": "오늘의 신체 신호를 기록하고 언제든 주동적으로 공유",
+  "s779": "이상 시 보호 서클에 안부를 전하도록 알림",
+  "s780": "iPhone에서 건강 데이터 권한을 부여해 주세요",
+  "s781": "iOS «설정 → 건강 → 데이터 출처 및 접근 권한 → Zaine → 모두 켜기»에서 권한을 부여하면 이 페이지 데이터가 즉시 동기화됩니다.",
+  "s782": "다시 감지",
+  "s783": "읽는 중…",
+  "s784": "동기화 중…",
+  "s785": "동기화하고 보호 서클에 안부 전하기",
+  "s786": "데이터 동기화: {_lastUpdated}",
+  "s787": "아직 건강 데이터를 동기화하지 않았습니다",
+  "s788": "동기화 성공, 보호 서클에 안부를 전했습니다 ❤️",
+  "s789": "이상 시 자동으로 보호 서클에 알림",
+  "s790": "장시간 무활동 등 이상을 감지하면 자동으로 대신 알림",
+  "s791": "꺼짐, 이상 시 앱 내에서 본인에게만 알림",
+  "s792": "켜짐: 이상 시 자동으로 보호 서클에 알림",
+  "s793": "꺼짐: 이상 시 앱 내에서만 알림",
+  "s794": "혈중 산소량",
+  "s795": "보행 안정성",
+  "s796": "혈압",
+  "s797": "단위: mmHg",
+  "s798": "오늘 활동",
+  "s799": "{steps} 걸음",
+  "s800": "운동 {exercise}분 · 서기 {stand}시간",
+  "s801": "Apple Watch 착용 필요",
+  "s802": "오늘 {min}–{max} bpm",
+  "s803": "지난 24시간",
+  "s804": "낙상 위험 평가",
+  "s805": "안정 · 낙상 위험 낮음",
+  "s806": "양호 · 주의 권장",
+  "s807": "낮음 · 낙상 위험 높음",
+  "s808": "데이터 이상",
+  "s809": "어젯밤 수면",
+  "s810": "{hours}시간 {minutes}분",
+  "s811": "데이터 없음",
+  "s812": "깊은 수면",
+  "s813": "핵심 수면",
+  "s814": "데이터 출처: HealthKit(iPhone 및 Apple Watch 포함 가능)",
+  "s815": "생리 중",
+  "s816": "비생리",
+  "s817": "추적 미설정",
+  "s818": "여성 생리 추적",
+  "s819": "{cycleDay}일차",
+  "s820": "평균 주기",
+  "s821": "{avgCycle}일",
+  "s822": "다음 예측",
+  "s823": "데이터 부족",
+  "s824": "생리 날짜를 수동으로 기록하면 시스템이 자동으로 주기를 계산하고 다음 생리 시기를 예측합니다",
+  "s825": "생리 기록",
+  "s826": "기록 시작",
+  "s827": "내일",
+  "s828": "{diff}일 후",
+  "s829": "더 많은 신체 데이터",
+  "s830": "안정 시 심박수",
+  "s831": "심박 변이 HRV",
+  "s832": "호흡수",
+  "s833": "회/분",
+  "s834": "손목 온도",
+  "s835": "밤새 착용 필요",
+  "s836": "보행 거리",
+  "s837": "활동 에너지",
+  "s838": "kcal",
+  "s839": "심전도 · 청력 · 체력 등 전체 데이터",
+  "s840": "이 데이터는 Apple이 시스템 «건강» 앱에서만 제공",
+  "s841": "iPhone에서 시스템 «건강» 앱을 열어 확인해 주세요",
+  "s842": "건강 데이터는 Apple HealthKit에서 제공됩니다\n참고용이며 의료 진단 근거로 삼지 않습니다",
+  "s843": "✅ 위치 권한이 켜졌습니다!",
+  "s844": "위치 권한 필요",
+  "s845": "이전에 위치 권한을 거부하셨습니다. 시스템 설정에서 켜 주세요.\n\n설정 경로:\n개인정보 보호 → 위치 서비스 → Zaine → «앱 사용 중»",
+  "s846": "설정하러 가기",
+  "s847": "위치 권한이 켜져 있지 않습니다. 긴급 도움에는 위치가 필요합니다.",
+  "s848": "위치 권한이 여전히 켜져 있지 않습니다. «사용 중 허용»으로 설정되었는지 확인해 주세요",
+  "s849": "북위 {p1}°",
+  "s850": "동경 {p1}°",
+  "s851": "긴급 도움",
+  "s852": "긴급 도움 페이지 로드 이상",
+  "s853": "오류 정보: {e}",
+  "s854": "프로필",
+  "s855": "연락처",
+  "s856": "위치",
+  "s857": "📱 휴대폰 번호 설정",
+  "s858": "설정 후 긴급 도움 문자에 귀하의 휴대폰 번호가 포함됩니다",
+  "s859": "휴대폰 번호",
+  "s860": "올바른 11자리 휴대폰 번호를 입력해 주세요",
+  "s861": "휴대폰 번호가 {normalizedPhone}으로 설정되었습니다",
+  "s862": "북위 ",
+  "s863": "동경 ",
+  "s864": "북위 {p1}°",
+  "s865": "동경 {p1}°",
+  "s866": "알 수 없는 주소",
+  "s867": "[Zaine 긴급 도움]",
+  "s868": "구조 요청자: {p1}",
+  "s869": "휴대폰 번호: {p1}",
+  "s870": "나이: {p1}",
+  "s871": "혈액형: {_bloodType}",
+  "s872": "병력: {_disease}",
+  "s873": "약물: {_medicine}",
+  "s874": "알레르기: {_allergy}",
+  "s875": "메모: {_emergencyNote}",
+  "s876": "구",
+  "s877": "구 ",
+  "s878": "현",
+  "s879": "현 ",
+  "s880": "시",
+  "s881": "시 ",
+  "s882": "주소: {addrBroken}",
+  "s883": "🍎 Apple 지도 내비",
+  "s884": "📍 Google 지도 내비",
+  "s885": "⚠️ 위치 확인 실패, 즉시 회신하여 위치를 확인해 주세요!",
+  "s886": "가능하시면 현재 위치를 설명해 주세요(예: XX 사거리, XX 아파트, XX 쇼핑몰 근처)",
+  "s887": "가능하시면 저에게 연락하거나 {num}로 전화해 주세요!",
+  "s888": "Zaine - 독거 보호 앱",
+  "s889": "당신",
+  "s890": "[Zaine·긴급 도움] {r}님, 저는 {s}입니다. 제가 위험에 처했을 수 있어 «Zaine»을 통해 실시간 위치와 도움 요청 정보를 보냈습니다. 빨리 아래 링크를 열어 제 위치를 보고, {num} 구급 전화를 대신 걸어주세요! {shortUrl}",
+  "s891": "위치 기록",
+  "s892": "날짜 선택",
+  "s893": "yyyy년MM월dd일",
+  "s894": "전환",
+  "s895": "위치 기록이 없습니다",
+  "s896": "위치 추적을 켜면 5분마다 위치를 기록합니다",
+  "s897": "위치 기록 {p1}",
+  "s898": "정밀도±{p1}m",
+  "s899": "위도: {p1}",
+  "s900": "경도: {p1}",
+  "s901": "위치 정밀도 약 {p1}미터(수치가 작을수록 정확)",
+  "s902": "정지",
+  "s903": "보행",
+  "s904": "달리기",
+  "s905": "자전거",
+  "s906": "운전",
+  "s907": "오늘 궤적",
+  "s908": "궤적 목록",
+  "s909": "오늘 궤적 기록이 없습니다",
+  "s910": "위치 공유를 켜면 여기에 활동 지도가 표시됩니다",
+  "s911": "오늘 이동",
+  "s912": "활동 범위",
+  "s913": "0분",
+  "s914": "펜스 내 체류",
+  "s915": "{h}시간 {p1}분",
+  "s916": "{min}분",
+  "s917": "기록이 저장되었습니다",
+  "s918": "생리 기록",
+  "s919": "시작 날짜",
+  "s920": "시작 날짜 선택",
+  "s921": "종료 날짜(선택)",
+  "s922": "종료 날짜 선택",
+  "s923": "양 중량",
+  "s924": "증상(선택)",
+  "s925": "메모(선택)",
+  "s926": "느낌을 기록해 주세요...",
+  "s927": "기록 저장",
+  "s928": "시작하기",
+  "s929": "휴대폰 번호를 입력하고 안전 보호를 즉시 시작",
+  "s930": "휴대폰 번호 로그인, 즉시 시작",
+  "s931": "휴대폰 번호를 입력해 주세요",
+  "s932": "누군가 당신에게 보호 코드를 보냈나요?",
+  "s933": "보호 코드를 입력하고 한 번에 바인딩 완료 →",
+  "s934": "Zaine, 혼자 사는 당신을 지켜요",
+  "s935": "보호 코드 입력",
+  "s936": "보호 코드는 상대방이 제공하며, 입력하면 상대방과 보호 관계가 맺어집니다",
+  "s937": "예: TFABT4",
+  "s938": "보호 코드를 입력해 주세요",
+  "s939": "보호 코드는 최소 4자리",
+  "s940": "유효하지 않은 보호 코드",
+  "s941": "인증 실패, 네트워크를 확인해 주세요",
+  "s942": "✅ 보호 코드가 저장되었습니다. 로그인 후 자동 바인딩됩니다",
+  "s943": "확인",
+  "s944": "Apple 로그인 실패: {p1}",
+  "s945": "Apple 로그인 실패: {e}",
+  "s946": "독거 생활의 세심한 보호자",
+  "s947": "홀로 지내는 매 밤\n당신은 외롭지 않습니다",
+  "s948": "당신의 매 밤을 지켜요",
+  "s949": "필요할 때 능동적으로 도움 요청",
+  "s950": "실시간 위치, 보호자가 즉시 대응",
+  "s951": "당신을 사랑하는 사람들이 더 이상 불안해하지 않도록",
+  "s952": "Zaine — 당신을 걱정하는 사람들이 당신이 잘 있다는 걸 알게 하세요",
+  "s953": "건강 프로필을 완성해 주세요",
+  "s954": "구조대가 최초 순간에 당신의 상황을 파악하도록",
+  "s955": "핵심 정보, 정밀 보호",
+  "s956": "혈액형 —— 수혈 시 핵심 참고",
+  "s957": "약물 알레르기 —— 2차 피해 방지",
+  "s958": "병력 메모 —— 의사 판단에 도움",
+  "s959": "이 정보는 도움 요청이 발생할 때만 전송됩니다",
+  "s960": "보호자를 추가하세요",
+  "s961": "긴급 연락처 = 귀하의 안전망",
+  "s962": "가족이나 친구를 최소 1명 추가",
+  "s963": "도움 요청 시 우선순위 순으로 알림",
+  "s964": "구조 문자+위치 빠르게 전송",
+  "s965": "드래그하여 우선순위 조정 가능",
+  "s966": "그들은 당신이 가장 필요할 때 메시지를 받게 됩니다",
+  "s967": "위치 권한 켜기",
+  "s968": "우리는 약속합니다: 일상 위치를 절대 모니터링하지 않습니다",
+  "s969": "도움 요청 시에만 한 번 위치를 가져옵니다",
+  "s970": "평소에는 추적·모니터링·업로드를 하지 않습니다",
+  "s971": "직접 도움을 요청할 때만 위치 파악",
+  "s972": "미터 단위 정밀, 지도 링크 첨부",
+  "s973": "귀하의 개인정보, 우리는 목숨 걸고 수호합니다",
+  "s974": "긴급 도움 문자에 귀하의 휴대폰 번호가 포함됩니다",
+  "s975": "귀하의 정보는 오직 평안 수호와 친지 상호 돕기에만 사용됩니다",
+  "s976": "미등록 휴대폰 번호는 자동으로 계정 생성",
+  "s977": "도움 요청 시 보호자가 귀하의 정확한 위치를 즉시 알 수 있도록 위치 권한이 필요합니다.",
+  "s978": "우리는 약속합니다:",
+  "s979": "• 평소에는 귀하의 위치를 추적·모니터링·업로드하지 않습니다",
+  "s980": "• 직접 도움을 요청할 때만 한 번 위치를 가져옵니다",
+  "s981": "• 귀하의 개인정보, 우리는 목숨 걸고 수호합니다",
+  "s982": "계속",
+  "s983": "로그인 중...",
+  "s984": "로그인 / 등록",
+  "s985": "유효한 휴대폰 번호를 입력해 주세요",
+  "s986": "네트워크 연결 시간 초과, 네트워크를 확인한 후 다시 시도해 주세요",
+  "s987": "네트워크 연결 실패, 네트워크를 확인한 후 다시 시도해 주세요",
+  "s988": "네트워크 요청 시간 초과, 네트워크를 확인한 후 다시 시도해 주세요",
+  "s989": "안전 연결 실패, 네트워크 환경을 확인해 주세요",
+  "s990": "서버가 바쁩니다",
+  "s991": "서버가 빈 응답을 반환했습니다",
+  "s992": "서버 응답 이상",
+  "s993": "서버 응답 형식 오류",
+  "s994": "로그인 실패, 나중에 다시 시도해 주세요",
+  "s995": "보호 초대",
+  "s996": "휴대폰 번호 {inviterPhone} 사용자가 당신을 긴급 연락처로 등록했습니다",
+  "s997": "상대방도 당신을 지키길 원하시나요?",
+  "s998": "서로 보호",
+  "s999": "  서로의 상태를 확인하고, 긴급 상황 시 서로 도울 수 있습니다",
+  "s1000": "«필요 없음»을 선택할 수도 있으며, 상대방의 긴급 연락처로만 남을 수 있습니다",
+  "s1001": "필요 없음",
+  "s1002": "거리를 넘은 온정의 전달",
+  "s1003": "메이 씨",
+  "s1004": "편지가 당신을 대하듯, 평안하고 기쁜 날 되기를.",
+  "s1005": "사랑하는",
+  "s1006": "24시간 생체 신호 보호",
+  "s1007": "심박, 혈압, 수면, 모두 손안에",
+  "s1008": "당신만의 전용 안전 네트워크",
+  "s1009": "필요할 때 한 번에 모든 보호자에게 알림",
+  "s1010": "보호 코드를 입력해 주세요",
+  "s1011": "교환 실패",
+  "s1012": "보호 관계가 맺어졌습니다",
+  "s1013": "당신은 이미 {senderName}님의 보호자가 되었습니다\n서로의 안전을 지키며 보호할 수 있습니다",
+  "s1014": "상대방의 보호 코드를 받으셨다면 여기에서 직접 입력하여 바인딩을 완료할 수 있습니다",
+  "s1015": "보호 코드",
+  "s1016": "예: ABC123",
+  "s1017": "보호 코드는 상대방이 앱 내에서 제시하며, 상대방에게 요청해 주세요",
+  "s1018": "바인딩 확인",
+  "s1019": "낙상 미응답, 보호자 알림 여부를 확인해 주세요",
+  "s1020": "✅ 안부 확인 완료!",
+  "s1021": "📱 휴대폰 낙상 감지가 켜졌습니다(간소화 버전)",
+  "s1022": "📱 휴대폰 낙상 감지가 꺼졌습니다",
+  "s1023": "위치 권한을 켜 주세요",
+  "s1024": "안전",
+  "s1025": "보통",
+  "s1026": "주의 필요",
+  "s1027": "안전 상태",
+  "s1028": "정기 확인",
+  "s1029": "위치 추적",
+  "s1030": "미확인 이벤트 있음",
+  "s1031": "귀하의 안전 보호가 모두 켜졌습니다. 함께 귀하의 평안을 지켜요.",
+  "s1032": "정기 확인이 켜져 있습니다. 더 포괄적인 보호를 위해 위치 추적을 켜는 것을 권장합니다.",
+  "s1033": "정기 확인과 위치 추적을 켜어 더 완전한 보호 체계를 구축하는 것을 권장합니다.",
+  "s1034": "안전 팁",
+  "s1035": "하루에 최소 한 번은 평안을 확인할 것을 권장",
+  "s1036": "위치 추적을 켜면 긴급 시 빠르게 위치 파악 가능",
+  "s1037": "Apple Watch를 연결하면 건강 데이터 동기화",
+  "s1038": "긴급 연락처가 정확한지 정기적으로 확인해 주세요",
+  "s1039": "소셜 상호작용",
+  "s1040": "엄마",
+  "s1041": "아빠",
+  "s1042": "단짝 소미",
+  "s1043": "메시지가 없습니다",
+  "s1044": "당신을 지키는 사람들과 상호작용을 시작해 보세요~",
+  "s1045": "이모티콘을 보냈습니다",
+  "s1046": "체크인하여 평안 전달",
+  "s1047": "긴급 도움을 보냈습니다",
+  "s1048": "새 성취 잠금 해제",
+  "s1049": "아직 이모티콘을 받지 못했습니다",
+  "s1050": "당신을 지키는 사람들이 이모티콘을 보낼 거예요~",
+  "s1051": "어제",
+  "s1052": "이번 주",
+  "s1053": "{p1}월 {p2}일",
+  "s1054": "건강",
+  "s1055": "체크인",
+  "s1056": "생리",
+  "s1057": "심박 추세",
+  "s1058": "혈중 산소 추세",
+  "s1059": "수면 시간",
+  "s1060": "분",
+  "s1061": "건강 데이터를 지능적으로 분석하여 맞춤 제안을 제공",
+  "s1062": "설정 → 건강 → 데이터 출처 및 접근 권한 → Zaine → 모두 켜기",
+  "s1063": "iPhone «설정 → 건강»을 열어 수동으로 권한을 부여해 주세요",
+  "s1064": "구독 상품이 아직 준비되지 않았습니다. 나중에 다시 시도해 주세요",
+  "s1065": "⏰ 구독 상품을 준비 중입니다\nApple 심사를 통과한 후 2-24시간 내 적용",
+  "s1066": "App Store 구매 서비스를 사용할 수 없습니다. 나중에 다시 시도해 주세요",
+  "s1067": "구독 상품을 찾을 수 없습니다({productId}). 나중에 다시 시도하거나 고객센터에 문의해 주세요",
+  "s1068": "네트워크",
+  "s1069": "구매 실패: 네트워크 불안정, 확인 후 다시 시도해 주세요\n(샌드박스 테스트에서는 VPN 해제 권장)",
+  "s1070": "인증 실패, 앱을 재시작하고 다시 시도해 주세요",
+  "s1071": "⚠️ 결제 인증 실패\n앱을 재시작하여 자동 재시도하거나 고객센터에 문의해 주세요",
+  "s1072": "인증 실패: {e}",
+  "s1073": "⚠️ 네트워크 이상, 앱을 재시작하여 자동 재시도하세요",
+  "s1074": "구매가 취소되었습니다",
+  "s1075": "구매 기록이 복원되었습니다",
+  "s1076": "복원할 구매 기록을 찾을 수 없습니다",
+  "s1077": "yyyy년M월d일",
+  "s1078": "Zaine",
+  "s1079": "당신의 보호 서클이 켜졌습니다",
+  "s1080": "당신의 보호 서클을 켜세요",
+  "s1081": "당신을 걱정하는 사람들이 지금 더 안심합니다",
+  "s1082": "당신을 걱정하는 사람들이 항상 당신이 있음을 알게 하세요",
+  "s1083": "보호 유효기간 ~ {p1}",
+  "s1084": "빠른 전화 3명",
+  "s1085": "빠른 문자 3명",
+  "s1086": "보호자 10명",
+  "s1087": "«내가 여기 있어» 한마디가 천 마디 말보다 낫습니다",
+  "s1088": "긴급 시, 3명의 연락처에 빠르게 알림",
+  "s1089": "원터치 도움, 앞의 3명의 연락처에 빠르게 전화하고 문자로 알려 초 단위로 대응",
+  "s1090": "최대 10명의 보호자, 온 가족이 안심",
+  "s1091": "부모, 짝, 절친… 모든 소중한 사람이 빠짐없이",
+  "s1092": "보호 카드, 배려를 더 많은 사람에게 전하세요",
+  "s1093": "초기 보호 카드 3장, 가족·친지를 초대해 보호 서클에 합류시키고 사랑이 흐르게",
+  "s1094": "보호력 비교",
+  "s1095": "보호 능력",
+  "s1096": "체험판",
+  "s1097": "스마트판",
+  "s1098": "긴급 연락처 상한",
+  "s1099": "5명",
+  "s1100": "10명",
+  "s1101": "긴급 빠른 전화",
+  "s1102": "1명",
+  "s1103": "3명",
+  "s1104": "긴급 빠른 문자",
+  "s1105": "스마트 보호",
+  "s1106": "작은 구독 하나, 큰 안심 하나",
+  "s1107": "매일 단 {p1}",
+  "s1108": "Apple 구독 관리로 자동 갱신",
+  "s1109": "구독 상품 로딩 중, 구매 탭 시 자동 새로고침",
+  "s1110": "⚠ App Store를 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요",
+  "s1111": "로딩 중...",
+  "s1112": "/월",
+  "s1113": "/년",
+  "s1114": "월간",
+  "s1115": "연간",
+  "s1116": "{p1}/년",
+  "s1117": "28% 절약",
+  "s1118": "지금 보호 시작",
+  "s1119": "지금 보호 시작 · 연간 결제가 더 저렴",
+  "s1120": "당신의 보호가 켜졌습니다",
+  "s1121": "긴급 시, 3명의 연락처를 빠르게 보호",
+  "s1122": "원터치 도움, 앞의 3명의 연락처에 빠르게 전화하고 문자로 알림",
+  "s1123": "최대 10명의 보호자",
+  "s1124": "부모, 짝, 절친, 모든 소중한 사람이 빠짐없이",
+  "s1125": "보호 카드로 배려 전하기",
+  "s1126": "가족·친지를 보호 서클에 초대하여 사랑이 흐르게",
+  "s1127": "보호 구독 관리",
+  "s1128": "Apple ID로 보호 구독을 관리하며 언제든 조정 가능",
+  "s1129": "Apple ID 관리로 이동",
+  "s1130": "당신의 신뢰, 저희가 정성껏 지킵니다",
+  "s1131": "Apple 공식 결제",
+  "s1132": "언제든 취소 가능",
+  "s1133": "개인정보 보안",
+  "s1134": "구매 복원",
+  "s1135": "≈{p1} {p2}/월",
+  "s1136": "≈$5.00/월",
+  "s1192": "매월 자동 갱신",
+  "s1193": "매년 자동 갱신",
+  "s1194": "{p1}/월(약 {p2}/일)",
+  "s1195": "{p1}/년(약 {p2}/일)",
+  "s1137": " · 월간 {p1}",
+  "s1138": " · 연간 {p1}",
+  "s1139": "개인정보 처리방침 보기",
+  "s1140": "서비스 약관(이용자 계약) 보기",
+  "s1141": "페이지를 열 수 없습니다: {url}",
+  "s1142": "소량",
+  "s1143": "약간 적음",
+  "s1144": "정상",
+  "s1145": "약간 많음",
+  "s1146": "다량",
+  "s1147": "복통",
+  "s1148": "허리통증",
+  "s1149": "두통",
+  "s1150": "유방 팽만감",
+  "s1151": "피로",
+  "s1152": "기분 변동",
+  "s1153": "식욕 증가",
+  "s1154": "불면",
+  "s1155": "여드름",
+  "s1156": "변비",
+  "s1157": "서버가 빈 응답을 반환했습니다 (HTTP {p1})",
+  "s1158": "서버가 바쁩니다. 나중에 다시 시도해 주세요",
+  "s1159": "요청이 너무 빈번합니다. 나중에 다시 시도해 주세요",
+  "s1160": "서버 응답 이상 (HTTP {p1})",
+  "s1161": "서버 응답 형식 오류 (HTTP {p1})",
+  "s1162": "매일 체크인 알림",
+  "s1163": "매일 체크인을 완료하도록 알려 보호자가 당신이 안전함을 알게",
+  "s1164": "체크인할 시간이에요 🏠",
+  "s1165": "«Zaine»을 열어 오늘 체크인을 완료하고 보호자를 안심시켜 주세요 ❤️",
+  "s1166": "당일 체크인을 하지 않을 때의 추가 알림",
+  "s1167": "체크인 잊지 마세요 💙",
+  "s1168": "오늘 아직 체크인하지 않았어요. 3초만에 안부를 전해 보호자를 안심시켜 주세요",
+  "s1169": "StoreKit을 사용할 수 없습니다. 나중에 다시 시도해 주세요",
+  "s1170": "구매 요청 시작 실패",
+  "s1171": "구매 실패: {lastError}",
+  "s1172": "네트워크 연결이 불안정합니다\n네트워크를 확인한 후 다시 시도해 주세요\n(샌드박스 테스트 환경에서는 VPN 해제 필요)",
+  "s1173": "샌드박스 서비스를 일시적으로 사용할 수 없습니다\n나중에 다시 시도하거나 앱을 재시작해 주세요",
+  "s1174": "구매에 문제가 발생했습니다 ({p1}...)",
+  "s1175": "구매 예외: {errStr}",
+  "s1176": "상품을 찾을 수 없습니다: {productId}",
+  "s1177": "구매 실패",
+  "s1180": "친구가 보호 코드를 보냈나요? 여기서 바인딩",
+  "s1181": "보호 코드가 있습니다",
+  "s1182": "보호 코드가 기록되었습니다",
+  "s1183": "상대방의 보호 코드 입력",
+  "s1184": "먼저 입력해 두면, 로그인 성공 후 자동으로 보호 관계가 맺어집니다",
+  "s1185": "{senderName}님의 보호 코드를 확인했습니다. 로그인 성공 후 자동으로 맺어집니다",
+  "s1186": "상대방의 보호 코드를 입력해 주세요",
+  "s1187": "보호 코드가 유효하지 않거나 만료되었습니다",
+  "s1188": "네트워크 이상, 나중에 다시 시도해 주세요",
+  "s1189": "친구에게 공유",
+  "s1190": "내 보호 코드",
+  "s1210": "앨범에서 선택",
+  "s1212": "친지에게 제시",
+  "s1191": "위의 QR코드를 스캔하거나, «Zaine»에서 보호 코드를 입력하세요\n그러면 나와 보호 관계가 맺어집니다",
+  "z0607": "{p1}님이 떠났습니다",
+  "z0003": "{p1}일 전",
+  "z0002": "{p1}시간 전",
+  "z0001": "{p1}분 전",
+  "z0606": "펜스 {p1}개 · {p2}개가 구역 내",
+  "z0611": "{p1} ({p2}미터)",
+  "z0562": "위치 기록 {p1}개",
+  "z0579": "위치 포인트 {p1}개 · 탭하여 상세 보기",
+  "z0595": "Apple Watch 페어링됨 · 백그라운드 보호 중",
+  "z0594": "Apple Watch 정밀 감지 중",
+  "z0582": "Apple Watch 낙상 감지",
+  "z0601": "Apple Watch 낙상 감지(정밀판)",
+  "z0599": "⚠ 확인 대기",
+  "z0598": "✓ 확인됨",
+  "z0551": "오전 {p1}시",
+  "z0543": "오전 9시",
+  "z0530": "마지막 확인: {p1}",
+  "z0564": "마지막 기록",
+  "z0552": "오후 {p1}시",
+  "z0544": "오후 6시",
+  "z0025": "정오 12시",
+  "z0554": "위치 공유",
+  "z0603": "휴대폰의 가속도 센서로 낙상을 감지하며, 정밀도는 Apple Watch보다 낮지만 \"있느니 없는 것보다 낫습니다\". Apple Watch가 없는 사용자에게 적합합니다.",
+  "z0555": "이동 동선의 안전을 보호",
+  "z0565": "추적 중지",
+  "z0592": "휴대폰 감지 끄기",
+  "z0550": "새벽 {p1}시",
+  "z0549": "새벽 0시",
+  "z0557": "보호자가 당신의 실시간 위치를 볼 수 있습니다 · {p1}",
+  "z0525": "정기 안부 확인",
+  "z0573": "실시간",
+  "z0567": "실시간 추적 중 · ⚡전력 소모 높음",
+  "z0585": "켜짐",
+  "z0583": "연결됨 · 정밀 감지",
+  "z0556": "켜기",
+  "z0593": "휴대폰 감지 켜기",
+  "z0566": "추적 시작",
+  "z0561": "추적 시작 전 선택 사항",
+  "z0596": "휴대폰 감지 중 · 간소화판",
+  "z0026": "휴대폰 낙상 감지(간소화판)",
+  "z0541": "워치 심박",
+  "z0534": "워치 심박 자동 확인",
+  "z0529": "워치가 당신을 감지하면 확인, 안심 보호",
+  "z0526": "알림 빈도",
+  "z0542": "오전 7시",
+  "z0024": "시간 예약",
+  "z0546": "오후 10시",
+  "z0545": "오후 9시",
+  "z0553": "저녁 {p1}시",
+  "z0575": "일반",
+  "z0568": "일반 추적 중 · 추천 모드",
+  "z0563": "오늘 궤적 기록이 없습니다",
+  "z0588": "낙상 기록이 없으며 감지 시스템이 작동 중입니다",
+  "z0586": "최근 낙상 ({p1}건 확인 대기)",
+  "z0587": "최근 낙상 기록",
+  "z0581": "미사용",
+  "z0023": "미설정",
+  "z0605": "안전 구역이 설정되지 않았습니다",
+  "z0584": "연결 안 됨",
+  "z0600": "본 기능은 두 가지 낙상 감지 방식을 제공합니다:",
+  "z0591": "기록 보기",
+  "z0590": "기록 보기 ({p1})",
+  "z0022": "상세 보기",
+  "z0580": "보행 안정성 & 낙상 감지",
+  "z0578": "15분마다",
+  "z0572": "15분마다 업데이트",
+  "z0574": "30초마다",
+  "z0570": "30초마다 업데이트",
+  "z0576": "5분마다",
+  "z0571": "5분마다 업데이트",
+  "z0539": "매주",
+  "z0536": "매주 알림 · {p1}",
+  "z0538": "매일",
+  "z0535": "매일 알림 · {p1}",
+  "z0547": "시간 추가",
+  "z0577": "절전",
+  "z0569": "절전 추적 중 · 🔋절전",
+  "z0540": "안전 구역 이탈",
+  "z0608": "안전 구역을 떠날 때 보호자에게 알릴지 선택할 수 있습니다",
+  "z0528": "안전 구역 이탈 시 자동 확인, 고정 시간 불필요",
+  "z0533": "안전 구역 이탈 시 자동 확인",
+  "z0532": "즉시 안부 확인",
+  "z0610": "펜스 관리",
+  "z0015": "사용자 정의",
+  "z0537": "사용자 정의 시간 · {p1}",
+  "z0527": "트리거 방식",
+  "z0609": "안전 펜스 설정",
+  "z0589": "낙상 감지 데이터는 안전 참고용이며 의료 진단 근거로 삼지 않습니다",
+  "z0604": "낙상 감지 데이터는 안전 참고용이며 의료 진단 근거로 삼지 않습니다.",
+  "z0558": "궤적 데이터 수집 중...",
+  "z0560": "작동 중",
+  "z0531": "연속 {p1}회 미확인",
+  "z0559": "추적 모드",
+  "z0548": "알림 시간 선택",
+  "z0602": "Apple Watch Series 4 이상 기종이 필요합니다. 시계의 가속도 센서와 자이로스코프를 이용해 낙상을 정밀하게 감지합니다. 낙상 감지 시 확인 후 보호자에게 알릴 수 있습니다.",
+  "z0597": "Apple Watch가 필요하거나 휴대폰 감지를 켜야 합니다",
+  "z0890": "{p1}주 {p2} · 체크인함",
+  "z0891": "{p1}주 {p2} · 미체크인",
+  "z0889": "{p1}월",
+  "z0886": "1년",
+  "z0884": "30일",
+  "z0883": "7일",
+  "z0885": "90일",
+  "z0892": "많음",
+  "z0004": "일",
+  "z0896": "현재 연속",
+  "z0888": "총 체크인 {p1}일 · 연속 {p2}일 · 최장 {p3}일",
+  "z0893": "최근 {p1}일간 체크인 기록이 없습니다",
+  "z0897": "이번 주 체크인",
+  "z0894": "매일 체크인하여 안전 달력을 밝혀보세요",
+  "z0887": "체크인 히트맵",
+  "z0895": "체크인 통계",
+  "z0663": "{p1}일",
+  "z0654": "{p1}일",
+  "z0655": "{p1}일",
+  "z0659": "다음 생리",
+  "z0662": "주기 길이",
+  "z0646": "건강 개요 페이지에서 생리 데이터를 기록하면 주기 분석을 볼 수 있습니다",
+  "z0651": "안전기",
+  "z0652": "가임기",
+  "z0660": "가임 창",
+  "z0645": "생리 기록이 없습니다",
+  "z0656": "{p1}일차",
+  "z0661": "{p1}–{p2}일차",
+  "z0647": "생리 주기",
+  "z0649": "생리 {p1}일차",
+  "z0658": "생리 예측",
+  "z0653": "최근 기록",
+  "z0657": "예측",
+  "z0650": "{p1}일 후 예상",
+  "z0666": "이름 · 나이 · 혈액형",
+  "z0029": "건강 프로필 완성",
+  "z0668": "아래 버튼 탭 → 시스템 창 팝업 → «허용» 탭",
+  "z0671": "간단 {p1}단계, 한 번 설정하면 영구 적용",
+  "z0667": "최소 한 명의 가족이나 친구를 연결",
+  "z0669": "긴급 도움을",
+  "z0672": "마지막 단계만 남았어요!",
+  "z0670": "언제든 사용 가능",
+  "z0635": "위치 권한이 켜져 있습니다. 도움 요청 시 정확한 위치를 보낼 수 있습니다",
+  "z0634": "보내러 가기",
+  "z0028": "켜러 가기",
+  "z0632": "추가하러 가기",
+  "z0633": "보호 카드 1장 보내기",
+  "z0629": "핵심 건강 정보를 입력하면 중요한 순간에 도움이 됩니다",
+  "z0644": "보호 선봉 · 초보 미션 모두 완료",
+  "z0643": "완료됨",
+  "z0638": "완료! 계속 체크인하여 더 많은 배지 잠금 해제 🏆",
+  "z0639": "연속 체크인 {p1}일, {p2}일 더 유지하세요 💪",
+  "z0627": "초보 미션 모두 완료!",
+  "z0628": "초보 보호 미션",
+  "z0640": "매일 체크인하여 보호자가 당신이 안전함을 알게",
+  "z0636": "도움 요청 시에만 보호자에게 정확한 위치를 보낼 수 있습니다",
+  "z0630": "보호자 1명 추가",
+  "z0631": "긴급 연락처는 자동으로 보호자가 됩니다",
+  "z0641": "배지 잠금 해제: 보호 선봉",
+  "z0642": "진행 중",
+  "z0637": "연속 체크인 3일",
+  "z0772": "좋은 아침",
+  "z0774": "좋은 오후",
+  "z0773": "점심 인사",
+  "z0010": "밤이 깊었네요",
+  "z0771": "좋은 아침",
+  "z0775": "좋은 저녁",
+  "z0722": "{p1}세",
+  "z0732": "{p1}, {p2}",
+  "z0734": "https://maps.apple.com/?daddr={p1},{p2}&q={p3}",
+  "z0727": "━━━━━━━━ 구조자 위치 정보 ━━━━━━━━",
+  "z0709": "✅ 전체 {p1}명의 보호인에게 전송 완료",
+  "z0741": "위치 정보",
+  "z0712": "스마트판으로 업그레이드하여 모든 보호인 알림 잠금 해제",
+  "z0713": "문자 보내기: {p1}",
+  "z0728": "주소",
+  "z0733": "좌표: ",
+  "z0030": "전송됨",
+  "z0719": "클립보드에 복사되었습니다",
+  "z0716": "모든 연락처의 전화 걸기를 완료했습니다",
+  "z0737": "전화 완료",
+  "z0742": "획득됨",
+  "z0740": "대기 중 전송",
+  "z0738": "대기 중 전화",
+  "z0708": "괜찮아요",
+  "z0711": "더 많은 보호인",
+  "z0721": "미설정",
+  "z0735": "다음 조치를 취하고 있습니다:",
+  "z0720": "구조 요청자",
+  "z0718": "구조 메시지 미리보기(탭하여 펼치기)",
+  "z0717": "구조 메시지(탭하여 접기)",
+  "z0724": "병력",
+  "z0739": "문자 알림",
+  "z0707": "긴급 도움 발생",
+  "z0736": "긴급 연락처 전화",
+  "z0729": "Apple 지도",
+  "z0725": "약물",
+  "z0743": "획득 중...",
+  "z0723": "혈액형",
+  "z0731": "지금 당장 저에게 연락하거나 {num}로 전화해 주세요!\nZaine - 독거 보호 앱",
+  "z0726": "알레르기",
+  "z0730": "Google 지도",
+  "z0031": "(좌표 알 수 없음)",
+  "z0715": "(완료됨)",
+  "z0714": "📞 {p1} 전화 걸기",
+  "z0710": "📨 {p1}/{p2}번째 연락처에게 구조 문자 전송: {p3}",
+  "z0744": "🚑 {num} 구급 전화 걸기",
+  "z0675": "오래 앉아있음 알림",
+  "z0696": "휴대폰 배터리를 충분히 유지하세요. 긴급할 때 그것이 당신의 생명줄입니다",
+  "z0687": "연락 유지",
+  "z0695": "충전 대비",
+  "z0679": "심장 주의",
+  "z0682": "배달 음식은 편리하지만 채소와 단백질을 챙겨 드세요",
+  "z0681": "잘 드세요",
+  "z0690": "복용 중인 약이 있다면 알람을 설정하여 놓치지 마세요",
+  "z0700": "실내 온도를 22-26℃로 유지하세요. 너무 춥거나 더우면 몸 상태에 영향",
+  "z0678": "되도록 23:30 전에 잠자리에 들어 7-8시간 수면",
+  "z0685": "창문 열어 환기",
+  "z0691": "기분 기록",
+  "z0697": "응급 지식",
+  "z0692": "기분이 가라앉을 때 적어보세요. 털어놓는 것이 치유의 첫걸음",
+  "z0680": "가슴이 두근거거나 답답할 때 무리하지 말고 즉시 {num}로 전화",
+  "z0689": "제때 복용",
+  "z0683": "디지털 디톡스",
+  "z0686": "아침저녁으로 각각 15분씩 환기하여 실내 공기를 상쾌하게",
+  "z0693": "문과 창문 점검",
+  "z0676": "45분마다 5분씩 일어나 움직여 목과 허리를 보호",
+  "z0688": "매주 최소 한 번은 가족이나 친구와 통화하여 스스로를 고립시키지 마세요",
+  "z0699": "온도 조절",
+  "z0674": "혼자 살면 물 마시는 걸 잊기 쉽습니다. 매시간 일어나 미지근한 물 한 컵",
+  "z0684": "취침 1시간 전에는 핸드폰을 내려 두뇌와 눈을 쉬게",
+  "z0694": "취침 전 문과 창문이 잠겼는지 확인, 안전 의식 늦추지 마세요",
+  "z0698": "10분 투자하여 심폐소생술(CPR)을 배워두세요. 중요한 순간에 도움이 됩니다",
+  "z0677": "규칙적인 생활",
+  "z0673": "물 자주 마시기",
+  "z0875": "{p1}{p2} · {p3}세 · {p4}",
+  "z0879": "체험 시연",
+  "z0876": "휴대폰 번호 미설정, 여기 탭하여 보충 →",
+  "z0874": "프로필 · 연락처 · 위치 준비 완료",
+  "z0877": "도움 요청 전송 중...",
+  "z0005": "도움 요청",
+  "z0878": "긴급 도움 탭하여 발생",
+  "z0873": "응급 상황에서만 사용, 긴급 연락처에 연락하고 위치 전송",
+  "z0505": "{p1}초 후 긴급 도움 자동 발생",
+  "z0506": "괜찮아요",
+  "z0503": "낙상 가능성 감지",
+  "z0504": "시스템이 귀하의 낙상을 감지했습니다.\n괜찮으시면 «괜찮아요»를 탭하세요.\n도움이 필요하면 «도움이 필요해요»를 탭하세요.",
+  "z0511": "시스템이 귀하의 낙상 가능성을 감지했습니다. 안전 상태를 확인해 주세요",
+  "z0508": "낙상 감지",
+  "z0510": "낙상 감지 알림",
+  "z0509": "낙상 감지 알림 통지",
+  "z0507": "도움이 필요해요",
+  "z0470": "GPS 위치 확인 중",
+  "z0491": "GPS 위치 확인 중...",
+  "z0477": "✅ {num} 통화 화면 열림",
+  "z0471": "✅ 위치 획득",
+  "z0481": "✅ 모든 연락처 알림 완료",
+  "z0474": "✅ 구조 문자 전송됨",
+  "z0500": "위는 시연입니다",
+  "z0484": "위는 시연이며 실제 정보를 전송하지 않았습니다",
+  "z0465": "시연 시작 준비 중...",
+  "z0466": "北京市朝阳区建国路88号SOHO现代城",
+  "z0492": "구조 문자 전송",
+  "z0499": "보호 서클에 실시간 위치 전송",
+  "z0480": "보호 서클 멤버에게 실시간 위치 전송",
+  "z0482": "엄마가 오고 있어요",
+  "z0487": "완료",
+  "z0496": "통화 화면 열림",
+  "z0493": "연락처 3명 알림 완료",
+  "z0475": "알림됨: 엄마, 아빠, 이 박사",
+  "z0502": "이해했으며, 도움 페이지로 돌아가기",
+  "z0498": "모든 멤버가 알림을 받았습니다",
+  "z0495": "{num} 전화",
+  "z0467": "구조 요청 중...",
+  "z0472": "구조 문자 전송 중...",
+  "z0476": "구급 전화 거는 중... {num}",
+  "z0469": "위치 정보 획득 중...",
+  "z0479": "긴급 연락처 알림 중...",
+  "z0501": "시연 중 실제 문자나 전화는 전송되지 않았습니다.\n실제 도움 요청은 귀하가 확인 후 보호인에게 연락하고 정확한 위치를 가져옵니다.",
+  "z0478": "사용자가 수동으로 구급 전화 가능",
+  "z0489": "사용자가 수동으로 도움 버튼을 탭하여 구조 요청",
+  "z0468": "사용자가 수동으로 도움 발생",
+  "z0485": "실제 도움 요청은 귀하가 확인 후 보호인에게 연락하고 위치 전송",
+  "z0490": "위치 획득",
+  "z0488": "도움 발생",
+  "z0021": "시스템 통화 화면으로 이동",
+  "z0473": "긴급 연락처 3명 알림",
+  "z0497": "보호 서클 알림",
+  "z0494": "긴급 연락처 알림",
+  "z0483": "🎉 시연 완료",
+  "z0486": "🎬 시연 모드",
+  "z0303": "iOS HealthKit 개인정보 모델에서는 항상 false, checkRealAuthStatus()를 사용하세요",
+  "z0014": "신체 이상 경보",
+  "z0304": "심박 과속 ({p1} bpm)",
+  "z0305": "심박 과소 ({p1} bpm)",
+  "z0306": "혈중 산소 포화도 낮음 ({p1}%)",
+  "z0307": "혈압 상승 감지({p1}/{p2} mmHg)",
+  "z0308": "혈압 하강 감지({p1} mmHg)",
+  "z0309": "호흡수 비정상 과속({p1} 회/분)",
+  "z0310": "호흡수 비정상 과소({p1} 회/분)",
+  "z0311": "체온 상승 감지({p1}°C)",
+  "z0312": "생리 체온 상승({p1}°C), 휴식하세요",
+  "z0313": "생리가 곧 다가올 수 있습니다(주기 {p1}일차)",
+  "z0314": "생리 주기가 깁니다(이미 {p1}일차, 평균 {p2}일)",
+  "z0315": "오늘 체크인 완료, 자동 체크인 건너뜀(손목시계에 건강 데이터 동기화 유지) fromHeartbeat={p1} hasWatchSignal={p2}",
+  "z0316": "Watch 심박 자동 체크인 실행 clientId={p1}",
+  "z0317": "체크인 시간 초과(10s) source={p1}",
+  "z0318": "체크인 예외 source={p1}: {p2}",
+  "z0319": "체크인 성공 source={p1} uid={p2}",
+  "z0320": "체크인 미성공(서버) source={p1}: {p2}",
+  "z0333": "정기 판단 체크인 완료: 전역={p1} uid({p2})={p3} today={p4} => true(로컬 히트)",
+  "z0334": "정기 판단 체크인 완료: 로컬 미히트, 서버 캐시 사용 => {p1} (today={p2})",
+  "z0335": "정기 판단 체크인 완료: 로컬 미히트, 서버 조회 checked_in_today={p1} (today={p2}) res={p3}",
+  "z0336": "정기 판단 체크인 완료: 서버 조회 예외({p1}), 로컬=false로 복귀",
+  "z0337": "워치가 당신을 감지했어요 💓",
+  "z0338": "안부를 전했나요? App을 열면 한 번에 확인",
+  "z0339": "연속 {p1}회 안부 미확인",
+  "z0340": "보호인에게 알리려면 App을 열어 수동으로 보호인에게 알리세요",
+  "z0341": "{p1}회",
+  "z0006": "정기 확인 알림",
+  "z0007": "평안 확인하도록 알림",
+  "z0342": "안부 확인 알림 💚",
+  "z0343": "오늘 아직 안부를 확인하지 않았습니다. 여기를 탭하여 체크인",
+  "z0344": "«{p1}»을(를) 떠남",
+  "z0345": "워치가 당신을 감지",
+  "z0346": "«{p1}»을(를) 떠났습니다. App을 열어 안부를 확인해 주세요",
+  "z0347": "심박이 감지되었습니다. App을 열어 안부를 확인해 주세요",
+  "z0348": "안전 구역을 떠났습니다. 자동으로 안부 확인 🛡️",
+  "z0349": "«{p1}»을(를) 떠나, 자동으로 평안 체크인 완료",
+  "z0350": "워치가 당신을 감지, 자동으로 안부 확인 💓",
+  "z0351": "심박이 감지되어 자동으로 평안 체크인 완료",
+  "z0352": "{p1}",
+  "z0353": "오늘 활동 기록이 거의 없습니다({p1} 걸음)",
+  "z0354": "오늘 활동이 적고 약 {p1}시간 정지해 있어요",
+  "z0355": "심박 {p1} bpm, 일반 범위를 벗어남",
+  "z0356": "오늘 심박 변동이 큽니다({p1}–{p2} bpm)",
+  "z0357": "Apple Watch가 최근 30일간 {p1}회의 심박 알림을 기록",
+  "z0358": "혈중 산소 {p1}%, 뚜렷하게 낮음",
+  "z0359": "혈중 산소 {p1}%, 평소보다 약간 낮음",
+  "z0360": "보행 안정성 {p1}%, 낙상 위험 높음",
+  "z0361": "어젯밤 {p1}시간만 잤어요",
+  "z0362": "어젯밤 수면 {p1}시간, 비정상적으로 김",
+  "z0008": "건강 데이터 없음",
+  "z0009": "Apple Watch를 착용하고 건강 권한을 켜면 여기에 오늘 상태가 표시됩니다",
+  "z0016": "아침 상태 좋음",
+  "z0017": "오늘 상태 안정적",
+  "z0018": "오늘 모든 것이 좋습니다",
+  "z0019": "몇 가지 참고할 점",
+  "z0363": "오늘 상태 양호, 가족에게 능동적으로 알릴 수 있어요",
+  "z0364": "보호 서클에 안부를 전할 것을 권장",
+  "z0365": "오늘 {p1} 걸음, 모든 신체 지표 정상, 언제든 가족에게 알릴 수 있어요",
+  "z0366": "모든 신체 지표 정상, 언제든 가족에게 알릴 수 있어요",
+  "z0367": "총 {p1}건의 알림, 반드시 문제인 것은 아니나 확인을 권장",
+  "z0368": "주의할 신호가 감지되었습니다. 가족에게 능동적으로 알려 가족이 덜 걱정하도록",
+  "z0369": "오늘 {p1} 걸음, 모든 신체 지표 정상, 가족을 안심시킬 수 있어요",
+  "z0370": "모든 신체 지표 정상, 가족을 안심시킬 수 있어요",
+  "z0371": "총 {p1}건의 알림, 반드시 문제인 것은 아니나 확인을 권장",
+  "z0372": "이상 신호가 감지되었습니다. 능동적으로 안부를 전하면 가족이 덜 걱정합니다",
+  "z0373": "사랑",
+  "z0374": "기쁨",
+  "z0375": "꽃",
+  "z0376": "햇살",
+  "z0377": "달",
+  "z0378": "클로버",
+  "z0379": "응원",
+  "z0380": "기원",
+  "z0381": "축하",
+  "z0382": "포옹",
+  "z0383": "좋아요",
+  "z0384": "승리",
+  "z0385": "무지개",
+  "z0386": "나비",
+  "z0387": "음악",
+  "z0388": "커피",
+  "z0389": "연속 7일 체크인",
+  "z0390": "연속 7일 체크인, 당신의 꾸준함을 보여",
+  "z0391": "연속 30일 체크인",
+  "z0392": "한 달 연속 체크인, 변함없는 보호 마음",
+  "z0393": "체크인 마스터",
+  "z0394": "누적 체크인 100일, 보호 달인이 되었어요",
+  "z0395": "첫 배려",
+  "z0396": "처음으로 보호 대상에게 이모티콘 전송",
+  "z0397": "온기 전하기",
+  "z0398": "누적 10회 이모티콘 배려 전송",
+  "z0399": "사랑 대사",
+  "z0400": "누적 50회 이모티콘 배려 전송",
+  "z0401": "예방 준비",
+  "z0402": "긴급 연락처 정보 설정 완료",
+  "z0403": "미리 준비",
+  "z0404": "긴급 도움 기능 한 번 테스트",
+  "z0405": "세 사람의 보호",
+  "z0406": "보호자 3명 보유",
+  "z0407": "보호 동맹",
+  "z0408": "보호자 5명 보유",
+  "z0409": "10명 보호",
+  "z0410": "가족·친지 10명 보호",
+  "z0411": "대신 refreshAllAchievements를 사용하여 11개 성취를 한 번에 새로고침하세요",
+  "z0412": "심박 높음",
+  "z0413": "현재 심박 {p1} bpm, 정상 안정 시 심박 범위보다 높음",
+  "z0414": "몸과 마음 이완",
+  "z0415": "심호흡이나 명상을 시도하여 심박을 낮추세요",
+  "z0020": "명상 시작",
+  "z0416": "심박 낮음",
+  "z0417": "현재 심박 {p1} bpm, 정상 범위보다 낮음",
+  "z0418": "심박 정상",
+  "z0419": "귀하의 심박 {p1} bpm은 건강 범위 내",
+  "z0420": "심폐 기능 우수",
+  "z0421": "귀하의 안정 시 심박이 낮아 심폐 기능이 좋습니다",
+  "z0422": "수면 부족",
+  "z0423": "어젯밤 수면이 {p1}시간뿐, 7-9시간 수면을 권장",
+  "z0424": "{p1}시간",
+  "z0425": "7-9시간",
+  "z0426": "수면 개선",
+  "z0427": "30분 일찍 누워 규칙적인 생활을 세우세요",
+  "z0428": "수면 알림 설정",
+  "z0429": "수면 충분",
+  "z0430": "어젯밤 수면이 충분하여 회복에 도움이 됩니다",
+  "z0431": "깊은 수면 부족",
+  "z0432": "깊은 수면이 {p1}%뿐, 회복 품질에 영향",
+  "z0433": "혈중 산소 낮음",
+  "z0434": "현재 혈중 산소 {p1}%, 호흡 건강 주의 권장",
+  "z0435": "호흡 건강 주의",
+  "z0436": "혈중 산소가 너무 낮습니다, 진료를 권장",
+  "z0437": "혈중 산소 정상",
+  "z0438": "혈중 산소 수준이 좋고 호흡기계가 건강",
+  "z0439": "스트레스 큼",
+  "z0440": "심박 변이가 낮아 신체가 고스트레스 상태임을 알림",
+  "z0441": "스트레스 완화",
+  "z0442": "심호흡, 요가, 명상을 시도하여 스트레스 완화",
+  "z0443": "스트레스 관리 양호",
+  "z0444": "심박 변이가 좋아 스트레스 관리가 잘 되고 있음",
+  "z0445": "생리 김",
+  "z0446": "현재 생리 {p1}일차, 지속적으로 길면 의사 상담 권장",
+  "z0447": "생리 관리",
+  "z0448": "보온하고 격렬한 운동을 피하며 미지근한 물을 많이 드세요",
+  "z0449": "주기 불규칙",
+  "z0450": "현재 주기 {p1}일, 정상 범위(21-35일) 밖",
+  "z0451": "{p1}일",
+  "z0452": "21-35일",
+  "z0453": "오늘 체크인",
+  "z0454": "오늘 아직 안부를 확인하지 않았습니다. 체크인하여 당신을 지키는 사람을 안심시키세요",
+  "z0455": "지금 체크인",
+  "z0456": "데이터 부족, 최소 2개 주기 기록 필요",
+  "z0457": "주기 데이터 이상",
+  "z0458": "기반 {p1}개 주기 예측",
+  "z0027": "이미지 생성 실패",
+  "z0612": "이미지 디코딩 실패",
+  "z0613": "배지 이미지가 앨범에 저장되었습니다",
+  "z0614": "저장 실패: {p1}",
+  "z0615": "체크인 성공 ✓",
+  "z0616": "당신은 스스로를 {p1}일 연속 지켜왔어요",
+  "z0617": "기다려 주세요",
+  "z0618": "기대합니다",
+  "z0619": "QR코드 스캔하여 «Zaine» 다운로드",
+  "z0620": "독거 안전 보호 앱\n당신을 걱정하는 사람들이 당신이 잘 있다는 걸 알게",
+  "z0621": "Android 버전 출시 예정\n기대합니다",
+  "z0622": "{p1}일 보호",
+  "z0623": "배지 저장",
+  "z0624": "{p1}일",
+  "z0512": "아직 메시지가 없습니다",
+  "z0513": "첫 메시지를 보내 보세요~",
+  "z0514": "메시지 전송 중...",
+  "z0515": "{p1}님이 이모티콘을 보냈어요",
+  "z0516": "성취 해금",
+  "z0517": "탭하여 상세 보기",
+  "z0518": "보호 대상이 체크인함",
+  "z0519": "축하합니다!",
+  "z0859": "보호 성취",
+  "z0860": "전체",
+  "z0861": "배려",
+  "z0862": "마일스톤",
+  "z0863": "해금 {p1} / {p2}",
+  "z0864": "당신의 보호 여정을 시작하세요!",
+  "z0865": "계속 화이팅!",
+  "z0866": "잘하고 있어요!",
+  "z0867": "목표에 가까워졌어요!",
+  "z0868": "대단해요! 모두 해금!",
+  "z0869": "해금됨",
+  "z0870": "해금일 {p1}",
+  "z0871": "성취 해금!",
+  "z0872": "대단해요!",
+  "z0052": "평생 수호 왕",
+  "z0053": "5년+, 수호가 이미 습관이 됨",
+  "z0054": "1400일 전설",
+  "z0055": "약 4년, 전설은 끝나지 않아",
+  "z0056": "3관 왕",
+  "z0057": "3년+, 왕자의 풍모",
+  "z0058": "2관 전설",
+  "z0059": "약 3년, 전설 계속",
+  "z0060": "수호의 다이아몬드",
+  "z0061": "2년+, 당신은 가장 믿음직한 보호자",
+  "z0062": "2관 왕",
+  "z0063": "약 2년, 영광 배가",
+  "z0064": "2다이아 수호",
+  "z0065": "약 2년, 다이아몬드 빛나",
+  "z0066": "연도 챔피언",
+  "z0067": "약 1.5년, 챔피언의 마음",
+  "z0068": "연간 불꽃",
+  "z0069": "1년+, 당신의 꾸준함이 존경스럽습니다",
+  "z0070": "300일 왕",
+  "z0071": "약 1년, 왕자의 길",
+  "z0072": "황금 수호",
+  "z0073": "250일+, 황금 품질",
+  "z0074": "수호 보석",
+  "z0075": "200일+, 보석 찬란",
+  "z0076": "은색 수호",
+  "z0077": "반년+, 은빛 반짝",
+  "z0078": "청동 수호",
+  "z0079": "약 반년, 청동의 질김",
+  "z0080": "동메달",
+  "z0081": "140일+, 메달의 영광",
+  "z0082": "수호 훈장",
+  "z0083": "120일+, 훈장을 얻음",
+  "z0011": "백일 수호",
+  "z0084": "100일+, 습관이 이미 형성됨",
+  "z0085": "예술 대가",
+  "z0086": "95일+, 대가의 풍모",
+  "z0087": "분기 빛남",
+  "z0088": "한 분기, 빛을 발함",
+  "z0089": "무대의 주인공",
+  "z0090": "85일+, 주인공 오라",
+  "z0091": "서커스 스타",
+  "z0092": "80일+, 스타의 풍채",
+  "z0093": "캠핑 달인",
+  "z0094": "75일+, 달인의 길",
+  "z0095": "설산 웅장",
+  "z0096": "70일+, 산처럼 웅장",
+  "z0097": "화산 폭발",
+  "z0098": "65일+, 열정이 불타",
+  "z0099": "두 달 불꽃",
+  "z0100": "두 달, 불꽃이 타오름",
+  "z0101": "파도 질주",
+  "z0102": "55일+, 쉬지 않고 질주",
+  "z0103": "50일 뇌성",
+  "z0104": "50일+, 뇌성벽력",
+  "z0105": "구름 위 산책",
+  "z0106": "45일+, 구름 위를 걷다",
+  "z0107": "무지개 첫 모습",
+  "z0108": "40일+, 무지개 화려",
+  "z0109": "한 달 반 수호",
+  "z0110": "35일+, 반달도 원만",
+  "z0012": "월간의 별",
+  "z0111": "한 달, 당신은 진정한 보호자",
+  "z0112": "열매 풍성",
+  "z0113": "28일+, 풍성한 열매",
+  "z0114": "가을 잎 고요한 아름다움",
+  "z0115": "26일+, 고요히 아름다움",
+  "z0116": "단풍 붉게 물듦",
+  "z0117": "24일+, 단풍 한창 붉음",
+  "z0118": "푸른 나무 그늘",
+  "z0119": "22일+, 푸른 나무 그늘",
+  "z0120": "청송 우뚝",
+  "z0121": "20일+, 청송 우뚝",
+  "z0122": "선인장",
+  "z0123": "18일+, 끈질기게 버팀",
+  "z0124": "야자수 우뚝",
+  "z0125": "16일+, 송처럼 우뚝",
+  "z0126": "2주 개화",
+  "z0127": "2주, 빛을 발하다",
+  "z0128": "장미 첫 개화",
+  "z0129": "12일+, 장미 첫 개화",
+  "z0130": "햇살 향해 자람",
+  "z0131": "10일+, 햇살 향해 자람",
+  "z0132": "데이지 개화",
+  "z0133": "9일+, 데이지 개화",
+  "z0134": "벚꽃 첫 개화",
+  "z0135": "8일+, 벚꽃 첫 개화",
+  "z0136": "반짝이는 신성",
+  "z0137": "일주일, 좋은 시작은 성공의 절반",
+  "z0138": "재능 첫선",
+  "z0139": "6일+, 재능 첫선",
+  "z0140": "봉오리 맺음",
+  "z0141": "5일+, 봉오리 맺음",
+  "z0142": "묘목 성장",
+  "z0143": "4일+, 묘목 성장",
+  "z0144": "세잎 클로버",
+  "z0145": "3일, 행운 세 연속",
+  "z0146": "어린 싹 첫 돋움",
+  "z0147": "2일, 어린 싹 첫 돋움",
+  "z0148": "수호 씨앗",
+  "z0013": "모든 위대함은 첫 걸음에서 시작됩니다",
+  "z0149": "꾸준함은 완벽함보다 더 중요합니다",
+  "z0150": "스스로를 지키는 것은 세상에 주는 최고의 선물",
+  "z0151": "오늘의 당신은 어제보다 더 강합니다",
+  "z0152": "홀로 있어도 마음은 외롭지 않음, 누군가 묵묵히 당신을 지켜봄",
+  "z0153": "당신은 상상하는 것보다 더 강합니다",
+  "z0154": "매일은 새로운 시작입니다",
+  "z0155": "느려도 두렵지 마세요, 두려운 것은 멈추는 것",
+  "z0156": "당신은 소중히 대접받을 자격이 있습니다",
+  "z0157": "스스로를 잘 챙기세요, 세상이 그래야 더 좋아집니다",
+  "z0158": "당신의 꾸준함이 모든 것을 바꾸고 있습니다",
+  "z0159": "오늘의 당신을 과소평가하지 마세요",
+  "z0160": "평안, 그것이 최고의 소식입니다",
+  "z0161": "자신에게 좀 더 다정해지세요, 당신도 고생했어요",
+  "z0162": "체크인은 단 1초, 안심은 하루 종일",
+  "z0163": "당신의 존재 자체가 매우 중요합니다",
+  "z0164": "먼저 자신을 챙기고 나서 세상을 챙기세요",
+  "z0165": "오늘도 누군가 당신을 아끼는 하루",
+  "z0166": "당신이 성실히 사는 모습, 참 아름답습니다",
+  "z0167": "작은 습관, 큰 힘",
+  "z0168": "오늘도 자신을 자랑스러워하세요",
+  "z0169": "세상에서 가장 따뜻한 말, «내가 여기 있어»",
+  "z0170": "당신은 결코 혼자가 아닙니다",
+  "z0171": "모든 오늘은 미래의 초석입니다",
+  "z0172": "자신에게 한마디: 오늘 고생했다",
+  "z0173": "오늘을 잘 보내는 것이 최고의 내일입니다",
+  "z0174": "당신은 평안과 행복을 누릴 자격이 있습니다",
+  "z0175": "오늘도 미소 잊지 마세요",
+  "z0176": "스스로를 지키는 것은 당신을 사랑하는 사람을 지키는 것입니다",
+  "z0177": "어려운 고비는 하나하나 넘기고, 당신 정말 대단해요",
+  "z0178": "어제 게을리했나요? 괜찮아요, 오늘 다시 하면 돼요.",
+  "z0179": "며칠 만이에요. 잘 지냈나요? 돌아와서 다행이에요, 계속해요.",
+  "z0180": "일주일 만이네요. 최근 뭐하세요? 당신을 기다리는 사람이 있다는 걸 기억해요.",
+  "z0181": "거의 반 달 만이에요. 환영해요, 여기 당신을 생각하는 사람이 있어요.",
+  "z0182": "오래 만이에요. 이 한 달 어떻게 지냈나요? 어찌됐든, 어서 오세요.",
+  "z0183": "드디어 돌아왔어요! 이동안 어디 갔었나요? 우리 모두 당신이 그리웠어요.",
+  "z0184": "정말 오래 만이에요. 여기를 기억해 줘서 고마워요. 떠나 있었던 기간과 상관없이, 집은 항상 당신을 위해 열려 있어요.",
+  "z0185": "일주일 됐어요",
+  "z0186": "일주일 됐어요! 새 습관이 자라고 있어요, 당신은 상상하는 것보다 더 대단해요.",
+  "z0187": "두 자릿수",
+  "z0188": "두 자릿수 체크인 달성! 계속 앞으로.",
+  "z0189": "20일",
+  "z0190": "20일의 꾸준함, 당신은 조용히 강해지고 있어요.",
+  "z0191": "🎉 한 달! «월간의 별»이 되신 걸 축하해요, 수호가 일상이 되었어요.",
+  "z0192": "한 달 반",
+  "z0193": "한 달 반. 당신은 행동으로 증명했어요, 꾸준함은 어렵지 않다는 걸.",
+  "z0194": "두 달",
+  "z0195": "🔥 두 달! 당신의 수호의 불이 타오르고 있어요.",
+  "z0196": "한 분기",
+  "z0197": "한 분기. 사시사철의 한 단면을 넘겼어요, 대단해요.",
+  "z0198": "⭐ 백일 수호! 당신은 자신의 영웅이에요. 오늘 제대로 축하할 만해요.",
+  "z0199": "반년",
+  "z0200": "반년이 됐어요. 이 180일의 지킴은 당신에게 주는 최고의 선물이에요.",
+  "z0201": "주년",
+  "z0202": "👑 1년! 해냈어요. 수호가 이미 당신의 본성이 됐어요.",
+  "z0203": "{p1}일 마일스톤",
+  "z0204": "제 {p1}일! 당신의 모든 한 걸음이 기적을 만들고 있어요.",
+  "z0205": "신정",
+  "z0206": "새해 첫날, 이 체크인부터 시작해요. 올해도 자신을 잘 지켜요.",
+  "z0207": "청명",
+  "z0208": "조상을 그리며 현재를 소중히. 살아있음이 최고의 위로예요.",
+  "z0209": "노동절",
+  "z0210": "성실히 사는 당신에게 경의를. 오늘은 잠시 쉬어요.",
+  "z0211": "단오",
+  "z0212": "단오 안녕. 오색 끈을 매듯, 자신에 대한 그 마음도 묶어두세요.",
+  "z0213": "추석",
+  "z0214": "바다에 밝은 달 뜨고, 끝없는 하늘 함께 이 때. 당신은 외롭지 않아요.",
+  "z0215": "국경절",
+  "z0216": "천하가 함께 경축, 강산 멀고 넓음. 하지만 자신을 잘 챙기세요.",
+  "z0217": "설날",
+  "z0218": "새해 복 많이 받으세요! 어디서 설을 보내든, 당신을 늘 걱정하는 사람이 있다는 걸 기억해요.",
+  "z0219": "제야",
+  "z0220": "연말 마지막 체크인. 이 한 해, 고생했어요.",
+  "z0221": "정월 대보름",
+  "z0222": "등불 밝은 밤, 달도 둥글고 사람도 둥글음. 매일 따뜻하고 밝기를 바라요.",
+  "z0223": "용 머리 듦(이월 이일)",
+  "z0224": "이월 이일, 용이 머리를 듭니다. 봄이 왔어요, 당신의 행운도 머리를 듭니다.",
+  "z0225": "칠석",
+  "z0226": "오늘 밤 은하 찬란. 먼저 자신을 사랑하고, 그 다음 타인을 사랑하세요.",
+  "z0227": "중양절",
+  "z0228": "높은 곳 올라 멀리 보며, 하늘이 높고 구름 옅음. 인생은 늦음을 두려워하지 말고, 산에 오르지 않는 걸 두려워해요.",
+  "z0229": "소한",
+  "z0230": "날씨 춥고 얼음, 자신을 잘 챙기는 것이 가장 큰 따뜻함이에요.",
+  "z0231": "대한",
+  "z0232": "1년 중 가장 추운 때, 동시에 봄에 가장 가까운 때.",
+  "z0233": "입춘",
+  "z0234": "봄이 대지를 돌아옴. 마음속 씨앗이 싹틀 거예요.",
+  "z0235": "우수",
+  "z0236": "좋은 비가 철을 앎. 오늘 우산 챙기고, 밥도 챙겨 먹어요.",
+  "z0237": "경칩",
+  "z0238": "봄 우레 첫 울림, 만물 소생. 몸속 에너지도 깨어날 때예요.",
+  "z0239": "춘분",
+  "z0240": "낮과 밤 길이 같음, 음양 균형. 오늘, 자신과 화해하세요.",
+  "z0241": "청명(절기)",
+  "z0242": "봄은 화창하고 경치 좋음, 만물 생장. 오늘은 나들이하기 좋어요.",
+  "z0243": "곡우",
+  "z0244": "비가 백곡을 낳음. 희망을 뿌리고 수확을 기다려요.",
+  "z0245": "입하",
+  "z0246": "여름이 왔어요, 열기 뿜으며 살아요.",
+  "z0247": "소만",
+  "z0248": "소만이 만전보다 낫다. 일이 너무 꽉 차지 않아도, 적당히가 최고예요.",
+  "z0249": "망종",
+  "z0250": "망종, 바쁘게 심음. 모든 노력은 결국 수확돼요.",
+  "z0251": "하지",
+  "z0252": "1년 중 가장 긴 낮. 오늘, 자신을 더 사랑하세요.",
+  "z0253": "소서",
+  "z0254": "더위 점점 짙어짐. 마음 고요하면 저절로 선선해져요.",
+  "z0255": "대서",
+  "z0256": "찌는 듯한 여름, 자신에게 미지근한 물 한 잔 챙기세요.",
+  "z0257": "입추",
+  "z0258": "한 잎으로 가을을 앎. 어떤 일은, 놓을 건 놓아요.",
+  "z0259": "처서",
+  "z0260": "더위 가시고 가을 정취 짙어짐. 모든 게 서서히 나아져요.",
+  "z0261": "백로",
+  "z0262": "백로 서리 됨. 쌀쌀해졌으니 옷 챙겨 입어요.",
+  "z0263": "추분",
+  "z0264": "가을 빛 균등. 삶의 절반은 아름답고 절반은 침착해요.",
+  "z0265": "한로",
+  "z0266": "이슬 점점 차가움. 바빠도 체크인 잊지 마세요.",
+  "z0267": "상강",
+  "z0268": "상강 인생(인간). 가을의 마지막 절기, 잘 마무리해요.",
+  "z0269": "입동",
+  "z0270": "겨울이 왔어요. 따뜻함을 한 몫 자신에게 남겨둬요.",
+  "z0271": "소설",
+  "z0272": "소설 날림. 마음속에 빛이 있어 추위 두려워 마세요.",
+  "z0273": "대설",
+  "z0274": "눈 펑펑. 가장 추운 날들에, 자신의 따뜻한 양이 되어요.",
+  "z0275": "동지",
+  "z0276": "동지는 설만큼 크다. 오늘 만두/단원(汤圆) 챙겨 먹고, 체크인도 잊지 마세요.",
+  "z0277": "환영합니다",
+  "z0776": "개발자 모드 v2.0",
+  "z0777": "3D 프로모 녹화 모드",
+  "z0778": "영화 같은 애니메이션 쇼로 진입, 프로모 영상 녹화용",
+  "z0779": "오늘 체크인 초기화",
+  "z0780": "오늘의 체크인 기록을 지우고 다시 체크인 가능",
+  "z0781": "초기 3장 카드 상태로 복원",
+  "z0782": "체험판 ↔ 스마트판",
+  "z0783": "스마트판 만료 후 체험판으로 자동 강등 테스트",
+  "z0032": "역지오코딩 진단",
+  "z0784": "이번 주소 출처(고덕/시스템) 및 오류 코드 보기",
+  "z0033": "Apple Watch 테스트",
+  "z0785": "Watch 신호 보기 & 한 번의 무음 체크인 발생",
+  "z0034": "HealthKit 진단",
+  "z0786": "권한/오류/최근 한 번 가져오기 보기 및 한 번에 읽기 발생",
+  "z0787": "작업 메모리 내보내기 / 계정 전환",
+  "z0788": "본기 디버그 데이터 내보내기(token 제외) 및 로그아웃",
+  "z0789": "출처: {p1}",
+  "z0790": "시간: {p1}",
+  "z0791": "주소: {p1}",
+  "z0792": "고덕 info: {p1}",
+  "z0793": "고덕 infocode: {p1}",
+  "z0794": "진단 정보가 복사되었습니다",
+  "z0795": "마지막 Watch action: {p1}",
+  "z0796": "마지막 Watch 시간: {p1}",
+  "z0797": "팁: 건강 데이터 읽기는 Watch 앱에 의존하지 않으며, Apple Watch 착용 데이터는 자동으로 iPhone 건강에 기록됩니다.",
+  "z0798": "Watch 체크인 신호 기록됨(pending_watch_checkin=true)",
+  "z0799": "신호 시뮬레이션",
+  "z0800": "무음 체크인 발생",
+  "z0801": "최근 권한: {p1}",
+  "z0802": "권한 시간: {p1}",
+  "z0803": "권한 오류: {p1}",
+  "z0804": "최근 가져온 건수: {p1}",
+  "z0805": "가져온 시간: {p1}",
+  "z0806": "가져온 오류: {p1}",
+  "z0807": "유형별 건수: {p1}",
+  "languageSettings": "언어",
+  "languageHint": "앱 표시 언어 전환",
+  "langSystem": "시스템 설정 따르기",
+  "langZhCn": "간체 중국어",
+  "langZhTw": "번체 중국어 (대만)",
+  "langZhHk": "번체 중국어 (홍콩)",
+  "langEn": "English",
+  "splashSlogan": "당신을 걱정하는 사람들에게, 늘 무사함을 알려주세요",
+  "z0648": "평균 주기 {p1}일",
+  "z0808": "유형별 오류: {p1}",
+  "z0809": "재권한 부여",
+  "z0810": "읽기 트리거",
+  "z0811": "작업 메모리 내보내기",
+  "z0812": "작업 메모리 복사 완료(token 제외)",
+  "z0813": "1일차",
+  "z0814": "6일차",
+  "z0815": "7일차",
+  "z0816": "29일차",
+  "z0817": "30일차",
+  "z0818": "99일차",
+  "z0819": "100일차",
+  "z0820": "364일차",
+  "z0821": "365일차",
+  "z0822": "1825일차",
+  "z0823": "연속 출석 일수를 설정한 뒤 '출석 시뮬레이션'을 눌러주세요.",
+  "z0824": "연속 출석 일수",
+  "z0825": "1~1825 사이의 일수 입력",
+  "z0826": "빠른 선택:",
+  "z0827": "1~1825 사이의 유효한 일수를 입력해 주세요",
+  "z0828": "출석 시뮬레이션",
+  "z0829": "연속 출석 {p1}일 시뮬레이션 완료 ✓",
+  "z0830": "팝업 표시 실패: {p1}",
+  "z0831": "출석 초기화",
+  "z0832": "오늘의 출석 기록이 삭제됩니다. 다시 출석할 수 있어요.",
+  "z0833": "연속 일수는 영향을 받지 않습니다.",
+  "z0834": "오늘의 출석이 초기화되었습니다 ✓",
+  "z0835": "가디언 카드가 초기 상태로 재설정됩니다:",
+  "z0836": "• 백엔드 할당량 3장으로 재설정(30일 유효)",
+  "z0837": "• 로컬 가디언 카드 캐시 전체 삭제",
+  "z0838": "• 최초 발급일 재설정",
+  "z0839": "이미 발급된 카드는 영향을 받지 않으며, 계속 등록할 수 있습니다",
+  "z0840": "가디언 카드가 초기 상태로 재설정되었습니다 ✓ (3장, 30일 유효)",
+  "z0841": "로컬 가디언 카드 재설정 완료 ✓ (백엔드 미로그인으로 미재설정)",
+  "z0842": "만료 다운그레이드 테스트를 하려면 먼저 Smart 플랜으로 전환하세요",
+  "z0843": "멤버십 만료 시뮬레이션",
+  "z0844": "Smart 플랜 만료 시 Starter로 자동 다운그레이드 시뮬레이션:",
+  "z0845": "• 긴급 SOS 빠른 전화 한도: 3명 → 1명",
+  "z0846": "• 연락처 한도: 10명 → 5명",
+  "z0847": "• 한도를 초과한 연락처에 잠금 아이콘 표시",
+  "z0848": "• 추가된 연락처 데이터는 보존됨",
+  "z0035": "⚠️ 개발 테스트 전용, 백엔드 데이터에 영향 없음",
+  "z0849": "멤버십 만료 다운그레이드 시뮬레이션 → Starter ✓",
+  "z0850": "만료 시뮬레이션",
+  "z0851": "Starter 플랜 (무료)",
+  "z0852": "Smart 플랜 (₩9,000/월)",
+  "z0853": "긴급 SOS 빠른 전화 1명 · 최대 5명 연락처",
+  "z0854": "긴급 SOS 빠른 전화 3명 · 최대 10명 연락처",
+  "z0855": "현재: {p1}",
+  "z0856": "전환: {p1}",
+  "z0857": "{p1}(으)로 전환됨 ✓",
+  "z0858": "전환 확인",
+  "z0326": "안전 구역 내",
+  "z0327": "이탈함",
+  "z0328": "미확인",
+  "z0329": "안전 펜스 알림",
+  "z0330": "안전 구역 이탈 시 알림",
+  "z0331": "{p1} 안전 구역 이탈",
+  "z0332": "「{p1}」 안전 구역을 이탈하였습니다",
+  "z0279": "부모님은 밤늦게 무사한지 기다리시고, 연인은 혼자 외출할까 걱정하며, 아이는 일찍 귀가하기를 바랍니다.",
+  "z0280": "Zaine은 단순한 앱이 아니라, 당신과 소중한 사람 사이에 언제나 이어지는 보호의 연결입니다.",
+  "z0281": "• 구독명: Zaine Smart",
+  "z0282": "• 구독 기간: {p1}",
+  "z0283": "• 구독 가격: {p1}",
+  "z0284": "• 자동 갱신: 현재 결제 주기 종료 24시간 전 자동 청구",
+  "z0285": "• 해지 방법: Apple ID 설정에서 언제든 해지 가능, 해지 후 현재 기간은 계속 사용 가능",
+  "z0765": "{p1} 데이터 없음",
+  "z0766": "Apple Watch를 착용하고 건강 권한을 켜면 확인할 수 있어요",
+  "z0767": "최근 {p1}일 추세",
+  "z0768": "현재",
+  "z0769": "평균",
+  "z0295": "\n      CREATE TABLE checkin_records (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        checkin_date TEXT NOT NULL,\n        checkin_time TEXT NOT NULL,\n        timestamp INTEGER NOT NULL,\n        created_at TEXT DEFAULT CURRENT_TIMESTAMP\n      )\n    ",
+  "z0296": "\n      CREATE TABLE contacts (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        server_id TEXT,\n        name TEXT NOT NULL,\n        phone TEXT NOT NULL,\n        relation TEXT,\n        avatar_path TEXT,\n        is_local INTEGER DEFAULT 0,\n        is_emergency INTEGER DEFAULT 0,\n        sort_order INTEGER DEFAULT 0,\n        created_at TEXT DEFAULT CURRENT_TIMESTAMP,\n        updated_at TEXT DEFAULT CURRENT_TIMESTAMP\n      )\n    ",
+  "z0297": "\n      CREATE TABLE health_cache (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        data_type TEXT NOT NULL,\n        value REAL NOT NULL,\n        unit TEXT,\n        date TEXT NOT NULL,\n        timestamp INTEGER NOT NULL,\n        source TEXT,\n        UNIQUE(data_type, date) ON CONFLICT REPLACE\n      )\n    ",
+  "z0298": "\n      CREATE TABLE notification_history (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        type TEXT NOT NULL,\n        recipient TEXT,\n        content TEXT,\n        status TEXT,\n        sent_at TEXT DEFAULT CURRENT_TIMESTAMP\n      )\n    ",
+  "z0299": "\n      CREATE TABLE location_history (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        latitude REAL NOT NULL,\n        longitude REAL NOT NULL,\n        address TEXT,\n        accuracy REAL,\n        trigger_reason TEXT,\n        created_at TEXT DEFAULT CURRENT_TIMESTAMP\n      )\n    ",
+  "z0036": "홈",
+  "z0037": "가디언 서클",
+  "z0038": "내 정보",
+  "z0461": "위치 확인 중...",
+  "z0462": "현재 위치",
+  "z0463": "위치 확인 실패",
+  "z0464": "눌러서 새로고침",
+  "z0745": "연속 출석",
+  "z0746": "{p1}일",
+  "z0747": "{p1}일",
+  "z0748": "이번 주 진행도",
+  "z0898": "가디언 준비 완료 · {p1}일 연속 보호",
+  "z0899": "건강 프로필을 완성하고 보호를 시작하세요",
+  "z0900": " · {p1}명 보호 멤버",
+  "z0901": " · {p1}명 가디언",
+  "z0625": "완료 ✓",
+  "z0626": "🔒 먼저 이전 단계를 완료해 주세요",
+  "z0286": "실제 해제 대기",
+  "z0287": "  카드[{p1}] id={p2} status={p3} (type:{p4}) receiver={p5} code={p6}...",
+  "z0288": "  ⚠️ 발급 후 필터로 삭제됨: status={p1} is_free={p2}",
+  "z0289": "{p1}님, Zaine에서 가디언 카드를 보냈어요. 아직 활성화 전이에요~\n",
+  "z0290": "앱을 다운로드하고 로그인하면, 서로 안부를 확인하고 무슨 일이 생겼을 때 바로 연락할 수 있어요.\n",
+  "z0291": "아래 링크를 눌러 가디언 관계를 바로 활성화하세요:\n{p1}",
+  "z0300": "위치 권한이 꺼져 있습니다. 도움 요청 페이지에서 위치 권한을 먼저 켜주세요.",
+  "z0301": "위치 서비스가 꺼져 있습니다. 시스템 설정에서 켜주세요.",
+  "z0302": "위치 확인 실패. 수동으로 알려주세요.",
+  "z0323": "시간 초과 자동 확인 — 가디언에게 알림 전송됨",
+  "z0324": "사용자가 오탐으로 확인",
+  "z0325": "사용자가 도움 필요 확인 — 가디언에게 알림 전송됨",
+  "z0522": "보호 성공 🎉",
+  "z0523": "가디언 선물 열기",
+  "z0524": "당신의 가디언이 되었습니다",
+  "z0762": "{p1}님이 무사한지 확인하고 싶어 해요",
+  "z0763": "아래 버튼을 눌러 안심시켜 주세요",
+  "z0764": "저 무사해요",
+  "z0880": "긴급 연락처 없음",
+  "z0881": "최소 한 명의 긴급 연락처를 추가해 주세요\nSOS 기능이 정상 작동하려면 필요해요",
+  "z0882": "도움 요청 시 긴급 연락처에 위치와 건강 정보가 전�됩니다\n드래그하여 우선순위를 조정할 수 있어요",
+  "z0039": "복사 완료, 위챗에 붙여넣어 보내세요 💬",
+  "z0040": "위챗 열기",
+  "z0321": "({p1})",
+  "z0322": "기록 없음",
+  "z0520": "눌러서 긴급 도움 요청",
+  "z0521": "먼저 건강 프로필을 완성해 주세요",
+  "z0664": "가족 · 친구",
+  "z0665": "편집",
+  "z0760": "Smart 플랜 활성화됨!",
+  "z0761": "이제 가디언 3명에게 동시 알림 가능",
+  "z0278": "Zaine",
+  "z0292": "이전 관계={p1}, 새 관계={p2}",
+  "z0293": "눌렀는데 반응 없음",
+  "z0294": "{p1} @ {p2}:{p3}",
+  "z0459": "Apple 로그인 실패: {p1}",
+  "z0460": "안전 구역",
+  "z0749": "· Zaine · 가디언 카드 ·",
+  "z0750": "To {p1}",
+  "z0751": "안부를 담아",
+  "z0752": "스캔해서 가디언 받기",
+  "z0753": "Zaine · 따뜻한 안부를 받았어요",
+  "z0754": "스캔 실패? 앱 내에서 이 코드를 입력해 연결하세요",
+  "z0755": "{p1}명이 가디언 서클에 참여했어요",
+  "z0756": "· Zaine · 가디언 시작 ·",
+  "z0757": "{p1}님이 당신을 지켜보고 싶어 해요",
+  "z0758": "오늘부터 서로 매일 안부 알림을 받게 돼요",
+  "z0759": "걱정하는 분들이 당신이 잘 지낸다는 걸 알게 해주세요 💌",
+  "z0701": "{p1}에게 보내기",
+  "z0702": "감정",
+  "z0703": "자연",
+  "z0704": "동작",
+  "z0705": "소셜",
+  "z0706": "{p1}님이 보낸 선물",
+  "z0041": "봄",
+  "z0042": "여름",
+  "z0043": "가을",
+  "z0044": "겨울",
+  "z0045": "좋은 아침",
+  "z0046": "좋은 오후",
+  "z0047": "좋은 밤",
+  "z0048": "{p1}님, 봄꽃이 만발했어요",
+  "z0049": "{p1}님, 시원한 여름날",
+  "z0050": "{p1}님, 맑고 선선한 가을",
+  "z0051": "{p1}님, 따뜻한 겨울날",
+  "z0902": "괜찮아요",
+  "z0903": "지금 안부 확인",
+  "z0904": "도움이 필요해요",
+  "z0905": "가디언에게 도움 요청 알림을 보낼까요? 받는 즉시 연락할 거예요.",
+  "z0906": "가디언에게 알리기",
+  "z0907": "가디언에게 알림을 보냈어요",
+  "z0908": "무사 확인 중",
+  "z0909": "안부 확인 완료",
+  "z0910": "연락됨",
+  "z0911": "처리할 요청이 없어요",
+  "z0912": "처리 완료로 표시됨",
+  "z0913": "표시 실패, 다시 시도해 주세요",
+  "z0914": "답장하면 상대방이 바로 당신의 상태를 볼 수 있어요",
+  "z0915": "몇 마디 남기기… (선택, 최대 100자)",
+  "z0916": "메시지는 당신의 가디언에게만 전달됩니다",
+  "z0925": "한 마디 추가 (10자 이내)",
+  "z0926": "{p1} ({p2})",
+  "z0917": "메시지",
+  "z0918": "무사히 보내기",
+  "z0919": "막 귀가했어요",
+  "z0920": "방금 퇴근했어요",
+  "z0921": "막 식사했어요",
+  "z0922": "잘 준비 중이에요",
+  "z0923": "상태 선택 (선택)",
+  "z0924": "상태",
+  "z1000": "펼치기",
+  "z1001": "접기",
+  "homeArrivalTitle": "귀가 알림",
+  "homeArrivalDesc": "집에 도착하자마자, 당신을 걱정하는 사람들에게 안심을",
+  "homeArrivalEnable": "귀가 알림 켜기",
+  "homeArrivalModeBNotify": "가디언에게도 알리기",
+  "homeArrivalModeBDetail": "켜기: 집에 도착하면 가디언이 '무사 귀가' 알림을 받아요; 끄기: 본인 알림만 표시됩니다.",
+  "homeArrivalSetHome": "집 위치 설정",
+  "homeArrivalUseCurrent": "현재 위치를 집으로 설정",
+  "homeArrivalHomeSet": "집 위치 설정 완료",
+  "homeArrivalHomeNotSet": "집 위치 미설정",
+  "homeArrivalNeedLocationPerm": "귀가 알림은 백그라운드에서 귀가를 감지하기 위해 '항상 허용' 위치 권한이 필요해요",
+  "homeArrivalSetHomeHint": "먼저 집 위치를 설정하세요 (현재 위치로 한 번에)",
+  "homeArrivalSetHomeFailed": "집 위치 설정 실패",
+  "homeArrivalLocalTitle": "귀가했어요 🏠",
+  "homeArrivalLocalBody": "안부를 확인해 가디언이安心할 수 있게 해주세요.",
+  "homeArrivalNewUserTitle": "귀가 알림을 켜시겠어요?",
+  "homeArrivalNewUserBody": "집에 도착하면 자동으로 안부를 확인하거나, 가디언에게 무사 귀가를 알려줄 수 있어요.",
+  "homeArrivalNewUserEnable": "켜기",
+  "homeArrivalNewUserLater": "나중에",
+  "homeArrivalLocationFailed": "위치 확인 실패, 권한을 확인하고 다시 시도해 주세요",
+  "homeArrivalPickOnMap": "지도에서 집 선택",
+  "homeArrivalNeedAlways": "앱이 닫혀 있을 때도 귀가 알림이 작동하려면 '항상 허용' 위치 권한이 필요해요. iPhone 설정 → Zaine → 위치에서 '항상'을 선택하세요.",
+  "homeArrivalGoSettings": "설정 열기",
+  "homeArrivalAlwaysPrompt": "팝업에서 '항상 허용'을 선택해야 앱이 닫혀 있을 때도 귀가 알림이 작동해요.",
+  "homeArrivalAlwaysGranted": "항상 위치 권한 켜짐 — 귀가 알림 활성화 🏠",
+  "s1196": "가디언 코드 생성 실패, 잠시 후 다시 시도해 주세요",
+  "s1197": "네트워크 오류, 잠시 후 다시 시도해 주세요",
+  "s1198": "가디언 코드 복사 완료",
+  "s1199": "공유 실패, 다시 시도해 주세요",
+  "s1200": "재시도",
+  "s1201": "가디언 코드 복사",
+  "s1202": "이 가디언 코드를 지켜주고 싶은 가족이나 친구에게 보여주세요. Zaine의 '가디언 코드 입력' 페이지에서 입력하고 확인하면 가디언 관계가 맺어집니다.",
+  "s1203": "관계가 맺어지면, 상대방이 도움을 요청할 때만 해당 시점의 위치를 확인할 수 있어요. 가디언 목록에서 언제든 관계를 해지할 수 있습니다.",
+  "s1204": "거절하셨어요. 가디언 관계가 맺어지지 않았어요",
+  "s1205": "상대방의 가디언 코드 스캔",
+  "s1206": "{senderName}님이 당신의 가디언이 되었어요",
+  "s1207": "이미지에서 가디언 코드를 인식하지 못했어요. 수동으로 입력하거나 다시 선택해 주세요.",
+  "s1208": "가디언 코드 스캔",
+  "s1209": "상대방이 보여준 가디언 코드 / QR 코드를 프레임 안에 맞춰 주세요",
+  "s1215": "수면",
+  "s1216": "수면 무호흡증",
+  "s1217": "최근 30일 {p1}회",
+  "s1218": "· {t} 답장",
+  "z0770": "최고"
+}
