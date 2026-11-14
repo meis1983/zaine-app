@@ -55,10 +55,6 @@ class AppConstants {
   static String get landingBaseUrl =>
       dotenv.env['LANDING_BASE_URL'] ?? 'https://zaine.love';
 
-  /// 高德地图 Web 服务 API Key（逆地理编码等）
-  /// 申请地址: https://console.amap.com/dev/key/app
-  static String get amapApiKey => dotenv.env['AMAP_API_KEY'] ?? '';
-
   // ─── URL 辅助方法 ─────────────────────────────
 
   /// 拼接 Landing 页完整 URL
