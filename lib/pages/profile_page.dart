@@ -149,10 +149,16 @@ class _ProfilePageState extends State<ProfilePage> with DeveloperMode<ProfilePag
       final allowedBloodTypes = [tr.s013, tr.s180, tr.s181, tr.s182, tr.s183, tr.s184];
       _bloodType = allowedBloodTypes.contains(savedBloodType) ? savedBloodType : tr.s013;
       
-      _allergyController.text = profile['allergy'] ?? '';
-      _diseaseController.text = profile['disease'] ?? '';
-      _medicineController.text = profile['medicine'] ?? '';
-      _emergencyNoteController.text = profile['emergencyNote'] ?? '';
+      // 【v1.98.6】占位词归一化：历史档案里存了中文「无」等占位值，
+      // 德语/日语界面会露出中文。归一为空串，让本地化 hint 正确显示，且不污染保存数据。
+      String cleanProfileValue(String? v) {
+        final s = v?.trim() ?? '';
+        return (s.isEmpty || const ['无', 'None', 'none', 'keine', '-', '--', 'N/A'].contains(s)) ? '' : s;
+      }
+      _allergyController.text = cleanProfileValue(profile['allergy']?.toString());
+      _diseaseController.text = cleanProfileValue(profile['disease']?.toString());
+      _medicineController.text = cleanProfileValue(profile['medicine']?.toString());
+      _emergencyNoteController.text = cleanProfileValue(profile['emergencyNote']?.toString());
     }
 
     // 【修复 v1.9.5】不再依赖可能不同步的 is_logged_in bool，直接检查 auth_token
@@ -1881,9 +1887,23 @@ class _ProfilePageState extends State<ProfilePage> with DeveloperMode<ProfilePag
                 child: Icon(icon, color: iconColor, size: 20),
               ),
               const SizedBox(height: ZaiNeSpacing.tight),
-              Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: ZaiNeColors.textPrimary())),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                softWrap: true,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: ZaiNeColors.textPrimary()),
+              ),
               const SizedBox(height: ZaiNeSpacing.xxs),
-              Text(value, style: TextStyle(fontSize: 11, color: ZaiNeColors.textSecondary())),
+              Text(
+                value,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                softWrap: true,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10, color: ZaiNeColors.textSecondary()),
+              ),
             ],
           ),
         ),
@@ -2211,9 +2231,13 @@ class _ProfilePageState extends State<ProfilePage> with DeveloperMode<ProfilePag
               children: [
                 Icon(_isLoggedIn ? Icons.check_rounded : Icons.shield_rounded, size: 20),
                 const SizedBox(width: ZaiNeSpacing.sm),
-                Text(
-                  _isLoggedIn ? tr.s296 : tr.s297,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                Flexible(
+                  child: Text(
+                    _isLoggedIn ? tr.s296 : tr.s297,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ],
             ),

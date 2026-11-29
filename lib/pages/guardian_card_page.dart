@@ -244,7 +244,7 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
           }
         }
       } else {
-        initialSyncError = tr.s683(cardListRes['message'] ?? cardListRes['error'] ?? '未知');
+        initialSyncError = tr.s683(cardListRes['message'] ?? cardListRes['error'] ?? tr.s1242);
       }
     } catch (e, stack) {
       initialSyncError = tr.s684(e);
@@ -258,7 +258,7 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
       if (statsRes['success'] == true) {
         _invitedCount = (statsRes['total_registered'] as int?) ?? 0;
       } else if (initialSyncError.isEmpty) {
-        initialSyncError = tr.s685(statsRes['message'] ?? statsRes['error'] ?? '未知');
+        initialSyncError = tr.s685(statsRes['message'] ?? statsRes['error'] ?? tr.s1242);
       }
     } catch (e) {
       if (initialSyncError.isEmpty) initialSyncError = tr.s686(e);
@@ -941,19 +941,19 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
     // 的传播机制（facilitates）。CN 下展示一个最小化"功能不可用"占位即可。
     if (kIsChinaBuild) {
       return Scaffold(
-        appBar: AppBar(title: const Text('守护卡')),
-        body: const Center(
+        appBar: AppBar(title: Text(tr.s1239)),
+        body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24.0),
+            padding: const EdgeInsets.all(24.0),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.lock_outline, size: 56, color: Colors.grey),
-                SizedBox(height: 16),
+                const Icon(Icons.lock_outline, size: 56, color: Colors.grey),
+                const SizedBox(height: 16),
                 Text(
-                  '守护卡功能在当前区域暂不可用。\n如需与亲友建立守护关系，请在「我的」出示您的守护码，让对方在「输入守护码」中录入并确认即可。',
+                  tr.s1240,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14, color: Colors.grey, height: 1.6),
+                  style: const TextStyle(fontSize: 14, color: Colors.grey, height: 1.6),
                 ),
               ],
             ),
@@ -1380,6 +1380,8 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
 
     return Text(
       title,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: ZaiNeFontSize.caption,
         fontWeight: FontWeight.w600,
@@ -1553,12 +1555,16 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
         children: [
           Icon(Icons.access_time, size: 12, color: Colors.orange.shade600),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Text(
-            tr.s738(_initialRemainingDays),
-            style: TextStyle(
-              fontSize: ZaiNeFontSize.micro,
-              color: Colors.orange.shade600,
-              fontWeight: FontWeight.w500,
+          Flexible(
+            child: Text(
+              tr.s738(_initialRemainingDays),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: ZaiNeFontSize.micro,
+                color: Colors.orange.shade600,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -2311,7 +2317,7 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
           setState(() => _isSharing = false);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(tr.s766(succeeded, retried, remaining > 0 ? '，剩余$remaining条' : '')),
+              content: Text(tr.s766(succeeded, retried, remaining > 0 ? tr.s1254(remaining) : '')),
               backgroundColor: succeeded > 0 ? Colors.green : Colors.orange,
               behavior: SnackBarBehavior.floating,
             ),

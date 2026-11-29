@@ -745,21 +745,39 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
       return;
     }
 
-    // 已授权（粘性恒定）：拉取实时体征用于安全信号展示；失败只影响信号，不推翻「守护中」
+    // 已授权（粘性恒定）：拉取体征用于安全信号展示；失败只影响信号，不推翻「守护中」
+    // 【v1.98.6 数据源统一】与首页同源：服务端已同步体征打底 + 本地 HealthKit 覆盖，
+    // 彻底根治「首页有 84bpm / 守护圈却显示暂无健康数据」的双链路不一致。
     _healthAuthorized = true;
     _autoAlertEnabled = prefs.getBool('safety_auto_alert_enabled') ?? true;
     try {
-      final summary = await HealthService.getHealthSummary();
+      // 1. 服务端 health_metrics 打底（Apple Watch 同步上来的稳定数据）
+      final Map<String, dynamic> merged = <String, dynamic>{};
+      try {
+        final res = await UserService.getProfile();
+        if (res['success'] == true && res['health_metrics'] != null) {
+          merged.addAll(Map<String, dynamic>.from(res['health_metrics'] as Map));
+        }
+      } catch (e) {
+        if (kDebugMode) debugPrint('[GuardianPage] 服务端体征打底失败(不影响本地): $e');
+      }
+      // 2. 本地 HealthKit 实时镜像覆盖服务端（6 秒超时兜底，读不到用服务端数据）
+      final summary = await HealthService.getHealthSummary().timeout(
+        const Duration(seconds: 6),
+        onTimeout: () => <String, dynamic>{},
+      );
+      if (summary.isNotEmpty) merged.addAll(summary);
+
       if (!mounted) return;
-      final hr = summary['heart_rate']?.toString() ?? '--';
-      final bo = summary['blood_oxygen']?.toString() ?? '--';
-      final signal = evaluateVitals(summary);
+      final hr = merged['heart_rate']?.toString() ?? '--';
+      final bo = merged['blood_oxygen']?.toString() ?? '--';
+      final signal = evaluateVitals(merged);
       _lastHealthSyncAt = DateTime.now().millisecondsSinceEpoch; // v1.97.3+169 同步时间反馈
       if (kDebugMode) {
-        debugPrint('[GuardianPage] getHealthSummary 成功，summary keys: ${summary?.keys.toList()}');
+        debugPrint('[GuardianPage] 体征合并完成，merged keys: ${merged.keys.toList()}');
       }
       if (mounted) setState(() {
-        _healthSummary = summary;
+        _healthSummary = merged;
         _safetySignal = signal;
         _healthAuthDiag = tr.s546(hr, bo, ts);
       });
@@ -979,7 +997,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
         children: [
           Icon(Icons.help_outline, size: 10, color: Colors.grey[400]),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Text(statusError, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.grey[400])),
+          Flexible(child: Text(statusError, overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.grey[400]))),
         ],
       );
     }
@@ -992,7 +1010,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.grey),
           ),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Text(tr.s384, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.grey[500])),
+          Flexible(child: Text(tr.s384, overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.grey[500]))),
         ],
       );
     }
@@ -1006,7 +1024,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.grey.shade400),
           ),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Text(tr.s369, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: ZaiNeColors.textSecondary(), fontWeight: FontWeight.w500)),
+          Flexible(child: Text(tr.s369, overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: ZaiNeColors.textSecondary(), fontWeight: FontWeight.w500))),
         ],
       );
     }
@@ -1030,7 +1048,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.green),
           ),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Text(tr.s548(emoji.isNotEmpty ? ' $emoji' : ''), style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.green.shade700, fontWeight: FontWeight.w500)),
+          Flexible(child: Text(tr.s548(emoji.isNotEmpty ? ' $emoji' : ''), overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.green.shade700, fontWeight: FontWeight.w500))),
         ],
       );
     }
@@ -1041,7 +1059,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
           decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.orange),
         ),
         const SizedBox(width: ZaiNeSpacing.xs),
-        Text(tr.s370, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.orange.shade700, fontWeight: FontWeight.w500)),
+        Flexible(child: Text(tr.s370, overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.orange.shade700, fontWeight: FontWeight.w500))),
       ],
     );
   }
@@ -1307,6 +1325,8 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
                         _guardians.isNotEmpty
                             ? tr.s400
                             : tr.s401,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: ZaiNeFontSize.caption,
                           color: Colors.white.withValues(alpha: 0.7),
@@ -1742,11 +1762,20 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             ),
           ),
           const SizedBox(height: ZaiNeSpacing.xs),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: ZaiNeFontSize.micro,
-              color: Colors.grey[500],
+          // 多语言自适应：日语「累計チェックイン」等长标签在窄卡片里会被硬折成
+          // 「累計チェックイ」+「ン」，用 FittedBox.scaleDown 整体缩放到单行内，避免孤立假名。
+          // 与首页 stat_item_widget.dart 保持一致写法。
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.center,
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: ZaiNeFontSize.micro,
+                color: Colors.grey[500],
+              ),
             ),
           ),
         ],
@@ -2142,6 +2171,10 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
     if (summary != null) {
       final hr = summary['heart_rate'];
       if (hr != null) metrics.add({tr.s440: '$hr bpm'});
+      // 【v1.98.6】补全血压，与首页 4 模块对齐，完整展示差异化健康数据
+      final sys = summary['bp_systolic'];
+      final dia = summary['bp_diastolic'];
+      if (sys != null && dia != null) metrics.add({tr.s796: '$sys/$dia'});
       final spo2 = summary['blood_oxygen'];
       if (spo2 != null) {
         final spo2v = spo2 is num ? spo2.round() : spo2;
@@ -2214,6 +2247,8 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
                             children: [
                               Flexible(
                                 child: Text(signal.headline,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontSize: ZaiNeFontSize.subtitle,
                                       fontWeight: FontWeight.w500,
@@ -2345,7 +2380,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
     final raw = (guardian['name']?.toString() ?? '').trim();
     if (raw.isNotEmpty) return raw;
     final phone = (guardian['phone']?.toString() ?? '').trim();
-    if (phone.length >= 4) return '尾号 ${phone.substring(phone.length - 4)}';
+    if (phone.length >= 4) return tr.s1241(phone.substring(phone.length - 4));
     return tr.s373;
   }
 
@@ -3464,7 +3499,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(tr.s571(peaceRes['error'] ?? '请稍后重试')),
+              content: Text(tr.s571(peaceRes['error'] ?? tr.s1247)),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
             ),

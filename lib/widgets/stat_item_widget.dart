@@ -57,11 +57,19 @@ class StatItemWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(height: ZaiNeSpacing.xs),  // 4
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: ZaiNeFontSize.micro,  // 12
-                color: ZaiNeColors.textSecondary(),
+            // 多语言自适应：日语「連続チェックイン」等长标签在窄卡片里会被硬折成
+            // 「連続チェックイ」+「ン」，用 FittedBox.scaleDown 整体缩放到单行内，避免孤立假名。
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.center,
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: ZaiNeFontSize.micro,  // 12
+                  color: ZaiNeColors.textSecondary(),
+                ),
               ),
             ),
           ],

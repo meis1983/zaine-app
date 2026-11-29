@@ -666,9 +666,9 @@ class SafetyService {
     // 【中国合规版整改】关闭"传感器/场景自动代操作"（dead-man switch 核心之一）：
     // cn 区不自动签到，仅本地提醒用户本人，由用户手动确认平安。
     if (AppConfig.isChinaRegion) {
-      final title = source == 'location' ? tr.z0344(fenceName ?? '安全区') : tr.z0345;
+      final title = source == 'location' ? tr.z0344(fenceName ?? tr.s1252) : tr.z0345;
       final body = source == 'location'
-          ? tr.z0346(fenceName ?? '安全区')
+          ? tr.z0346(fenceName ?? tr.s1252)
           : tr.z0347;
       await _showLocalPrompt(1005, title, body);
       if (kDebugMode) {
@@ -723,7 +723,7 @@ class SafetyService {
       await _notifications.show(
         1002,
         tr.z0348,
-        tr.z0349(fenceName ?? '安全区'),
+        tr.z0349(fenceName ?? tr.s1252),
         details,
       );
     } else {

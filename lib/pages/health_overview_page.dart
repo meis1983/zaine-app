@@ -224,28 +224,33 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
             style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
           ),
           const SizedBox(height: 10),
+          // 【德语长词修复】两按钮各包 Flexible，label 单行省略，避免德语长词截断
           Row(
             children: [
-              TextButton.icon(
-                onPressed: () => setState(() => _healthKitNotAuthorized = false),
-                icon: const Icon(Icons.check, size: 16),
-                label:  Text(tr.s489),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.orange.shade700,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  minimumSize: const Size(0, 32),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              Flexible(
+                child: TextButton.icon(
+                  onPressed: () => setState(() => _healthKitNotAuthorized = false),
+                  icon: const Icon(Icons.check, size: 16),
+                  label: Text(tr.s489, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.orange.shade700,
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ),
-              TextButton.icon(
-                onPressed: _loadHealthData,
-                icon: const Icon(Icons.refresh, size: 16),
-                label:  Text(tr.s782),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.orange.shade700,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  minimumSize: const Size(0, 32),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              Flexible(
+                child: TextButton.icon(
+                  onPressed: _loadHealthData,
+                  icon: const Icon(Icons.refresh, size: 16),
+                  label: Text(tr.s782, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.orange.shade700,
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ),
             ],
@@ -392,7 +397,8 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
                     ],
                   ),
                   textAlign: TextAlign.center,
-                  maxLines: 2,
+                  // 【德语长词修复】德语整句 76 字符，3 行仍截断，放宽到 4 行
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -456,9 +462,11 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                  Text(tr.s789,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        fontSize: ZaiNeFontSize.bodySm)),
+                        fontSize: ZaiNeFontSize.caption)),
                 const SizedBox(height: 2),
                 Text(
                   _autoAlert
@@ -662,9 +670,16 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
             children: [
               Icon(icon, color: isAlert ? Colors.red : color, size: 20),
               const SizedBox(width: ZaiNeSpacing.sm),
-              Text(title, style: TextStyle(color: isAlert ? Colors.red.shade700 : Colors.grey.shade700, fontSize: ZaiNeFontSize.bodySm, fontWeight: FontWeight.w600)),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: isAlert ? Colors.red.shade700 : Colors.grey.shade700, fontSize: ZaiNeFontSize.bodySm, fontWeight: FontWeight.w600),
+                ),
+              ),
               if (isAlert) ...[
-                const Spacer(),
+                const SizedBox(width: ZaiNeSpacing.xs),
                 const Icon(Icons.error_outline, color: Colors.red, size: 16),
               ],
             ],
@@ -712,19 +727,33 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-               Row(
-                children: [
-                  Icon(Icons.nights_stay, color: Colors.white, size: 24),
-                  SizedBox(width: ZaiNeSpacing.md),
-                  Text(
-                    tr.s809,
-                    style: TextStyle(color: Colors.white, fontSize: ZaiNeFontSize.subtitle, fontWeight: FontWeight.bold),
-                  ),
-                ],
+              // 【德语长词修复】左侧标题可伸缩+省略，右侧数字缩小字号，避免德语长句截断
+              Flexible(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.nights_stay, color: Colors.white, size: 24),
+                    SizedBox(width: ZaiNeSpacing.md),
+                    Flexible(
+                      child: Text(
+                        tr.s809,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: Colors.white, fontSize: ZaiNeFontSize.subtitle, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              Text(
-                totalMinutes > 0 ? tr.s810(hours, minutes) : tr.s811,
-                style: const TextStyle(color: Colors.white, fontSize: ZaiNeFontSize.title, fontWeight: FontWeight.w800),
+              const SizedBox(width: ZaiNeSpacing.sm),
+              Flexible(
+                child: Text(
+                  totalMinutes > 0 ? tr.s810(hours, minutes) : tr.s811,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.right,
+                  style: const TextStyle(color: Colors.white, fontSize: ZaiNeFontSize.subtitle, fontWeight: FontWeight.w800),
+                ),
               ),
             ],
           ),
@@ -935,7 +964,8 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
                     );
                   },
                   icon: const Icon(Icons.settings, size: 16),
-                  label:  Text(tr.s056),
+                  // 【德语长词修复】Einstellungen 单行省略，避免按字符断词
+                  label: Text(tr.s056, maxLines: 1, overflow: TextOverflow.ellipsis),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.grey.shade700,
                     side: BorderSide(color: Colors.grey.shade300),

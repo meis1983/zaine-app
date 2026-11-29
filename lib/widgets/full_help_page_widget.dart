@@ -325,12 +325,19 @@ class FullHelpPageWidget extends StatelessWidget {
                 children: [
                   Icon(Icons.emergency, size: 56, color: Colors.white),
                   SizedBox(height: ZaiNeSpacing.md),
-                  Text(
-                    tr.z0005,
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        tr.z0005,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 36,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ],

@@ -20,6 +20,7 @@ import 'contacts_page.dart';
 import '../l10n/i18n.dart';
 import '../utils/emergency_call.dart';
 import '../utils/phone_util.dart';
+import '../services/api/notify_service.dart'; // 【v1.98.8】SOS 主路径补 APNs 通知守护人
 
 class HelpPage extends StatefulWidget {
   const HelpPage({super.key});
@@ -613,8 +614,11 @@ class _HelpPageState extends State<HelpPage> with TickerProviderStateMixin {
     // 解析坐标（用于短信模板中的导航链接）
     String? latStr, lngStr;
     if (_coordLat != null && _coordLng != null) {
-      latStr = _coordLat!.replaceAll(tr.s862, '').replaceAll('°', '').replaceAll(' ', '');
-      lngStr = _coordLng!.replaceAll(tr.s863, '').replaceAll('°', '').replaceAll(' ', '');
+      // 【v1.98.8 修复】坐标格式为 "40.007569° N"（后缀），旧的 replaceAll('北纬 '/'N ') 匹配不到，
+      // 导致 double.parse("40.007569N") 抛异常 → 短链生成失败 → 回退长短信（两条直链点不开）。
+      // 改为正则提取纯数字，兼容 ° N/E、北纬/东经、N/E 等所有语言格式。
+      latStr = RegExp(r'-?\d+(?:\.\d+)?').firstMatch(_coordLat!)?.group(0);
+      lngStr = RegExp(r'-?\d+(?:\.\d+)?').firstMatch(_coordLng!)?.group(0);
     }
 
     // 【方案 C v1.95】SOS 短信改为"超短文本 + 后端短链(H5 求助页)"：
@@ -676,6 +680,21 @@ class _HelpPageState extends State<HelpPage> with TickerProviderStateMixin {
     // 一条短信含完整健康/位置信息 + 苹果/Google 两条短链（短链在短信末尾各自独占一行，
     // 保证 iPhone→安卓 跨平台接收方数据检测器必能识别为可点链接）
     if (mounted) _showHelpResultDialog(contacts, buildSosBody);
+
+    // 【v1.98.8】SOS 主路径补齐 APNs：本人 5 秒倒计时明确触发后，通知守护人 App。
+    // 此前 help_page 只发短信/电话，守护人收不到 App 推送（首页"需要帮助"小路径才有）。
+    // 合规：本人主动触发（非自动外发），符合 guardians-help 的红线；失败不影响短信/H5 短链主流程。
+    try {
+      final locationHint = (_address != null && _address!.isNotEmpty)
+          ? _address
+          : (latStr != null && lngStr != null ? '坐标 $latStr, $lngStr' : '位置获取中');
+      await NotifyService.notifyGuardiansAboutHelp(
+        message: '$_userName 触发了 SOS 求助，位置：$locationHint，请尽快联系 TA',
+      );
+      if (kDebugMode) debugPrint('[Help] SOS 已推送守护人（APNs）');
+    } catch (e) {
+      if (kDebugMode) debugPrint('[Help] SOS 推送守护人失败（不影响短信主流程）: $e');
+    }
   }
 
   void _cancelHelp() {
@@ -769,10 +788,10 @@ class _HelpPageState extends State<HelpPage> with TickerProviderStateMixin {
     sb.writeln(tr.s867);
     sb.writeln(timeStr);
     sb.writeln('');
-    sb.writeln(tr.s868(_userName.isNotEmpty ? _userName : "未知"));
+    sb.writeln(tr.s868(_userName.isNotEmpty ? _userName : tr.s1242));
     // 求救者手机号——始终显示（紧急场景不能缺此信息），未设置时提示
-    sb.writeln(tr.s869(cleanPhone.isNotEmpty ? cleanPhone : "未设置"));
-    sb.writeln(tr.s870(_userAge > 0 ? "$_userAge岁" : "未知"));
+    sb.writeln(tr.s869(cleanPhone.isNotEmpty ? cleanPhone : tr.s1243));
+    sb.writeln(tr.s870(_userAge > 0 ? tr.s1244(_userAge) : tr.s1242));
     sb.writeln(tr.s871(_bloodType));
     if (_disease.isNotEmpty) sb.writeln(tr.s872(_disease));
     if (_medicine.isNotEmpty) sb.writeln(tr.s873(_medicine));

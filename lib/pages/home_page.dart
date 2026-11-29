@@ -1599,27 +1599,34 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                           size: 20,
                         ),
                         const SizedBox(width: ZaiNeSpacing.sm),
-                         Text(
-                          tr.s160,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                        Expanded(
+                          child: Text(
+                            tr.s160,
+                            softWrap: true,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                         const SizedBox(width: ZaiNeSpacing.sm),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(ZaiNeRadius.input),
-                          ),
-                          child:  Text(
-                            tr.s161,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.25),
+                              borderRadius: BorderRadius.circular(ZaiNeRadius.input),
+                            ),
+                            child: Text(
+                              tr.s161,
+                              softWrap: true,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),
@@ -1647,8 +1654,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     );
   }
 
-  /// 【v1.98.5】首页紧凑健康卡：心率 / 血压 / 血氧 三项，无数据显 --
-  /// 点整卡跳健康概览页（守护指标页）；睡眠在该页完整展示
+  /// 首页紧凑健康卡：心率 / 血压 / 血氧 / 睡眠 四项，无数据显 --
+  /// 点整卡跳健康概览页（守护指标页）
   Widget _buildHomeHealthCard() {
     final String hrText = _homeMetrics['heart_rate'] != null
         ? '${_hpNum(_homeMetrics['heart_rate']).toInt()} bpm'
@@ -1658,6 +1665,11 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     final dia = _homeMetrics['bp_diastolic'];
     final String bpText = (sys != null && dia != null)
         ? '${_hpNum(sys).toInt()}/${_hpNum(dia).toInt()}'
+        : '--';
+    // 睡眠：sleep_asleep 为实际入睡分钟，格式化为 XhYm
+    final int sleepMin = _hpNum(_homeMetrics['sleep_asleep']).toInt();
+    final String sleepText = sleepMin > 0
+        ? (sleepMin >= 60 ? '${sleepMin ~/ 60}h${sleepMin % 60}m' : '${sleepMin}m')
         : '--';
 
     return GestureDetector(
@@ -1689,9 +1701,10 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             const SizedBox(height: ZaiNeSpacing.lg),
             Row(
               children: [
-                _buildHomeVitalItem(tr.s440, hrText, Colors.red),
-                _buildHomeVitalItem(tr.s796, bpText, Colors.deepPurple),
-                _buildHomeVitalItem(tr.s441, boText, Colors.blue),
+                _buildHomeVitalItem(tr.s440, hrText, Icons.favorite_rounded, Colors.red),
+                _buildHomeVitalItem(tr.s796, bpText, Icons.speed_rounded, Colors.deepPurple),
+                _buildHomeVitalItem(tr.s441, boText, Icons.bloodtype_rounded, Colors.blue),
+                _buildHomeVitalItem(tr.s1215, sleepText, Icons.nights_stay_rounded, Colors.teal),
               ],
             ),
             const SizedBox(height: ZaiNeSpacing.sm),
@@ -1705,26 +1718,38 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     );
   }
 
-  Widget _buildHomeVitalItem(String label, String value, Color color) {
+  /// 方形彩色图标框 + 居中标签/数值（复用健康概览页 _buildMetricCard 视觉语言）
+  /// 4 列并排每列较窄：标签与数值均加 ellipsis，杜绝德语长词溢出红条
+  Widget _buildHomeVitalItem(String label, String value, IconData icon, Color color) {
     return Expanded(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            children: [
-              Icon(Icons.circle, size: 8, color: color),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(color: ZaiNeColors.textSecondary(), fontSize: ZaiNeFontSize.micro),
-              ),
-            ],
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: color, size: 22),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: ZaiNeSpacing.sm),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: ZaiNeColors.textSecondary(), fontSize: ZaiNeFontSize.micro),
+          ),
+          const SizedBox(height: 4),
           Text(
             value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: ZaiNeFontSize.subtitle,
+              fontSize: ZaiNeFontSize.body,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
@@ -2019,7 +2044,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 height: 28,
                 margin: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.xs),
                 child: Tooltip(
-                  message: tr.s175(dateStr, isCheckedIn ? "✓ 已签到" : "未签到"),
+                  message: tr.s175(dateStr, isCheckedIn ? tr.s1248 : tr.s1249),
                   child: Container(
                     decoration: BoxDecoration(
                       color: _getHeatmapColor(isCheckedIn),

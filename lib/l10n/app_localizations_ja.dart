@@ -963,7 +963,7 @@ class SJa extends S {
 
   @override
   String s308(Object? maxContacts) {
-    return 'スマート版では最大 $maxContacts 件の連絡先を追加できます';
+    return 'Zaine Smart では最大 $maxContacts 件の連絡先を追加できます';
   }
 
   @override
@@ -975,7 +975,7 @@ class SJa extends S {
   }
 
   @override
-  String get s311 => 'スマート版にアップグレードすると、以下が利用できます：';
+  String get s311 => 'Zaine Smart にアップグレードすると、以下が利用できます：';
 
   @override
   String s312(Object? p1) {
@@ -1004,7 +1004,7 @@ class SJa extends S {
   }
 
   @override
-  String get s318 => 'スマート版にアップグレードすると、さらに多くの連絡先を追加できます';
+  String get s318 => 'Zaine Smart にアップグレードすると、さらに多くの連絡先を追加できます';
 
   @override
   String get s319 => 'アップグレードへ';
@@ -2562,12 +2562,12 @@ class SJa extends S {
 
   @override
   String s849(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '東経 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2615,12 +2615,12 @@ class SJa extends S {
 
   @override
   String s864(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '東経 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2717,7 +2717,7 @@ class SJa extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【Zaine·緊急SOS】$rさん、私は$sです。私は危険に遭ったかもしれず、「Zaine」を通じて私のリアルタイムの位置とSOS情報を送信しました。すぐに下のリンクを開いて私の位置を確認し、$num の救急電話をかけてください！ $shortUrl';
+    return '【Zaine·緊急SOS】$rさん、私は$sです。私は危険に遭ったかもしれず、「Zaine」を通じて私のリアルタイムの位置とSOS情報を送信しました。すぐに下のリンクを開いて私の位置を確認し、$num の救急電話をかけてください！ \n$shortUrl';
   }
 
   @override
@@ -3370,7 +3370,7 @@ class SJa extends S {
   String get s1096 => '体験版';
 
   @override
-  String get s1097 => 'スマート版';
+  String get s1097 => 'Zaine Smart';
 
   @override
   String get s1098 => '緊急連絡先上限';
@@ -4314,7 +4314,7 @@ class SJa extends S {
   String get z0741 => '位置情報';
 
   @override
-  String get z0712 => 'スマート版にアップグレードして、全見守り人への通知を解放';
+  String get z0712 => 'Zaine Smart にアップグレードして、全見守り人への通知を解放';
 
   @override
   String z0713(Object? p1) {
@@ -6347,7 +6347,7 @@ class SJa extends S {
   String get z0851 => '体験版（無料）';
 
   @override
-  String get z0852 => 'スマート版（¥9/月）';
+  String get z0852 => 'Zaine Smart（¥9/月）';
 
   @override
   String get z0853 => '緊急SOSクイック通話 1 名 · 最大 5 名の連絡先';
@@ -6469,7 +6469,7 @@ class SJa extends S {
   String get z0036 => 'ホーム';
 
   @override
-  String get z0037 => '見守りネットワーク';
+  String get z0037 => '見守り';
 
   @override
   String get z0038 => 'マイページ';
@@ -6628,7 +6628,7 @@ class SJa extends S {
   String get z0665 => '編集';
 
   @override
-  String get z0760 => 'スマート版が有効化されました！';
+  String get z0760 => 'Zaine Smart が有効化されました！';
 
   @override
   String get z0761 => 'これで3名の見守り人に同時に通知できます';
@@ -6872,7 +6872,7 @@ class SJa extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      '帰宅リマインダーには「常に許可」の位置情報権限が必要です（バックグラウンドで帰宅を検知するため）';
+      '帰宅リマインダーには位置情報権限が必要です（バックグラウンドで帰宅を検知するため）';
 
   @override
   String get homeArrivalSetHomeHint => '先に家の位置を設定してください（ワンタップで現在位置を使用）';
@@ -6906,17 +6906,17 @@ class SJa extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '帰宅リマインダーには「常に許可」の位置情報権限が必要です（App 終了時にも発動するため）。iPhone の設定 → Zaine → 位置 から「常に許可」を選択してください。';
+      '帰宅リマインダーには位置情報権限が必要です（バックグラウンドで発動するため）。iPhone の設定 → Zaine → 位置 から「App 使用中」または「常に」を選択してください。';
 
   @override
   String get homeArrivalGoSettings => '設定へ';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'ポップアップで「常に許可」を選択してください。帰宅リマインダーは App 終了時にも有効になります。';
+      'ポップアップで位置情報を許可してください。帰宅リマインダーがバックグラウンドで有効になります。';
 
   @override
-  String get homeArrivalAlwaysGranted => '常時位置特定をオンにしました。帰宅リマインダーが有効です 🏠';
+  String get homeArrivalAlwaysGranted => '位置情報が有効になりました。帰宅リマインダーが作動します 🏠';
 
   @override
   String get s1196 => '見守りコードの生成に失敗しました。後ほど再度お試しください';
@@ -6979,4 +6979,131 @@ class SJa extends S {
   String s1218(Object t) {
     return '· $t 返信';
   }
+
+  @override
+  String get s1219 => 'ジオフェンス診断（デバッグ）';
+
+  @override
+  String get s1220 => '位置情報の許可 / ジオフェンス登録 / 最近のトリガーを確認';
+
+  @override
+  String get s1221 => '位置情報について';
+
+  @override
+  String get s1222 => 'Zaine では、位置情報は次の原則に従って使用されます：';
+
+  @override
+  String get s1223 => '• あなたが自らSOSを発動したときにのみ、その時点の位置が指定した守護者／緊急連絡先に送信されます；';
+
+  @override
+  String get s1224 =>
+      '• 位置情報の取得は、あなたが助けを求めた瞬間のみで、終了後ただちに停止します。バックグラウンドで追跡したり、いつでも閲覧したりすることはありません；';
+
+  @override
+  String get s1225 => '• アプリを使用していない間は、位置情報を収集・取得しません；';
+
+  @override
+  String get s1226 => '• 守護関係の確立には、個別の同意が必要です；';
+
+  @override
+  String get s1227 => '• 守護者リストからいつでも関係を解除できます。解除後は位置情報の取得がただちに停止し、相手の同意は不要です。';
+
+  @override
+  String get s1228 => '承知しました';
+
+  @override
+  String get s1229 => 'あなたが自ら助けを求めたときにのみ、その時点の位置情報を取得します';
+
+  @override
+  String get s1230 => '大切な人に、あなたの無事を伝えよう';
+
+  @override
+  String get s1231 => 'Zaine';
+
+  @override
+  String get s1232 => '守護関係の確立を確認';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1さんが守護者になりたいと希望しています。\n\nあなたが自ら助けを求めた後、相手はあなたの現在地を確認できます。\n\n上記の情報共有について理解し、同意したことをご確認ください。';
+  }
+
+  @override
+  String get s1234 => '拒否する';
+
+  @override
+  String get s1235 => '同意して連携する';
+
+  @override
+  String get s1236 => '守護コードを連携できませんでした';
+
+  @override
+  String get s1237 => '守護コードが無効または期限切れです。「マイページ → 守護コードを入力」から再入力できます。';
+
+  @override
+  String get s1238 => 'はい';
+
+  @override
+  String get s1239 => '守護カード';
+
+  @override
+  String get s1240 =>
+      '守護カードは現在の地域ではご利用いただけません。\nご家族・友人と守護関係を結ぶには、「マイページ」で守護コードを表示し、相手に「守護コードを入力」で入力・確認してもらってください。';
+
+  @override
+  String s1241(Object p1) {
+    return '末尾 $p1';
+  }
+
+  @override
+  String get s1242 => '不明';
+
+  @override
+  String get s1243 => '未設定';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1歳';
+  }
+
+  @override
+  String get s1245 => '相手';
+
+  @override
+  String get s1246 => '接続を確認して再度お試しください';
+
+  @override
+  String get s1247 => 'しばらくしてからもう一度お試しください';
+
+  @override
+  String get s1248 => '✓ チェックイン済み';
+
+  @override
+  String get s1249 => '未チェックイン';
+
+  @override
+  String get s1250 => '5秒後の再試行を予約しました';
+
+  @override
+  String get s1251 => '再試行してもペアリングされません';
+
+  @override
+  String get s1252 => 'セーフゾーン';
+
+  @override
+  String get s1253 => '不明なエラー';
+
+  @override
+  String s1254(Object p1) {
+    return '、残り$p1件';
+  }
+
+  @override
+  String get s1255 => '拒否されたため、守護関係は確立されませんでした';
+
+  @override
+  String get s1256 => 'id=3（システムリマインダー）';
+
+  @override
+  String get s1257 => '（システムリマインダーoff）';
 }

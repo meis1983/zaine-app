@@ -142,31 +142,37 @@ class LocationCardWidget extends StatelessWidget {
           
             boxShadow: ZaiNeShadows.card,),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(Icons.my_location, size: 16, color: Colors.teal.shade700),
               const SizedBox(width: ZaiNeSpacing.sm),
-              if (coordLat != null)
-                Text(
-                  coordLat!,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.teal[800],
-                    fontFamily: 'monospace',
-                    fontWeight: FontWeight.w600,
-                  ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (coordLat != null)
+                      Text(
+                        coordLat!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.teal[800],
+                          fontFamily: 'monospace',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    if (coordLng != null)
+                      Text(
+                        coordLng!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.teal[800],
+                          fontFamily: 'monospace',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
                 ),
-              if (coordLat != null && coordLng != null)
-                const Text('  ', style: TextStyle(fontFamily: 'monospace')),
-              if (coordLng != null)
-                Text(
-                  coordLng!,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.teal[800],
-                    fontFamily: 'monospace',
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+              ),
             ],
           ),
         ),

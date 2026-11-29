@@ -1930,7 +1930,7 @@
   "s887": "Contactez-moi immédiatement ou appelez le {num} !",
   "s888": "Zaine - App de protection pour vivre seul(e)",
   "s889": "Vous",
-  "s890": "【Zaine · Appel d'urgence】{r}, je suis {s}. Je suis peut-être en danger et j'ai déjà envoyé ma position en temps réel et mon message de détresse via « Zaine ». Ouvrez tout de suite le lien ci-dessous pour voir où je suis et appelez le {num} pour moi ! {shortUrl}",
+  "s890": "【Zaine · Appel d'urgence】{r}, je suis {s}. Je suis peut-être en danger et j'ai déjà envoyé ma position en temps réel et mon message de détresse via « Zaine ». Ouvrez tout de suite le lien ci-dessous pour voir où je suis et appelez le {num} pour moi ! \n{shortUrl}",
   "@s890": {
     "placeholders": {
       "r": {
@@ -3747,7 +3747,7 @@
   "@z0877": {
     "description": "auto i18n extracted"
   },
-  "z0005": "Aide",
+  "z0005": "SOS",
   "@z0005": {
     "description": "auto i18n extracted"
   },
@@ -6570,7 +6570,7 @@
   "@z0036": {
     "description": "auto i18n extracted"
   },
-  "z0037": "Cercle de gardiens",
+  "z0037": "Cercle",
   "@z0037": {
     "description": "auto i18n extracted"
   },
@@ -7198,7 +7198,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "Le rappel d'arrivée nécessite l'accès à la localisation « Toujours autoriser » pour détecter votre retour en arrière-plan",
+  "homeArrivalNeedLocationPerm": "Le rappel d'arrivée nécessite un accès à la localisation pour détecter votre retour en arrière-plan",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7242,7 +7242,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Le rappel d'arrivée nécessite l'accès à la localisation « Toujours autoriser » pour se déclencher lorsque l'app est fermée. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Toujours autoriser ».",
+  "homeArrivalNeedAlways": "Le rappel d'arrivée nécessite un accès à la localisation pour se déclencher en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Pendant l'utilisation de l'app » ou « Toujours ».",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7250,11 +7250,11 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "Choisissez « Toujours autoriser » dans la fenêtre pour que le rappel d'arrivée fonctionne lorsque l'app est fermée.",
+  "homeArrivalAlwaysPrompt": "Autorisez l'accès à la localisation dans la fenêtre pour que le rappel d'arrivée fonctionne en arrière-plan.",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "Localisation « toujours » activée : le rappel d'arrivée est opérationnel 🏠",
+  "homeArrivalAlwaysGranted": "Accès à la localisation activé : le rappel d'arrivée est opérationnel 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7332,5 +7332,44 @@
   "s1218": "· Réponse de {t}",
   "@s1218": {
     "description": "守护圈卡片：对方回复平安确认的时间"
-  }
+  },
+  "s1219": "Diagnostic géofence (débogage)",
+  "s1220": "Voir l'autorisation de localisation / l'enregistrement géofence / les déclenchements récents",
+  "s1221": "Informations sur la position",
+  "s1222": "Dans Zaine, vos informations de position sont utilisées selon les principes suivants :",
+  "s1223": "• Votre position n'est envoyée à vos gardiens / contacts d'urgence désignés que lorsque vous déclenchez activement un SOS ;",
+  "s1224": "• Nous n'accédons à votre position qu'au moment où vous demandez de l'aide, puis arrêtons immédiatement — aucun suivi en arrière-plan ni consultation permanente ;",
+  "s1225": "• Nous ne collectons ni n'accédons à votre position lorsque l'application n'est pas utilisée ;",
+  "s1226": "• Un lien de gardiennage n'est établi qu'avec votre consentement séparé ;",
+  "s1227": "• Vous pouvez retirer un gardien à tout moment ; l'accès à la position s'arrête immédiatement, sans consentement de l'autre partie.",
+  "s1228": "Compris",
+  "s1229": "Votre position n'est accessible que lorsque vous demandez activement de l'aide",
+  "s1230": "Faites savoir à vos proches que vous allez bien",
+  "s1231": "Zaine",
+  "s1232": "Confirmer le lien de gardiennage",
+  "s1233": "{p1} souhaite devenir votre gardien.\n\nAprès que vous ayez demandé de l'aide activement, il pourra voir votre position actuelle.\n\nVeuillez confirmer que vous comprenez et acceptez ce partage d'informations.",
+  "s1234": "Refuser",
+  "s1235": "Accepter et lier",
+  "s1236": "Impossible de lier le code de gardiennage",
+  "s1237": "Le code de gardiennage est invalide ou expiré. Vous pouvez le saisir à nouveau dans Moi → Saisir le code de gardiennage.",
+  "s1238": "OK",
+  "s1239": "Cartes de gardiennage",
+  "s1240": "Les cartes de gardiennage ne sont pas disponibles dans votre région.\nPour établir un lien avec un proche, montrez votre code de gardiennage dans Moi et demandez-lui de le saisir dans Saisir le code.",
+  "s1241": "Se terminant par {p1}",
+  "s1242": "Inconnu",
+  "s1243": "Non défini",
+  "s1244": "{p1} ans",
+  "s1245": "l'autre partie",
+  "s1246": "Vérifiez votre connexion et réessayez",
+  "s1247": "Veuillez réessayer plus tard",
+  "s1248": "✓ Enregistré",
+  "s1249": "Pas encore enregistré",
+  "s1250": "Nouvelle tentative dans 5 s",
+  "s1251": "Toujours non associé après nouvel essai",
+  "s1252": "Zone sûre",
+  "s1253": "Erreur inconnue",
+  "s1254": ", {p1} restant(s)",
+  "s1255": "Vous avez refusé ; aucun lien de gardiennage n'a été créé",
+  "s1256": "id=3 (rappel système)",
+  "s1257": "(rappel système désactivé)"
 }

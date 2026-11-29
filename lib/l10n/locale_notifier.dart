@@ -8,9 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum AppLanguage {
   system,
   simplifiedChinese,
-  traditionalTaiwan,
-  traditionalHongKong,
+  traditionalChinese,
   english,
+  japanese,
+  korean,
+  german,
+  french,
 }
 
 extension AppLanguageX on AppLanguage {
@@ -19,12 +22,18 @@ extension AppLanguageX on AppLanguage {
     switch (this) {
       case AppLanguage.simplifiedChinese:
         return const Locale('zh', 'CN');
-      case AppLanguage.traditionalTaiwan:
+      case AppLanguage.traditionalChinese:
         return const Locale('zh', 'TW');
-      case AppLanguage.traditionalHongKong:
-        return const Locale('zh', 'HK');
       case AppLanguage.english:
         return const Locale('en');
+      case AppLanguage.japanese:
+        return const Locale('ja');
+      case AppLanguage.korean:
+        return const Locale('ko');
+      case AppLanguage.german:
+        return const Locale('de');
+      case AppLanguage.french:
+        return const Locale('fr');
       case AppLanguage.system:
         return null;
     }
@@ -35,12 +44,18 @@ extension AppLanguageX on AppLanguage {
     switch (this) {
       case AppLanguage.simplifiedChinese:
         return 'zh-CN';
-      case AppLanguage.traditionalTaiwan:
+      case AppLanguage.traditionalChinese:
         return 'zh-TW';
-      case AppLanguage.traditionalHongKong:
-        return 'zh-HK';
       case AppLanguage.english:
         return 'en';
+      case AppLanguage.japanese:
+        return 'ja';
+      case AppLanguage.korean:
+        return 'ko';
+      case AppLanguage.german:
+        return 'de';
+      case AppLanguage.french:
+        return 'fr';
       case AppLanguage.system:
         return 'system';
     }
@@ -51,11 +66,18 @@ extension AppLanguageX on AppLanguage {
       case 'zh-CN':
         return AppLanguage.simplifiedChinese;
       case 'zh-TW':
-        return AppLanguage.traditionalTaiwan;
-      case 'zh-HK':
-        return AppLanguage.traditionalHongKong;
+      case 'zh-HK': // 老存档兼容：HK 繁中合并进繁體中文
+        return AppLanguage.traditionalChinese;
       case 'en':
         return AppLanguage.english;
+      case 'ja':
+        return AppLanguage.japanese;
+      case 'ko':
+        return AppLanguage.korean;
+      case 'de':
+        return AppLanguage.german;
+      case 'fr':
+        return AppLanguage.french;
       default:
         return AppLanguage.system;
     }

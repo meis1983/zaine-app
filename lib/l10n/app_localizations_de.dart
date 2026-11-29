@@ -245,7 +245,7 @@ class SDe extends S {
   String get s074 => 'Mitgliedschaft';
 
   @override
-  String get s075 => 'Zaine Plus';
+  String get s075 => 'Zaine Smart';
 
   @override
   String get s076 => 'Mehr Schutzfunktionen freischalten';
@@ -520,7 +520,7 @@ class SDe extends S {
   String get s159 => 'Später';
 
   @override
-  String get s160 => 'Upgrade auf Plus';
+  String get s160 => 'Upgrade auf Zaine Smart';
 
   @override
   String get s161 => 'Alle Funktionen freischalten';
@@ -1017,7 +1017,7 @@ class SDe extends S {
 
   @override
   String s308(Object? maxContacts) {
-    return 'In der Plus-Version können bis zu $maxContacts Kontakte hinzugefügt werden.';
+    return 'Mit Zaine Smart können bis zu $maxContacts Kontakte hinzugefügt werden.';
   }
 
   @override
@@ -1029,7 +1029,7 @@ class SDe extends S {
   }
 
   @override
-  String get s311 => 'Upgrade auf die Plus-Version und erhalten Sie:';
+  String get s311 => 'Upgrade auf Zaine Smart und erhalten Sie:';
 
   @override
   String s312(Object? p1) {
@@ -1059,7 +1059,7 @@ class SDe extends S {
 
   @override
   String get s318 =>
-      'Mit dem Upgrade auf die Plus-Version können Sie weitere Kontakte hinzufügen.';
+      'Mit dem Upgrade auf Zaine Smart können Sie weitere Kontakte hinzufügen.';
 
   @override
   String get s319 => 'Zum Aufrüsten gehen';
@@ -2692,12 +2692,12 @@ class SDe extends S {
 
   @override
   String s849(Object? p1) {
-    return '$p1° nördliche Breite';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '$p1° östliche Länge';
+    return '$p1° E';
   }
 
   @override
@@ -2747,12 +2747,12 @@ class SDe extends S {
 
   @override
   String s864(Object? p1) {
-    return '$p1° Nordbreitengrad';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '$p1° Längengrad';
+    return '$p1° E';
   }
 
   @override
@@ -2851,7 +2851,7 @@ class SDe extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '[Zaine·Notfallhilfe] $r, ich bin$s. Ich könnte in Gefahr sein. Ich habe meine Echtzeitstandortdaten und die Bitte um Hilfe bereits über Zaine gesendet. Bitte öffnen Sie den untenstehenden Link sofort, um meinen Standort zu sehen, und rufen Sie bitte das Rettungsdienst-Telefon $num für mich an!$shortUrl';
+    return '[Zaine·Notfallhilfe] $r, ich bin$s. Ich könnte in Gefahr sein. Ich habe meine Echtzeitstandortdaten und die Bitte um Hilfe bereits über Zaine gesendet. Bitte öffnen Sie den untenstehenden Link sofort, um meinen Standort zu sehen, und rufen Sie bitte das Rettungsdienst-Telefon $num für mich an!\n$shortUrl';
   }
 
   @override
@@ -3563,7 +3563,7 @@ class SDe extends S {
   String get s1096 => 'Testversion';
 
   @override
-  String get s1097 => 'Plus';
+  String get s1097 => 'Zaine Smart';
 
   @override
   String get s1098 => 'Maximale Anzahl an Notfallkontakten';
@@ -4539,7 +4539,7 @@ class SDe extends S {
 
   @override
   String get z0712 =>
-      'Upgrade auf Plus, um Benachrichtigungen aller Beschützer zu entsperren';
+      'Upgrade auf Zaine Smart, um Benachrichtigungen aller Beschützer zu entsperren';
 
   @override
   String z0713(Object? p1) {
@@ -4768,7 +4768,7 @@ class SDe extends S {
   String get z0877 => 'Hilfe wird gesendet...';
 
   @override
-  String get z0005 => 'Hilfe holen';
+  String get z0005 => 'SOS';
 
   @override
   String get z0878 => 'Hier aufdrücken, um Hilfe zu rufen';
@@ -6699,7 +6699,7 @@ class SDe extends S {
   String get z0851 => 'Testplan (kostenlos)';
 
   @override
-  String get z0852 => 'Smart-Plan (¥9/Monat)';
+  String get z0852 => 'Zaine Smart (¥9/Monat)';
 
   @override
   String get z0853 =>
@@ -6825,13 +6825,13 @@ class SDe extends S {
       '\n      CREATE TABLE location_history (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        latitude REAL NOT NULL,\n        longitude REAL NOT NULL,\n        address TEXT,                     -- 逆地理编码地址\n        accuracy REAL,                    -- 精度（米）\n        trigger_reason TEXT,              -- 触发原因：sos/checkin/manual\n        created_at TEXT DEFAULT CURRENT_TIMESTAMP\n      )\n    ';
 
   @override
-  String get z0036 => '[PH:home]';
+  String get z0036 => 'Start';
 
   @override
-  String get z0037 => '[PH:circle]';
+  String get z0037 => 'Beschützer';
 
   @override
-  String get z0038 => '[PH:me]';
+  String get z0038 => 'Ich';
 
   @override
   String get z0461 => 'Standort wird ermittelt...';
@@ -6995,7 +6995,7 @@ class SDe extends S {
   String get z0665 => 'Bearbeiten';
 
   @override
-  String get z0760 => 'Intelligente Version ist aktiviert!';
+  String get z0760 => 'Zaine Smart ist aktiviert!';
 
   @override
   String get z0761 =>
@@ -7248,7 +7248,7 @@ class SDe extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Die Ankunfts-Erinnerung benötigt die Berechtigung «Immer erlauben» für den Standort, um im Hintergrund festzustellen, wann Sie daheim sind.';
+      'Die Ankunfts-Erinnerung benötigt einen Standortzugriff, um im Hintergrund zu erkennen, wann Sie daheim sind.';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7287,18 +7287,18 @@ class SDe extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Die Ankunfts-Erinnerung benötigt die Berechtigung «Immer erlauben» für den Standort, um auch dann ausgelöst zu werden, wenn die App geschlossen ist. Bitte gehen Sie in iPhone Einstellungen → Zaine → Position und wählen «Immer erlauben». ';
+      'Die Ankunfts-Erinnerung benötigt Standortzugriff, um im Hintergrund ausgelöst zu werden. Gehen Sie zu iPhone Einstellungen → Zaine → Position und wählen Sie «Während der App-Nutzung» oder «Immer».';
 
   @override
   String get homeArrivalGoSettings => 'Zu Einstellungen';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Bitte wählen Sie im Popup «Immer erlauben», damit die Ankunfts-Erinnerung auch dann wirksam ist, wenn die App geschlossen ist.';
+      'Bitte erlauben Sie im Popup den Standortzugriff, damit die Ankunfts-Erinnerung im Hintergrund wirkt.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Immer-Standort aktiviert; Ankunfts-Erinnerung wirkt 🏠';
+      'Standortzugriff aktiviert; Ankunfts-Erinnerung wirkt 🏠';
 
   @override
   String get s1196 =>
@@ -7365,4 +7365,140 @@ class SDe extends S {
   String s1218(Object t) {
     return '· $t Antwort erhalten';
   }
+
+  @override
+  String get s1219 => 'Geofence-Diagnose (Debug)';
+
+  @override
+  String get s1220 =>
+      'Standortberechtigung / Geofence-Registrierung / letzte Auslösungen anzeigen';
+
+  @override
+  String get s1221 => 'Standortinfos';
+
+  @override
+  String get s1222 =>
+      'In Zaine werden deine Standortdaten nach folgenden Grundsätzen verwendet:';
+
+  @override
+  String get s1223 =>
+      '• Dein Standort wird nur dann an deine Beschützer / Notfallkontakte gesendet, wenn du aktiv SOS auslöst;';
+
+  @override
+  String get s1224 =>
+      '• Wir greifen nur in dem Moment auf deinen Standort zu, in dem du Hilfe anforderst, und beenden den Zugriff sofort danach – kein Hintergrund-Tracking;';
+
+  @override
+  String get s1225 =>
+      '• Solange die App nicht verwendet wird, werden keine Standortdaten erfasst oder abgerufen;';
+
+  @override
+  String get s1226 =>
+      '• Eine Schutzbeziehung wird nur mit deiner separaten Zustimmung eingerichtet;';
+
+  @override
+  String get s1227 =>
+      '• Du kannst die Beziehung jederzeit in der Beschützerliste beenden; der Standortzugriff stoppt sofort, ohne Zustimmung der anderen Partei.';
+
+  @override
+  String get s1228 => 'Verstanden';
+
+  @override
+  String get s1229 =>
+      'Dein Standort wird nur abgerufen, wenn du aktiv Hilfe anforderst';
+
+  @override
+  String get s1230 => 'Lass deine Liebsten wissen, dass es dir gut geht';
+
+  @override
+  String get s1231 => 'Zaine';
+
+  @override
+  String get s1232 => 'Schutzbeziehung bestätigen';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 möchte dein Beschützer werden.\n\nNachdem du aktiv Hilfe anforderst, kann deine aktuelle Position eingesehen werden.\n\nBitte bestätige, dass du diese Datenweitergabe verstanden hast und ihr zustimmst.';
+  }
+
+  @override
+  String get s1234 => 'Ablehnen';
+
+  @override
+  String get s1235 => 'Zustimmen & Binden';
+
+  @override
+  String get s1236 => 'Schutzcode konnte nicht verknüpft werden';
+
+  @override
+  String get s1237 =>
+      'Der Schutzcode ist ungültig oder abgelaufen. Du kannst ihn unter Ich → Schutzcode eingeben erneut eingeben.';
+
+  @override
+  String get s1238 => 'OK';
+
+  @override
+  String get s1239 => 'Schutzkarten';
+
+  @override
+  String get s1240 =>
+      'Schutzkarten sind in deiner Region derzeit nicht verfügbar.\nUm eine Schutzbeziehung mit Angehörigen einzurichten, zeige deinen Schutzcode unter Ich und lasse die andere Person ihn unter Schutzcode eingeben bestätigen.';
+
+  @override
+  String s1241(Object p1) {
+    return 'Endziffern $p1';
+  }
+
+  @override
+  String get s1242 => 'Unbekannt';
+
+  @override
+  String get s1243 => 'Nicht festgelegt';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1 Jahre';
+  }
+
+  @override
+  String get s1245 => 'die andere Partei';
+
+  @override
+  String get s1246 => 'Prüfe deine Verbindung und versuche es erneut';
+
+  @override
+  String get s1247 => 'Bitte versuche es später erneut';
+
+  @override
+  String get s1248 => '✓ Eingecheckt';
+
+  @override
+  String get s1249 => 'Nicht eingecheckt';
+
+  @override
+  String get s1250 => 'Wiederholung in 5 s geplant';
+
+  @override
+  String get s1251 => 'Auch nach Wiederholung nicht gekoppelt';
+
+  @override
+  String get s1252 => 'Sicherheitszone';
+
+  @override
+  String get s1253 => 'Unbekannter Fehler';
+
+  @override
+  String s1254(Object p1) {
+    return ', $p1 verbleibend';
+  }
+
+  @override
+  String get s1255 =>
+      'Du hast abgelehnt; es wurde keine Schutzbeziehung erstellt';
+
+  @override
+  String get s1256 => 'id=3 (Systemerinnerung)';
+
+  @override
+  String get s1257 => '(Systemerinnerung aus)';
 }

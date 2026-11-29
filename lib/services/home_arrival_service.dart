@@ -29,7 +29,8 @@ class HomeArrivalService {
   static const MethodChannel _channel = MethodChannel('zaine/geofence');
 
   /// 授权状态变更回调（原生 didChangeAuthorization → onAuthChanged）。
-  /// 设置页在 initState 注册，dispose 置空；用于「开启时拦截非 Always」。
+  /// 设置页在 initState 注册，dispose 置空；用于「权限变更后刷新开关状态」。
+  /// 【v1.98.x 降权】Always/WhenInUse 都算有效权限，仅 denied/restricted 才关闭功能。
   static VoidCallback? onAuthChanged;
 
   // —— SharedPreferences 键 ——
@@ -85,16 +86,17 @@ class HomeArrivalService {
         debugPrint('[HomeArrival] 清除 pending 失败(非致命): $e');
       }
     } else if (call.method == 'onAuthChanged') {
-      // 【v1.98.2 修复B】授权变更后若已升 Always 且功能已开，自动重启围栏。
-      // 解决"用户先开功能（此时 WhenInUse 围栏哑）→ 后升 Always → 围栏不会自动激活"。
+      // 【v1.98.x 降权】授权变更后只要拿到可用定位权限（Always 或 WhenInUse）且功能已开，
+      // 就自动重启围栏。WhenInUse 已足以让系统级 region monitoring 在后台唤醒 App。
+      // 这同时拆掉了旧陷阱：用户在系统弹窗点「仅使用期间」不再导致到家提醒失效。
       final arg = (call.arguments as String?) ?? '';
       debugPrint('[HomeArrival] onAuthChanged: $arg');
-      if (arg == 'always') {
+      if (arg == 'always' || arg == 'whileInUse') {
         final prefs = await SharedPreferences.getInstance();
         final enabled = prefs.getBool(_kEnabled) ?? false;
         if (enabled && Platform.isIOS) {
           await _startMonitoring(prefs);
-          debugPrint('[HomeArrival] ✅ Always 授权 + 功能已开，围栏已重启');
+          debugPrint('[HomeArrival] ✅ 定位授权($arg) + 功能已开，围栏已重启');
         }
       }
       onAuthChanged?.call();
@@ -134,13 +136,16 @@ class HomeArrivalService {
     }
   }
 
-  /// 当前定位授权是否为「始终允许」（Only Always 才能让围栏在 App 关闭时触发）。
+  /// 当前是否具备可用的定位授权：Always 或 WhenInUse 均可。
+  /// 【v1.98.x 降权】围栏是系统级 region monitoring，WhenInUse 即可后台唤醒 App，
+  /// 两者都算有效权限。方法名保留 isLocationAlways 仅为兼容调用点，语义已放宽。
   static Future<bool> isLocationAlways() async {
     final p = await Geolocator.checkPermission();
-    return p == LocationPermission.always;
+    return p == LocationPermission.always || p == LocationPermission.whileInUse;
   }
 
-  /// 触发系统「始终允许」授权弹窗（第二个系统弹窗，带『始终允许』选项）。
+  /// 触发系统定位授权弹窗（现申请 WhenInUse，已足以支撑围栏后台触发）。
+  /// 方法名保留 requestLocationAlways 仅为兼容调用点，实际不再申请 Always。
   static Future<void> requestLocationAlways() async {
     if (!Platform.isIOS) return;
     try {

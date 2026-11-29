@@ -89,7 +89,7 @@
   "s072": "Notruf auf {num} wählen",
   "s073": "Bitte gehen Sie zur Hilfsseite, um diese Funktion zu verwenden.",
   "s074": "Mitgliedschaft",
-  "s075": "Zaine Plus",
+  "s075": "Zaine Smart",
   "s076": "Mehr Schutzfunktionen freischalten",
   "s077": "Abonnement aktiviert",
   "s078": "Aufrüsten",
@@ -325,7 +325,7 @@
   "s157": "Bitte erst alle Informationen vervollständigen",
   "s158": "Bevor du den Notruf-Funktion nutzt, bitte fülle deine Gesundheitsakte und Notfallkontaktinformationen aus.\n\nDies stellt sicher, dass Rettungskräfte in Notsituationen entscheidende Gesundheitsdaten erhalten.",
   "s159": "Später",
-  "s160": "Upgrade auf Plus",
+  "s160": "Upgrade auf Zaine Smart",
   "s161": "Alle Funktionen freischalten",
   "s162": "{p1} Jahre {p2} Monate",
   "@s162": {
@@ -545,7 +545,7 @@
   "s305": "Beschützer(in)",
   "s306": "Benutzerdefiniert...",
   "s307": "Geschwister",
-  "s308": "In der Plus-Version können bis zu {maxContacts} Kontakte hinzugefügt werden.",
+  "s308": "Mit Zaine Smart können bis zu {maxContacts} Kontakte hinzugefügt werden.",
   "@s308": {
     "placeholders": {
       "maxContacts": {
@@ -562,7 +562,7 @@
       }
     }
   },
-  "s311": "Upgrade auf die Plus-Version und erhalten Sie:",
+  "s311": "Upgrade auf Zaine Smart und erhalten Sie:",
   "s312": "5 Notfallkontakt(en) → {p1}(en)",
   "@s312": {
     "placeholders": {
@@ -597,7 +597,7 @@
       }
     }
   },
-  "s318": "Mit dem Upgrade auf die Plus-Version können Sie weitere Kontakte hinzufügen.",
+  "s318": "Mit dem Upgrade auf Zaine Smart können Sie weitere Kontakte hinzufügen.",
   "s319": "Zum Aufrüsten gehen",
   "s320": "Ich",
   "s321": "[Zaine] Hallo {p1}! Ich bin {senderName}. Du hast mich gerade als Notfallkontakt festgelegt 🛡️\n\nMit der [Zaine]-App schütze ich meine eigene Sicherheit – jeden Tag Check-in und Meldung, dass alles in Ordnung ist. Bei einer Notlage kann ich mit einem Klick Hilfe anfordern und nach Bestätigung deinen Echtzeit-Standort teilen.\n\nWenn du auch die App [Zaine] herunterlädst, können wir gegenseitig beschützen und uns beide sicherer fühlen. ❤️\n\nKlicke auf den Link, um einladen: {p2}",
@@ -1784,7 +1784,7 @@
   "s846": "Zu Einstellungen",
   "s847": "Standortberechtigung ist nicht aktiviert. Notfallsuche benötigt Ihren Standort, um eine Rettungsaufforderung zu senden.",
   "s848": "Die Standortberechtigung ist immer noch nicht aktiviert. Stellen Sie sicher, dass sie auf 'Während der App-Nutzung erlauben' eingestellt wurde.",
-  "s849": "{p1}° nördliche Breite",
+  "s849": "{p1}° N",
   "@s849": {
     "placeholders": {
       "p1": {
@@ -1792,7 +1792,7 @@
       }
     }
   },
-  "s850": "{p1}° östliche Länge",
+  "s850": "{p1}° E",
   "@s850": {
     "placeholders": {
       "p1": {
@@ -1827,7 +1827,7 @@
   },
   "s862": "Nordbreitengrad",
   "s863": "Längengrad",
-  "s864": "{p1}° Nordbreitengrad",
+  "s864": "{p1}° N",
   "@s864": {
     "placeholders": {
       "p1": {
@@ -1835,7 +1835,7 @@
       }
     }
   },
-  "s865": "{p1}° Längengrad",
+  "s865": "{p1}° E",
   "@s865": {
     "placeholders": {
       "p1": {
@@ -1930,7 +1930,7 @@
   "s887": "Rufen Sie mich oder die Nummer {num} jetzt an!",
   "s888": "Zaine - App für Alleinstehende",
   "s889": "Du",
-  "s890": "[Zaine·Notfallhilfe] {r}, ich bin{s}. Ich könnte in Gefahr sein. Ich habe meine Echtzeitstandortdaten und die Bitte um Hilfe bereits über Zaine gesendet. Bitte öffnen Sie den untenstehenden Link sofort, um meinen Standort zu sehen, und rufen Sie bitte das Rettungsdienst-Telefon {num} für mich an!{shortUrl}",
+  "s890": "[Zaine·Notfallhilfe] {r}, ich bin{s}. Ich könnte in Gefahr sein. Ich habe meine Echtzeitstandortdaten und die Bitte um Hilfe bereits über Zaine gesendet. Bitte öffnen Sie den untenstehenden Link sofort, um meinen Standort zu sehen, und rufen Sie bitte das Rettungsdienst-Telefon {num} für mich an!\n{shortUrl}",
   "@s890": {
     "placeholders": {
       "r": {
@@ -2262,7 +2262,7 @@
   "s1094": "Vergleich der Schutzkräfte",
   "s1095": "Schutzfähigkeit",
   "s1096": "Testversion",
-  "s1097": "Plus",
+  "s1097": "Zaine Smart",
   "s1098": "Maximale Anzahl an Notfallkontakten",
   "s1099": "5 Personen",
   "s1100": "10 Personen",
@@ -3435,7 +3435,7 @@
   "@z0741": {
     "description": "auto i18n extracted"
   },
-  "z0712": "Upgrade auf Plus, um Benachrichtigungen aller Beschützer zu entsperren",
+  "z0712": "Upgrade auf Zaine Smart, um Benachrichtigungen aller Beschützer zu entsperren",
   "@z0712": {
     "description": "auto i18n extracted"
   },
@@ -3747,7 +3747,7 @@
   "@z0877": {
     "description": "auto i18n extracted"
   },
-  "z0005": "Hilfe holen",
+  "z0005": "SOS",
   "@z0005": {
     "description": "auto i18n extracted"
   },
@@ -6393,7 +6393,7 @@
   "@z0851": {
     "description": "auto i18n extracted"
   },
-  "z0852": "Smart-Plan (¥9/Monat)",
+  "z0852": "Zaine Smart (¥9/Monat)",
   "@z0852": {
     "description": "auto i18n extracted"
   },
@@ -6566,15 +6566,15 @@
   "@z0299": {
     "description": "auto i18n extracted"
   },
-  "z0036": "[PH:home]",
+  "z0036": "Start",
   "@z0036": {
     "description": "auto i18n extracted"
   },
-  "z0037": "[PH:circle]",
+  "z0037": "Beschützer",
   "@z0037": {
     "description": "auto i18n extracted"
   },
-  "z0038": "[PH:me]",
+  "z0038": "Ich",
   "@z0038": {
     "description": "auto i18n extracted"
   },
@@ -6823,7 +6823,7 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Intelligente Version ist aktiviert!",
+  "z0760": "Zaine Smart ist aktiviert!",
   "@z0760": {
     "description": "auto i18n extracted"
   },
@@ -7198,7 +7198,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "Die Ankunfts-Erinnerung benötigt die Berechtigung «Immer erlauben» für den Standort, um im Hintergrund festzustellen, wann Sie daheim sind.",
+  "homeArrivalNeedLocationPerm": "Die Ankunfts-Erinnerung benötigt einen Standortzugriff, um im Hintergrund zu erkennen, wann Sie daheim sind.",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7242,7 +7242,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Die Ankunfts-Erinnerung benötigt die Berechtigung «Immer erlauben» für den Standort, um auch dann ausgelöst zu werden, wenn die App geschlossen ist. Bitte gehen Sie in iPhone Einstellungen → Zaine → Position und wählen «Immer erlauben». ",
+  "homeArrivalNeedAlways": "Die Ankunfts-Erinnerung benötigt Standortzugriff, um im Hintergrund ausgelöst zu werden. Gehen Sie zu iPhone Einstellungen → Zaine → Position und wählen Sie «Während der App-Nutzung» oder «Immer».",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7250,11 +7250,11 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "Bitte wählen Sie im Popup «Immer erlauben», damit die Ankunfts-Erinnerung auch dann wirksam ist, wenn die App geschlossen ist.",
+  "homeArrivalAlwaysPrompt": "Bitte erlauben Sie im Popup den Standortzugriff, damit die Ankunfts-Erinnerung im Hintergrund wirkt.",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "Immer-Standort aktiviert; Ankunfts-Erinnerung wirkt 🏠",
+  "homeArrivalAlwaysGranted": "Standortzugriff aktiviert; Ankunfts-Erinnerung wirkt 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7332,5 +7332,44 @@
   "s1218": "· {t} Antwort erhalten",
   "@s1218": {
     "description": "守护圈卡片：对方回复平安确认的时间"
-  }
+  },
+  "s1219": "Geofence-Diagnose (Debug)",
+  "s1220": "Standortberechtigung / Geofence-Registrierung / letzte Auslösungen anzeigen",
+  "s1221": "Standortinfos",
+  "s1222": "In Zaine werden deine Standortdaten nach folgenden Grundsätzen verwendet:",
+  "s1223": "• Dein Standort wird nur dann an deine Beschützer / Notfallkontakte gesendet, wenn du aktiv SOS auslöst;",
+  "s1224": "• Wir greifen nur in dem Moment auf deinen Standort zu, in dem du Hilfe anforderst, und beenden den Zugriff sofort danach – kein Hintergrund-Tracking;",
+  "s1225": "• Solange die App nicht verwendet wird, werden keine Standortdaten erfasst oder abgerufen;",
+  "s1226": "• Eine Schutzbeziehung wird nur mit deiner separaten Zustimmung eingerichtet;",
+  "s1227": "• Du kannst die Beziehung jederzeit in der Beschützerliste beenden; der Standortzugriff stoppt sofort, ohne Zustimmung der anderen Partei.",
+  "s1228": "Verstanden",
+  "s1229": "Dein Standort wird nur abgerufen, wenn du aktiv Hilfe anforderst",
+  "s1230": "Lass deine Liebsten wissen, dass es dir gut geht",
+  "s1231": "Zaine",
+  "s1232": "Schutzbeziehung bestätigen",
+  "s1233": "{p1} möchte dein Beschützer werden.\n\nNachdem du aktiv Hilfe anforderst, kann deine aktuelle Position eingesehen werden.\n\nBitte bestätige, dass du diese Datenweitergabe verstanden hast und ihr zustimmst.",
+  "s1234": "Ablehnen",
+  "s1235": "Zustimmen & Binden",
+  "s1236": "Schutzcode konnte nicht verknüpft werden",
+  "s1237": "Der Schutzcode ist ungültig oder abgelaufen. Du kannst ihn unter Ich → Schutzcode eingeben erneut eingeben.",
+  "s1238": "OK",
+  "s1239": "Schutzkarten",
+  "s1240": "Schutzkarten sind in deiner Region derzeit nicht verfügbar.\nUm eine Schutzbeziehung mit Angehörigen einzurichten, zeige deinen Schutzcode unter Ich und lasse die andere Person ihn unter Schutzcode eingeben bestätigen.",
+  "s1241": "Endziffern {p1}",
+  "s1242": "Unbekannt",
+  "s1243": "Nicht festgelegt",
+  "s1244": "{p1} Jahre",
+  "s1245": "die andere Partei",
+  "s1246": "Prüfe deine Verbindung und versuche es erneut",
+  "s1247": "Bitte versuche es später erneut",
+  "s1248": "✓ Eingecheckt",
+  "s1249": "Nicht eingecheckt",
+  "s1250": "Wiederholung in 5 s geplant",
+  "s1251": "Auch nach Wiederholung nicht gekoppelt",
+  "s1252": "Sicherheitszone",
+  "s1253": "Unbekannter Fehler",
+  "s1254": ", {p1} verbleibend",
+  "s1255": "Du hast abgelehnt; es wurde keine Schutzbeziehung erstellt",
+  "s1256": "id=3 (Systemerinnerung)",
+  "s1257": "(Systemerinnerung aus)"
 }

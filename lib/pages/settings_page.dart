@@ -49,7 +49,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   bool _homeArrivalModeB = false; // false=仅提醒本人(本地通知) true=同时通知守护人
   bool _homeSet = false;
   String? _homeAddress;
-  bool _locationAlways = false; // 定位是否为「始终允许」（围栏后台触发的前提）
+  bool _locationAlways = false; // 定位权限是否有效（Always/WhenInUse 均可，围栏后台触发前提）
 
   @override
   void initState() {
@@ -193,9 +193,10 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   }
 
   // —— 到家提醒（v1.98.0）——
-  /// 开启时强制「始终允许」定位：否则围栏无法在 App 关闭时触发，功能形同虚设。
-  /// 流程：已是 Always → 直接生效；否则先乐观开启 + 弹系统 Always 升级窗，
-  ///       待用户在弹窗选择后由 _handleAuthChanged 最终裁定（选错则回退关闭）。
+  /// 【v1.98.x 降权】开启时只需「使用期间」定位：围栏是系统级 region monitoring，
+  /// WhenInUse 即可在后台唤醒 App，无需「始终允许」（不再触发 iOS 周期性复查弹窗）。
+  /// 流程：已有有效权限（Always/WhenInUse）→ 直接生效；否则先乐观开启 + 弹系统定位授权窗，
+  ///       待用户在弹窗选择后由 _handleAuthChanged 最终裁定（拒绝才回退关闭）。
   Future<void> _toggleHomeArrival(bool value) async {
     if (!mounted) return;
     if (!value) {
@@ -213,7 +214,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
       return;
     }
 
-    // 非 Always：乐观开启并请求系统「始终允许」弹窗（第 2 个系统弹窗，带始终允许选项）
+    // 无有效定位权限：乐观开启并请求系统定位授权弹窗（WhenInUse 即可）
     setState(() => _homeArrivalEnabled = true);
     await HomeArrivalService.setEnabled(enabled: true, modeB: _homeArrivalModeB);
     await HomeArrivalService.requestLocationAlways();
@@ -231,7 +232,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   }
 
   /// 用户在系统弹窗选完定位权限后，由原生 onAuthChanged 回调触发：
-  /// 选了始终允许 → 真正生效；选了仅使用期间/拒绝 → 回退关闭并提示。
+  /// 【v1.98.x 降权】选了始终允许/使用期间 → 都算有效、真正生效；只有拒绝/受限 → 回退关闭。
   Future<void> _handleAuthChanged() async {
     final always = await HomeArrivalService.isLocationAlways();
     if (!mounted) return;
@@ -443,7 +444,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                               ],
                             ),
                           ),
-                          // 权限不足提示：功能需「始终允许」才能在 App 关闭时触发
+                          // 权限不足提示：功能需有效定位权限（始终/使用期间）才能在后台触发
                           if (_homeArrivalEnabled && !_locationAlways)
                             Padding(
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -490,8 +491,8 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
               ),
               ListTile(
                 leading: const Icon(Icons.bug_report_outlined, color: Colors.grey),
-                title: const Text('地理围栏诊断（调试）'),
-                subtitle: const Text('查看定位授权 / 围栏注册 / 最近触发记录'),
+                title: Text(tr.s1219),
+                subtitle: Text(tr.s1220),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   Navigator.of(context).push(
@@ -932,12 +933,18 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
         return tr.langSystem;
       case AppLanguage.simplifiedChinese:
         return tr.langZhCn;
-      case AppLanguage.traditionalTaiwan:
+      case AppLanguage.traditionalChinese:
         return tr.langZhTw;
-      case AppLanguage.traditionalHongKong:
-        return tr.langZhHk;
       case AppLanguage.english:
         return tr.langEn;
+      case AppLanguage.japanese:
+        return '日本語';
+      case AppLanguage.korean:
+        return '한국어';
+      case AppLanguage.german:
+        return 'Deutsch';
+      case AppLanguage.french:
+        return 'Français';
     }
   }
 
@@ -945,83 +952,106 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   void _showLanguagePicker() {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => StatefulBuilder(
         builder: (context, setModalState) {
           final options = [
-            // 【v1.97.6 精简】去掉"跟随系统"选项，保留 4 项（简中/台繁/港繁/英）；
-            // 首次未选择时内部仍默认跟随系统（AppLanguage.system），不再提供手动入口
-            (AppLanguage.simplifiedChinese, Icons.translate_outlined, tr.langZhCn),
-            (AppLanguage.traditionalTaiwan, Icons.translate_outlined, tr.langZhTw),
-            (AppLanguage.traditionalHongKong, Icons.translate_outlined, tr.langZhHk),
+            // 【四语上架】语言列表按"独居安全目标群体占比"战略排序：
+            // English(全球默认) → 简体中文(主人语言) → 日→韩→德→法(按独居相关度) → 繁體中文(TW/HK 合并)
+            // 首次未选择时内部仍默认跟随系统（AppLanguage.system），不提供手动入口
             (AppLanguage.english, Icons.translate_outlined, tr.langEn),
+            (AppLanguage.simplifiedChinese, Icons.translate_outlined, tr.langZhCn),
+            (AppLanguage.japanese, Icons.translate_outlined, '日本語'),
+            (AppLanguage.korean, Icons.translate_outlined, '한국어'),
+            (AppLanguage.german, Icons.translate_outlined, 'Deutsch'),
+            (AppLanguage.french, Icons.translate_outlined, 'Français'),
+            (AppLanguage.traditionalChinese, Icons.translate_outlined, tr.langZhTw),
           ];
-          return Padding(
-            padding: const EdgeInsets.all(ZaiNeSpacing.xl),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  tr.languageSettings,
-                  style: TextStyle(fontSize: ZaiNeFontSize.subtitle, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: ZaiNeSpacing.xl),
-                ...options.map((opt) {
-                  final lang = opt.$1;
-                  final icon = opt.$2;
-                  final label = opt.$3;
-                  final isSelected = localeNotifier.language == lang;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: ZaiNeSpacing.md),
-                    child: InkWell(
-                      onTap: () async {
-                        final ctx = context;
-                        await localeNotifier.setLanguage(lang);
-                        if (!mounted) return;
-                        setModalState(() {});
-                        setState(() {});
-                        if (ctx.mounted) Navigator.pop(ctx);
-                      },
-                      borderRadius: BorderRadius.circular(ZaiNeRadius.card),
-                      child: Container(
-                        padding: const EdgeInsets.all(ZaiNeSpacing.lg),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(ZaiNeRadius.card),
-                          border: Border.all(
-                            color: isSelected ? ZaiNeColors.brandOrange : Colors.grey.shade200,
-                            width: isSelected ? 2 : 1,
-                          ),
-                          color: isSelected
-                              ? ZaiNeColors.brandOrange.withValues(alpha: 0.05)
-                              : Colors.transparent,
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(icon, color: isSelected ? ZaiNeColors.brandOrange : Colors.grey.shade600),
-                            const SizedBox(width: ZaiNeSpacing.md),
-                            Expanded(
-                              child: Text(
-                                label,
-                                style: TextStyle(
-                                  fontSize: ZaiNeFontSize.body,
-                                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                                  color: isSelected ? ZaiNeColors.brandOrange : ZaiNeColors.textPrimary(),
+          return SafeArea(
+            child: Container(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(context).size.height * 0.72,
+              ),
+              padding: EdgeInsets.only(
+                left: ZaiNeSpacing.xl,
+                right: ZaiNeSpacing.xl,
+                top: ZaiNeSpacing.xl,
+                bottom: ZaiNeSpacing.xl + MediaQuery.of(context).viewPadding.bottom,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr.languageSettings,
+                    style: TextStyle(fontSize: ZaiNeFontSize.subtitle, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: ZaiNeSpacing.xl),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...options.map((opt) {
+                            final lang = opt.$1;
+                            final icon = opt.$2;
+                            final label = opt.$3;
+                            final isSelected = localeNotifier.language == lang;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: ZaiNeSpacing.md),
+                              child: InkWell(
+                                onTap: () async {
+                                  final ctx = context;
+                                  await localeNotifier.setLanguage(lang);
+                                  if (!mounted) return;
+                                  setModalState(() {});
+                                  setState(() {});
+                                  if (ctx.mounted) Navigator.pop(ctx);
+                                },
+                                borderRadius: BorderRadius.circular(ZaiNeRadius.card),
+                                child: Container(
+                                  padding: const EdgeInsets.all(ZaiNeSpacing.lg),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(ZaiNeRadius.card),
+                                    border: Border.all(
+                                      color: isSelected ? ZaiNeColors.brandOrange : Colors.grey.shade200,
+                                      width: isSelected ? 2 : 1,
+                                    ),
+                                    color: isSelected
+                                        ? ZaiNeColors.brandOrange.withValues(alpha: 0.05)
+                                        : Colors.transparent,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(icon, color: isSelected ? ZaiNeColors.brandOrange : Colors.grey.shade600),
+                                      const SizedBox(width: ZaiNeSpacing.md),
+                                      Expanded(
+                                        child: Text(
+                                          label,
+                                          style: TextStyle(
+                                            fontSize: ZaiNeFontSize.body,
+                                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                            color: isSelected ? ZaiNeColors.brandOrange : ZaiNeColors.textPrimary(),
+                                          ),
+                                        ),
+                                      ),
+                                      if (isSelected)
+                                        Icon(Icons.check_circle, color: ZaiNeColors.brandOrange),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                            if (isSelected)
-                              Icon(Icons.check_circle, color: ZaiNeColors.brandOrange),
-                          ],
-                        ),
+                            );
+                          }),
+                          const SizedBox(height: ZaiNeSpacing.sm),
+                        ],
                       ),
                     ),
-                  );
-                }),
-                const SizedBox(height: ZaiNeSpacing.sm),
-              ],
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -1100,32 +1130,32 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ZaiNeRadius.card)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.location_on_outlined, color: Colors.orange),
-            SizedBox(width: ZaiNeSpacing.sm),
-            Text('位置说明'),
+            const Icon(Icons.location_on_outlined, color: Colors.orange),
+            const SizedBox(width: ZaiNeSpacing.sm),
+            Text(tr.s1221),
           ],
         ),
-        content: const SingleChildScrollView(
+        content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('在「在呢」，您的位置信息按以下原则使用：'),
-              SizedBox(height: ZaiNeSpacing.sm),
-              Text('• 仅在您主动发起求助（SOS）时，才会向您指定的守护人 / 紧急联系人发送您当时的求助位置；'),
-              Text('• 我们仅在您主动发起求助的那一刻获取您的位置，结束后立即停止，不会在后台持续追踪或随时查看您的行踪；'),
-              Text('• 平时未使用 App 期间不会收集或获取您的位置；'),
-              Text('• 建立守护关系前需经您单独同意；'),
-              Text('• 您可随时在守护人列表中解除关系，解除后位置获取立即停止，无需对方同意。'),
+              Text(tr.s1222),
+              const SizedBox(height: ZaiNeSpacing.sm),
+              Text(tr.s1223),
+              Text(tr.s1224),
+              Text(tr.s1225),
+              Text(tr.s1226),
+              Text(tr.s1227),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('我知道了'),
+            child: Text(tr.s1228),
           ),
         ],
       ),
@@ -1822,8 +1852,8 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                       child: Icon(Icons.location_on_outlined,
                           color: Colors.orange.shade700),
                     ),
-                    title: const Text('位置说明'),
-                    subtitle: const Text('仅在您主动求助时，获取您的当时位置'),
+                    title: Text(tr.s1221),
+                    subtitle: Text(tr.s1229),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: _showLocationSharingInfo,
                   ),

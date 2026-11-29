@@ -512,7 +512,7 @@ class SEn extends S {
   String get s159 => 'Later';
 
   @override
-  String get s160 => 'Upgrade to Smart';
+  String get s160 => 'Upgrade to Zaine Smart';
 
   @override
   String get s161 => 'Unlock all features';
@@ -997,7 +997,7 @@ class SEn extends S {
 
   @override
   String s308(Object? maxContacts) {
-    return 'Smart plan allows up to $maxContacts contacts';
+    return 'Zaine Smart allows up to $maxContacts contacts';
   }
 
   @override
@@ -1009,7 +1009,7 @@ class SEn extends S {
   }
 
   @override
-  String get s311 => 'Upgrade to Smart plan, you\'ll get:';
+  String get s311 => 'Upgrade to Zaine Smart plan, you\'ll get:';
 
   @override
   String s312(Object? p1) {
@@ -1038,7 +1038,7 @@ class SEn extends S {
   }
 
   @override
-  String get s318 => 'Upgrade to Smart plan to add more contacts';
+  String get s318 => 'Upgrade to Zaine Smart plan to add more contacts';
 
   @override
   String get s319 => 'Upgrade';
@@ -2632,12 +2632,12 @@ class SEn extends S {
 
   @override
   String s849(Object? p1) {
-    return 'N $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return 'E $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2686,12 +2686,12 @@ class SEn extends S {
 
   @override
   String s864(Object? p1) {
-    return 'N $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return 'E $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2790,7 +2790,7 @@ class SEn extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·Emergency SOS】$r, I\'m $s. I may be in danger and have already sent my real-time location and SOS info via 在呢. Please open the link below right away to see my location and call $num emergency for me! $shortUrl';
+    return '【在呢·Emergency SOS】$r, I\'m $s. I may be in danger and have already sent my real-time location and SOS info via 在呢. Please open the link below right away to see my location and call $num emergency for me! \n$shortUrl';
   }
 
   @override
@@ -3478,7 +3478,7 @@ class SEn extends S {
   String get s1096 => 'Basic';
 
   @override
-  String get s1097 => 'Smart';
+  String get s1097 => 'Zaine Smart';
 
   @override
   String get s1098 => 'Emergency contact limit';
@@ -4439,7 +4439,7 @@ class SEn extends S {
   String get z0741 => 'Location info';
 
   @override
-  String get z0712 => 'Upgrade to Smart for all notifications';
+  String get z0712 => 'Upgrade to Zaine Smart for all notifications';
 
   @override
   String z0713(Object? p1) {
@@ -6547,7 +6547,7 @@ class SEn extends S {
   String get z0851 => 'Starter Plan (Free)';
 
   @override
-  String get z0852 => 'Smart Plan (¥9/month)';
+  String get z0852 => 'Zaine Smart Plan (¥9/month)';
 
   @override
   String get z0853 => 'Emergency SOS quick dial: 1 contact · up to 5 contacts';
@@ -6839,7 +6839,7 @@ class SEn extends S {
   String get z0665 => 'Edit';
 
   @override
-  String get z0760 => 'Smart Plan Activated!';
+  String get z0760 => 'Zaine Smart Activated!';
 
   @override
   String get z0761 => 'You can now notify 3 guardians at once';
@@ -7086,7 +7086,7 @@ class SEn extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Home arrival needs \"Always\" location access to detect arrival in background';
+      'Home arrival needs location access to detect arrival in the background';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7124,18 +7124,18 @@ class SEn extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Home Arrival needs \"Always\" location access to trigger when the app is closed. Go to iPhone Settings → 在呢+ → Location and choose \"Always\".';
+      'Home Arrival needs location access to trigger in the background. Go to iPhone Settings → Zaine → Location and choose \"While Using the App\" or \"Always\".';
 
   @override
   String get homeArrivalGoSettings => 'Open Settings';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Choose \"Always\" in the popup so Home Arrival works when the app is closed.';
+      'Allow location access in the popup so Home Arrival works in the background.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Always location enabled — Home Arrival is active 🏠';
+      'Location access enabled — Home Arrival is active 🏠';
 
   @override
   String get s1196 => 'Failed to generate guardian code, please retry';
@@ -7200,4 +7200,138 @@ class SEn extends S {
   String s1218(Object t) {
     return '· Replied $t';
   }
+
+  @override
+  String get s1219 => 'Geofence Diagnostics (Debug)';
+
+  @override
+  String get s1220 =>
+      'View location permission / geofence registration / recent triggers';
+
+  @override
+  String get s1221 => 'Location Info';
+
+  @override
+  String get s1222 => 'In Zaine, your location information is used as follows:';
+
+  @override
+  String get s1223 =>
+      '• Your location is sent to your designated guardians / emergency contacts only when you actively trigger SOS;';
+
+  @override
+  String get s1224 =>
+      '• We access your location only at the moment you ask for help, and stop immediately afterwards — no background tracking or constant monitoring;';
+
+  @override
+  String get s1225 =>
+      '• We do not collect or access your location while the app is not in use;';
+
+  @override
+  String get s1226 =>
+      '• A guardian relationship is established only with your separate consent;';
+
+  @override
+  String get s1227 =>
+      '• You can remove a guardian at any time; location access stops immediately, with no need for the other party\'s consent.';
+
+  @override
+  String get s1228 => 'Got it';
+
+  @override
+  String get s1229 =>
+      'Your location is accessed only when you actively ask for help';
+
+  @override
+  String get s1230 => 'Let those who care know you\'re okay';
+
+  @override
+  String get s1231 => 'Zaine';
+
+  @override
+  String get s1232 => 'Confirm guardian relationship';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 would like to be your guardian.\n\nThey can view your current location after you actively request help.\n\nPlease confirm that you understand and agree to this information sharing.';
+  }
+
+  @override
+  String get s1234 => 'Decline';
+
+  @override
+  String get s1235 => 'Agree & Bind';
+
+  @override
+  String get s1236 => 'Guardian code could not be linked';
+
+  @override
+  String get s1237 =>
+      'The guardian code is invalid or expired. You can re-enter it under Me → Enter Guardian Code.';
+
+  @override
+  String get s1238 => 'OK';
+
+  @override
+  String get s1239 => 'Guardian Cards';
+
+  @override
+  String get s1240 =>
+      'Guardian cards are not available in your region.\nTo establish a guardian relationship with a loved one, show your guardian code under Me and have them enter and confirm it under Enter Guardian Code.';
+
+  @override
+  String s1241(Object p1) {
+    return 'Ending in $p1';
+  }
+
+  @override
+  String get s1242 => 'Unknown';
+
+  @override
+  String get s1243 => 'Not set';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1 years old';
+  }
+
+  @override
+  String get s1245 => 'the other party';
+
+  @override
+  String get s1246 => 'Check your connection and try again';
+
+  @override
+  String get s1247 => 'Please try again later';
+
+  @override
+  String get s1248 => '✓ Checked in';
+
+  @override
+  String get s1249 => 'Not checked in';
+
+  @override
+  String get s1250 => 'Retry scheduled in 5s';
+
+  @override
+  String get s1251 => 'Still not paired after retry';
+
+  @override
+  String get s1252 => 'Safe zone';
+
+  @override
+  String get s1253 => 'Unknown error';
+
+  @override
+  String s1254(Object p1) {
+    return ', $p1 remaining';
+  }
+
+  @override
+  String get s1255 => 'You declined; no guardian relationship was created';
+
+  @override
+  String get s1256 => 'id=3 (system reminder)';
+
+  @override
+  String get s1257 => '(system reminder off)';
 }

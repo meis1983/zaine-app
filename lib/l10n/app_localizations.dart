@@ -4660,13 +4660,13 @@ abstract class S {
   /// No description provided for @s849.
   ///
   /// In zh_CN, this message translates to:
-  /// **'北纬 {p1}°'**
+  /// **'{p1}° N'**
   String s849(Object? p1);
 
   /// No description provided for @s850.
   ///
   /// In zh_CN, this message translates to:
-  /// **'东经 {p1}°'**
+  /// **'{p1}° E'**
   String s850(Object? p1);
 
   /// No description provided for @s851.
@@ -4750,13 +4750,13 @@ abstract class S {
   /// No description provided for @s864.
   ///
   /// In zh_CN, this message translates to:
-  /// **'北纬 {p1}°'**
+  /// **'{p1}° N'**
   String s864(Object? p1);
 
   /// No description provided for @s865.
   ///
   /// In zh_CN, this message translates to:
-  /// **'东经 {p1}°'**
+  /// **'{p1}° E'**
   String s865(Object? p1);
 
   /// No description provided for @s866.
@@ -4906,7 +4906,7 @@ abstract class S {
   /// No description provided for @s890.
   ///
   /// In zh_CN, this message translates to:
-  /// **'【在呢·紧急求助】{r}，我是{s}。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打{num}急救电话！ {shortUrl}'**
+  /// **'【在呢·紧急求助】{r}，我是{s}。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打{num}急救电话！ \n{shortUrl}'**
   String s890(Object? r, Object? s, Object? shortUrl, Object num);
 
   /// No description provided for @s891.
@@ -12413,7 +12413,7 @@ abstract class S {
   /// v1.98.0 home arrival feature
   ///
   /// In zh_CN, this message translates to:
-  /// **'到家提醒需要「始终允许」定位权限，以便在后台检测你到家'**
+  /// **'到家提醒需要定位权限，以便在后台检测你到家'**
   String get homeArrivalNeedLocationPerm;
 
   /// v1.98.0 home arrival feature
@@ -12479,7 +12479,7 @@ abstract class S {
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'到家提醒需要「始终允许」定位权限，才能在 App 关闭时触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「始终允许」。'**
+  /// **'到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。'**
   String get homeArrivalNeedAlways;
 
   /// v1.98.1 home arrival permission / copy tweaks
@@ -12491,13 +12491,13 @@ abstract class S {
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'请在弹窗中选择「始终允许」，到家提醒才能在 App 关闭时生效。'**
+  /// **'请在弹窗中允许使用位置信息，到家提醒即可在后台生效。'**
   String get homeArrivalAlwaysPrompt;
 
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'已开启始终定位，到家提醒生效 🏠'**
+  /// **'定位权限已开启，到家提醒生效 🏠'**
   String get homeArrivalAlwaysGranted;
 
   /// 我的守护码页：生成失败提示
@@ -12607,6 +12607,240 @@ abstract class S {
   /// In zh_CN, this message translates to:
   /// **'· {t} 回复'**
   String s1218(Object t);
+
+  /// No description provided for @s1219.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'地理围栏诊断（调试）'**
+  String get s1219;
+
+  /// No description provided for @s1220.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'查看定位授权 / 围栏注册 / 最近触发记录'**
+  String get s1220;
+
+  /// No description provided for @s1221.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'位置说明'**
+  String get s1221;
+
+  /// No description provided for @s1222.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'在「在呢+」，您的位置信息按以下原则使用：'**
+  String get s1222;
+
+  /// No description provided for @s1223.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'• 仅在您主动发起求助（SOS）时，才会向您指定的守护人 / 紧急联系人发送您当时的求助位置；'**
+  String get s1223;
+
+  /// No description provided for @s1224.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'• 我们仅在您主动发起求助的那一刻获取您的位置，结束后立即停止，不会在后台持续追踪或随时查看您的行踪；'**
+  String get s1224;
+
+  /// No description provided for @s1225.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'• 平时未使用 App 期间不会收集或获取您的位置；'**
+  String get s1225;
+
+  /// No description provided for @s1226.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'• 建立守护关系前需经您单独同意；'**
+  String get s1226;
+
+  /// No description provided for @s1227.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'• 您可随时在守护人列表中解除关系，解除后位置获取立即停止，无需对方同意。'**
+  String get s1227;
+
+  /// No description provided for @s1228.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'我知道了'**
+  String get s1228;
+
+  /// No description provided for @s1229.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'仅在您主动求助时，获取您的当时位置'**
+  String get s1229;
+
+  /// No description provided for @s1230.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'让在乎的人，知道你很好'**
+  String get s1230;
+
+  /// No description provided for @s1231.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'在呢+'**
+  String get s1231;
+
+  /// No description provided for @s1232.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'确认建立守护关系'**
+  String get s1232;
+
+  /// No description provided for @s1233.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'{p1} 希望成为您的守护者。\n\n对方可以在你发起主动求助后，查看你的当前位置。\n\n请确认您已知晓并同意上述信息共享。'**
+  String s1233(Object p1);
+
+  /// No description provided for @s1234.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'拒绝'**
+  String get s1234;
+
+  /// No description provided for @s1235.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'同意并绑定'**
+  String get s1235;
+
+  /// No description provided for @s1236.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'守护码未能绑定'**
+  String get s1236;
+
+  /// No description provided for @s1237.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'守护码无效或已失效，您可以在「我的 → 输入守护码」重新录入。'**
+  String get s1237;
+
+  /// No description provided for @s1238.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'知道了'**
+  String get s1238;
+
+  /// No description provided for @s1239.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'守护卡'**
+  String get s1239;
+
+  /// No description provided for @s1240.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'守护卡功能在当前区域暂不可用。\n如需与亲友建立守护关系，请在「我的」出示您的守护码，让对方在「输入守护码」中录入并确认即可。'**
+  String get s1240;
+
+  /// No description provided for @s1241.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'尾号 {p1}'**
+  String s1241(Object p1);
+
+  /// No description provided for @s1242.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'未知'**
+  String get s1242;
+
+  /// No description provided for @s1243.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'未设置'**
+  String get s1243;
+
+  /// No description provided for @s1244.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'{p1}岁'**
+  String s1244(Object p1);
+
+  /// No description provided for @s1245.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'对方'**
+  String get s1245;
+
+  /// No description provided for @s1246.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'请检查网络后重试'**
+  String get s1246;
+
+  /// No description provided for @s1247.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'请稍后重试'**
+  String get s1247;
+
+  /// No description provided for @s1248.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'✓ 已签到'**
+  String get s1248;
+
+  /// No description provided for @s1249.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'未签到'**
+  String get s1249;
+
+  /// No description provided for @s1250.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'已安排 5s 重试'**
+  String get s1250;
+
+  /// No description provided for @s1251.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'重试后仍不配对'**
+  String get s1251;
+
+  /// No description provided for @s1252.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'安全区'**
+  String get s1252;
+
+  /// No description provided for @s1253.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'未知错误'**
+  String get s1253;
+
+  /// No description provided for @s1254.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'，剩余{p1}条'**
+  String s1254(Object p1);
+
+  /// No description provided for @s1255.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'您已拒绝，未建立守护关系'**
+  String get s1255;
+
+  /// No description provided for @s1256.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'id=3(系统提醒)'**
+  String get s1256;
+
+  /// No description provided for @s1257.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'(系统提醒关)'**
+  String get s1257;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

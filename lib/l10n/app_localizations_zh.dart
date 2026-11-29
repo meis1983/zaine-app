@@ -2553,12 +2553,12 @@ class SZh extends S {
 
   @override
   String s849(Object? p1) {
-    return '北纬 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '东经 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2606,12 +2606,12 @@ class SZh extends S {
 
   @override
   String s864(Object? p1) {
-    return '北纬 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '东经 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2708,7 +2708,7 @@ class SZh extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·紧急求助】$r，我是$s。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打$num急救电话！ $shortUrl';
+    return '【在呢·紧急求助】$r，我是$s。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打$num急救电话！ \n$shortUrl';
   }
 
   @override
@@ -6854,7 +6854,7 @@ class SZh extends S {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -6888,16 +6888,16 @@ class SZh extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限，才能在 App 关闭时触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「始终允许」。';
+      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中选择「始终允许」，到家提醒才能在 App 关闭时生效。';
+  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
 
   @override
-  String get homeArrivalAlwaysGranted => '已开启始终定位，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
 
   @override
   String get s1196 => '生成守护码失败，请稍后重试';
@@ -6958,6 +6958,132 @@ class SZh extends S {
   String s1218(Object t) {
     return '· $t 回复';
   }
+
+  @override
+  String get s1219 => '地理围栏诊断（调试）';
+
+  @override
+  String get s1220 => '查看定位授权 / 围栏注册 / 最近触发记录';
+
+  @override
+  String get s1221 => '位置说明';
+
+  @override
+  String get s1222 => '在「在呢+」，您的位置信息按以下原则使用：';
+
+  @override
+  String get s1223 => '• 仅在您主动发起求助（SOS）时，才会向您指定的守护人 / 紧急联系人发送您当时的求助位置；';
+
+  @override
+  String get s1224 => '• 我们仅在您主动发起求助的那一刻获取您的位置，结束后立即停止，不会在后台持续追踪或随时查看您的行踪；';
+
+  @override
+  String get s1225 => '• 平时未使用 App 期间不会收集或获取您的位置；';
+
+  @override
+  String get s1226 => '• 建立守护关系前需经您单独同意；';
+
+  @override
+  String get s1227 => '• 您可随时在守护人列表中解除关系，解除后位置获取立即停止，无需对方同意。';
+
+  @override
+  String get s1228 => '我知道了';
+
+  @override
+  String get s1229 => '仅在您主动求助时，获取您的当时位置';
+
+  @override
+  String get s1230 => '让在乎的人，知道你很好';
+
+  @override
+  String get s1231 => '在呢+';
+
+  @override
+  String get s1232 => '确认建立守护关系';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 希望成为您的守护者。\n\n对方可以在你发起主动求助后，查看你的当前位置。\n\n请确认您已知晓并同意上述信息共享。';
+  }
+
+  @override
+  String get s1234 => '拒绝';
+
+  @override
+  String get s1235 => '同意并绑定';
+
+  @override
+  String get s1236 => '守护码未能绑定';
+
+  @override
+  String get s1237 => '守护码无效或已失效，您可以在「我的 → 输入守护码」重新录入。';
+
+  @override
+  String get s1238 => '知道了';
+
+  @override
+  String get s1239 => '守护卡';
+
+  @override
+  String get s1240 =>
+      '守护卡功能在当前区域暂不可用。\n如需与亲友建立守护关系，请在「我的」出示您的守护码，让对方在「输入守护码」中录入并确认即可。';
+
+  @override
+  String s1241(Object p1) {
+    return '尾号 $p1';
+  }
+
+  @override
+  String get s1242 => '未知';
+
+  @override
+  String get s1243 => '未设置';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1岁';
+  }
+
+  @override
+  String get s1245 => '对方';
+
+  @override
+  String get s1246 => '请检查网络后重试';
+
+  @override
+  String get s1247 => '请稍后重试';
+
+  @override
+  String get s1248 => '✓ 已签到';
+
+  @override
+  String get s1249 => '未签到';
+
+  @override
+  String get s1250 => '已安排 5s 重试';
+
+  @override
+  String get s1251 => '重试后仍不配对';
+
+  @override
+  String get s1252 => '安全区';
+
+  @override
+  String get s1253 => '未知错误';
+
+  @override
+  String s1254(Object p1) {
+    return '，剩余$p1条';
+  }
+
+  @override
+  String get s1255 => '您已拒绝，未建立守护关系';
+
+  @override
+  String get s1256 => 'id=3(系统提醒)';
+
+  @override
+  String get s1257 => '(系统提醒关)';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -9509,12 +9635,12 @@ class SZhCn extends SZh {
 
   @override
   String s849(Object? p1) {
-    return '北纬 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '东经 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -9562,12 +9688,12 @@ class SZhCn extends SZh {
 
   @override
   String s864(Object? p1) {
-    return '北纬 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '东经 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -9664,7 +9790,7 @@ class SZhCn extends SZh {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·紧急求助】$r，我是$s。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打$num急救电话！ $shortUrl';
+    return '【在呢·紧急求助】$r，我是$s。我可能遇到了危险，已经通过「在呢」把我的实时位置和求助信息发出去了。请你马上点开下面的链接看我的位置，并帮我拨打$num急救电话！ \n$shortUrl';
   }
 
   @override
@@ -13810,7 +13936,7 @@ class SZhCn extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -13844,16 +13970,16 @@ class SZhCn extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限，才能在 App 关闭时触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「始终允许」。';
+      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中选择「始终允许」，到家提醒才能在 App 关闭时生效。';
+  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
 
   @override
-  String get homeArrivalAlwaysGranted => '已开启始终定位，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
 
   @override
   String get s1196 => '生成守护码失败，请稍后重试';
@@ -13914,6 +14040,132 @@ class SZhCn extends SZh {
   String s1218(Object t) {
     return '· $t 回复';
   }
+
+  @override
+  String get s1219 => '地理围栏诊断（调试）';
+
+  @override
+  String get s1220 => '查看定位授权 / 围栏注册 / 最近触发记录';
+
+  @override
+  String get s1221 => '位置说明';
+
+  @override
+  String get s1222 => '在「在呢+」，您的位置信息按以下原则使用：';
+
+  @override
+  String get s1223 => '• 仅在您主动发起求助（SOS）时，才会向您指定的守护人 / 紧急联系人发送您当时的求助位置；';
+
+  @override
+  String get s1224 => '• 我们仅在您主动发起求助的那一刻获取您的位置，结束后立即停止，不会在后台持续追踪或随时查看您的行踪；';
+
+  @override
+  String get s1225 => '• 平时未使用 App 期间不会收集或获取您的位置；';
+
+  @override
+  String get s1226 => '• 建立守护关系前需经您单独同意；';
+
+  @override
+  String get s1227 => '• 您可随时在守护人列表中解除关系，解除后位置获取立即停止，无需对方同意。';
+
+  @override
+  String get s1228 => '我知道了';
+
+  @override
+  String get s1229 => '仅在您主动求助时，获取您的当时位置';
+
+  @override
+  String get s1230 => '让在乎的人，知道你很好';
+
+  @override
+  String get s1231 => '在呢+';
+
+  @override
+  String get s1232 => '确认建立守护关系';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 希望成为您的守护者。\n\n对方可以在你发起主动求助后，查看你的当前位置。\n\n请确认您已知晓并同意上述信息共享。';
+  }
+
+  @override
+  String get s1234 => '拒绝';
+
+  @override
+  String get s1235 => '同意并绑定';
+
+  @override
+  String get s1236 => '守护码未能绑定';
+
+  @override
+  String get s1237 => '守护码无效或已失效，您可以在「我的 → 输入守护码」重新录入。';
+
+  @override
+  String get s1238 => '知道了';
+
+  @override
+  String get s1239 => '守护卡';
+
+  @override
+  String get s1240 =>
+      '守护卡功能在当前区域暂不可用。\n如需与亲友建立守护关系，请在「我的」出示您的守护码，让对方在「输入守护码」中录入并确认即可。';
+
+  @override
+  String s1241(Object p1) {
+    return '尾号 $p1';
+  }
+
+  @override
+  String get s1242 => '未知';
+
+  @override
+  String get s1243 => '未设置';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1岁';
+  }
+
+  @override
+  String get s1245 => '对方';
+
+  @override
+  String get s1246 => '请检查网络后重试';
+
+  @override
+  String get s1247 => '请稍后重试';
+
+  @override
+  String get s1248 => '✓ 已签到';
+
+  @override
+  String get s1249 => '未签到';
+
+  @override
+  String get s1250 => '已安排 5s 重试';
+
+  @override
+  String get s1251 => '重试后仍不配对';
+
+  @override
+  String get s1252 => '安全区';
+
+  @override
+  String get s1253 => '未知错误';
+
+  @override
+  String s1254(Object p1) {
+    return '，剩余$p1条';
+  }
+
+  @override
+  String get s1255 => '您已拒绝，未建立守护关系';
+
+  @override
+  String get s1256 => 'id=3(系统提醒)';
+
+  @override
+  String get s1257 => '(系统提醒关)';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -16465,12 +16717,12 @@ class SZhHk extends SZh {
 
   @override
   String s849(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '東經 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -16518,12 +16770,12 @@ class SZhHk extends SZh {
 
   @override
   String s864(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '東經 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -16620,7 +16872,7 @@ class SZhHk extends SZh {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·緊急求助】$r，我是$s。我可能遇到了危險，已經通過「在呢」把我的實時位置和求助資訊發出去了。請你馬上點開下面的連結看我的位置，並幫我撥打$num急救電話！ $shortUrl';
+    return '【在呢·緊急求助】$r，我是$s。我可能遇到了危險，已經通過「在呢」把我的實時位置和求助資訊發出去了。請你馬上點開下面的連結看我的位置，並幫我撥打$num急救電話！ \n$shortUrl';
   }
 
   @override
@@ -20766,7 +21018,7 @@ class SZhHk extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -20800,16 +21052,16 @@ class SZhHk extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限，才能在 App 关闭时触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「始终允许」。';
+      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中选择「始终允许」，到家提醒才能在 App 关闭时生效。';
+  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
 
   @override
-  String get homeArrivalAlwaysGranted => '已开启始终定位，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
 
   @override
   String get s1196 => '產生守護碼失敗，請稍後重試';
@@ -20870,6 +21122,132 @@ class SZhHk extends SZh {
   String s1218(Object t) {
     return '· $t 回覆';
   }
+
+  @override
+  String get s1219 => '地理圍欄診斷（除錯）';
+
+  @override
+  String get s1220 => '查看定位授權 / 圍欄註冊 / 最近觸發記錄';
+
+  @override
+  String get s1221 => '位置說明';
+
+  @override
+  String get s1222 => '在「在呢+」，您的位置資訊依下列原則使用：';
+
+  @override
+  String get s1223 => '• 僅在您主動發起求助（SOS）時，才會向您指定的守護人 / 緊急聯絡人傳送您當時的求助位置；';
+
+  @override
+  String get s1224 => '• 我們僅在您主動發起求助的那一刻取得您的位置，結束後立即停止，不會在背景持續追蹤或隨時查看您的行蹤；';
+
+  @override
+  String get s1225 => '• 平時未使用 App 期間不會收集或取得您的位置；';
+
+  @override
+  String get s1226 => '• 建立守護關係前需經您單獨同意；';
+
+  @override
+  String get s1227 => '• 您可隨時在守護人列表中解除關係，解除後位置取得立即停止，無需對方同意。';
+
+  @override
+  String get s1228 => '我知道了';
+
+  @override
+  String get s1229 => '僅在您主動求助時，取得您當時的位置';
+
+  @override
+  String get s1230 => '讓在乎的人，知道你很好';
+
+  @override
+  String get s1231 => '在呢+';
+
+  @override
+  String get s1232 => '確認建立守護關係';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 希望成為您的守護者。\n\n對方可以在你發起主動求助後，查看你的當前位置。\n\n請確認您已知曉並同意上述資訊共享。';
+  }
+
+  @override
+  String get s1234 => '拒絕';
+
+  @override
+  String get s1235 => '同意並綁定';
+
+  @override
+  String get s1236 => '守護碼未能綁定';
+
+  @override
+  String get s1237 => '守護碼無效或已失效，您可以在「我的 → 輸入守護碼」重新錄入。';
+
+  @override
+  String get s1238 => '知道了';
+
+  @override
+  String get s1239 => '守護卡';
+
+  @override
+  String get s1240 =>
+      '守護卡功能在當前區域暫不可用。\n如需與親友建立守護關係，請在「我的」出示您的守護碼，讓對方在「輸入守護碼」中錄入並確認即可。';
+
+  @override
+  String s1241(Object p1) {
+    return '尾碼 $p1';
+  }
+
+  @override
+  String get s1242 => '未知';
+
+  @override
+  String get s1243 => '未設定';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1歲';
+  }
+
+  @override
+  String get s1245 => '對方';
+
+  @override
+  String get s1246 => '請檢查網路後重試';
+
+  @override
+  String get s1247 => '請稍後重試';
+
+  @override
+  String get s1248 => '✓ 已簽到';
+
+  @override
+  String get s1249 => '未簽到';
+
+  @override
+  String get s1250 => '已安排 5 秒後重試';
+
+  @override
+  String get s1251 => '重試後仍未配對';
+
+  @override
+  String get s1252 => '安全區';
+
+  @override
+  String get s1253 => '未知錯誤';
+
+  @override
+  String s1254(Object p1) {
+    return '，剩餘$p1條';
+  }
+
+  @override
+  String get s1255 => '您已拒絕，未建立守護關係';
+
+  @override
+  String get s1256 => 'id=3(系統提醒)';
+
+  @override
+  String get s1257 => '(系統提醒關)';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -21097,7 +21475,7 @@ class SZhTw extends SZh {
   String get s074 => '會員';
 
   @override
-  String get s075 => '在呢智慧版';
+  String get s075 => '在呢智能版';
 
   @override
   String get s076 => '解鎖更多守護能力';
@@ -21364,7 +21742,7 @@ class SZhTw extends SZh {
   String get s159 => '稍後';
 
   @override
-  String get s160 => '升級到智慧版';
+  String get s160 => '升級到智能版';
 
   @override
   String get s161 => '解鎖全部功能';
@@ -21827,7 +22205,7 @@ class SZhTw extends SZh {
 
   @override
   String s308(Object? maxContacts) {
-    return '智慧版最多新增 $maxContacts 位聯絡人';
+    return '智能版最多新增 $maxContacts 位聯絡人';
   }
 
   @override
@@ -21839,7 +22217,7 @@ class SZhTw extends SZh {
   }
 
   @override
-  String get s311 => '升級到智慧版，你將獲得：';
+  String get s311 => '升級到智能版，你將獲得：';
 
   @override
   String s312(Object? p1) {
@@ -21868,7 +22246,7 @@ class SZhTw extends SZh {
   }
 
   @override
-  String get s318 => '升級智慧版可新增更多聯絡人';
+  String get s318 => '升級智能版可新增更多聯絡人';
 
   @override
   String get s319 => '去升級';
@@ -23421,12 +23799,12 @@ class SZhTw extends SZh {
 
   @override
   String s849(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '東經 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -23474,12 +23852,12 @@ class SZhTw extends SZh {
 
   @override
   String s864(Object? p1) {
-    return '北緯 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '東經 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -23576,7 +23954,7 @@ class SZhTw extends SZh {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·緊急求助】$r，我是$s。我可能遇到了危險，已經通過「在呢」把我的實時位置和求助資訊發出去了。請你馬上點開下面的連結看我的位置，並幫我撥打$num急救電話！ $shortUrl';
+    return '【在呢·緊急求助】$r，我是$s。我可能遇到了危險，已經通過「在呢」把我的實時位置和求助資訊發出去了。請你馬上點開下面的連結看我的位置，並幫我撥打$num急救電話！ \n$shortUrl';
   }
 
   @override
@@ -24228,7 +24606,7 @@ class SZhTw extends SZh {
   String get s1096 => '體驗版';
 
   @override
-  String get s1097 => '智慧版';
+  String get s1097 => '智能版';
 
   @override
   String get s1098 => '緊急聯絡人上限';
@@ -27722,7 +28100,7 @@ class SZhTw extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -27756,16 +28134,16 @@ class SZhTw extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限，才能在 App 关闭时触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「始终允许」。';
+      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中选择「始终允许」，到家提醒才能在 App 关闭时生效。';
+  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
 
   @override
-  String get homeArrivalAlwaysGranted => '已开启始终定位，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
 
   @override
   String get s1196 => '產生守護碼失敗，請稍後重試';
@@ -27826,4 +28204,130 @@ class SZhTw extends SZh {
   String s1218(Object t) {
     return '· $t 回覆';
   }
+
+  @override
+  String get s1219 => '地理圍欄診斷（除錯）';
+
+  @override
+  String get s1220 => '查看定位授權 / 圍欄註冊 / 最近觸發記錄';
+
+  @override
+  String get s1221 => '位置說明';
+
+  @override
+  String get s1222 => '在「在呢+」，您的位置資訊依下列原則使用：';
+
+  @override
+  String get s1223 => '• 僅在您主動發起求助（SOS）時，才會向您指定的守護人 / 緊急聯絡人傳送您當時的求助位置；';
+
+  @override
+  String get s1224 => '• 我們僅在您主動發起求助的那一刻取得您的位置，結束後立即停止，不會在背景持續追蹤或隨時查看您的行蹤；';
+
+  @override
+  String get s1225 => '• 平時未使用 App 期間不會收集或取得您的位置；';
+
+  @override
+  String get s1226 => '• 建立守護關係前需經您單獨同意；';
+
+  @override
+  String get s1227 => '• 您可隨時在守護人列表中解除關係，解除後位置取得立即停止，無需對方同意。';
+
+  @override
+  String get s1228 => '我知道了';
+
+  @override
+  String get s1229 => '僅在您主動求助時，取得您當時的位置';
+
+  @override
+  String get s1230 => '讓在乎的人，知道你很好';
+
+  @override
+  String get s1231 => '在呢+';
+
+  @override
+  String get s1232 => '確認建立守護關係';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 希望成為您的守護者。\n\n對方可以在你發起主動求助後，查看你的當前位置。\n\n請確認您已知曉並同意上述資訊共享。';
+  }
+
+  @override
+  String get s1234 => '拒絕';
+
+  @override
+  String get s1235 => '同意並綁定';
+
+  @override
+  String get s1236 => '守護碼未能綁定';
+
+  @override
+  String get s1237 => '守護碼無效或已失效，您可以在「我的 → 輸入守護碼」重新錄入。';
+
+  @override
+  String get s1238 => '知道了';
+
+  @override
+  String get s1239 => '守護卡';
+
+  @override
+  String get s1240 =>
+      '守護卡功能在當前區域暫不可用。\n如需與親友建立守護關係，請在「我的」出示您的守護碼，讓對方在「輸入守護碼」中錄入並確認即可。';
+
+  @override
+  String s1241(Object p1) {
+    return '尾碼 $p1';
+  }
+
+  @override
+  String get s1242 => '未知';
+
+  @override
+  String get s1243 => '未設定';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1歲';
+  }
+
+  @override
+  String get s1245 => '對方';
+
+  @override
+  String get s1246 => '請檢查網路後重試';
+
+  @override
+  String get s1247 => '請稍後重試';
+
+  @override
+  String get s1248 => '✓ 已簽到';
+
+  @override
+  String get s1249 => '未簽到';
+
+  @override
+  String get s1250 => '已安排 5 秒後重試';
+
+  @override
+  String get s1251 => '重試後仍未配對';
+
+  @override
+  String get s1252 => '安全區';
+
+  @override
+  String get s1253 => '未知錯誤';
+
+  @override
+  String s1254(Object p1) {
+    return '，剩餘$p1條';
+  }
+
+  @override
+  String get s1255 => '您已拒絕，未建立守護關係';
+
+  @override
+  String get s1256 => 'id=3(系統提醒)';
+
+  @override
+  String get s1257 => '(系統提醒關)';
 }

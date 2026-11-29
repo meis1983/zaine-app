@@ -779,6 +779,7 @@ class _MainNavigationState extends State<MainNavigation> {
           elevation: 0,
           height: 64,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          labelTextStyle: WidgetStateProperty.all(const TextStyle(fontSize: 11)),
           selectedIndex: _currentIndex,
           onDestinationSelected: (index) {
             setState(() => _currentIndex = index);

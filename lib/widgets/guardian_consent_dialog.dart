@@ -10,6 +10,7 @@
 // 返回 true = 用户同意并继续绑定；false = 拒绝，调用方不得发起 redeemCard。
 
 import 'package:flutter/material.dart';
+import '../l10n/i18n.dart';
 import '../theme/theme_helper.dart';
 
 /// 展示「单独同意」弹窗。
@@ -24,17 +25,15 @@ Future<bool> showGuardianConsentDialog(
     builder: (ctx) => AlertDialog(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(ZaiNeRadius.card)),
-      title: const Row(
+      title: Row(
         children: [
-          Icon(Icons.shield_outlined, color: ZaiNeColors.brandOrange),
-          SizedBox(width: ZaiNeSpacing.sm),
-          Text('确认建立守护关系'),
+          const Icon(Icons.shield_outlined, color: ZaiNeColors.brandOrange),
+          const SizedBox(width: ZaiNeSpacing.sm),
+          Text(tr.s1232),
         ],
       ),
       content: Text(
-        '$senderName 希望成为您的守护者。\n\n'
-        '对方可以在你发起主动求助后，查看你的当前位置。\n\n'
-        '请确认您已知晓并同意上述信息共享。',
+        tr.s1233(senderName),
         style: TextStyle(
           fontSize: ZaiNeFontSize.bodySm,
           height: 1.6,
@@ -44,7 +43,7 @@ Future<bool> showGuardianConsentDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('拒绝'),
+          child: Text(tr.s1234),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, true),
@@ -52,7 +51,7 @@ Future<bool> showGuardianConsentDialog(
             backgroundColor: ZaiNeColors.brandOrange,
             foregroundColor: Colors.white,
           ),
-          child: const Text('同意并绑定'),
+          child: Text(tr.s1235),
         ),
       ],
     ),

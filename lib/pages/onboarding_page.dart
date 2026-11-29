@@ -151,7 +151,7 @@ class _LoginPageState extends State<_LoginPage>
       if (!agreed) {
         setState(() {
           _guardianCodeAcceptedName = null;
-          _guardianCodeError = '您已拒绝，未建立守护关系';
+          _guardianCodeError = tr.s1255;
         });
         widget.onGuardianCodeCleared?.call();
         return;
@@ -711,7 +711,7 @@ class _LoginPageState extends State<_LoginPage>
         widget.onAppleLoginSuccess?.call();
       } else {
         // 登录失败 → 通过回调显示内联错误（不用 SnackBar）
-        final msg = tr.s944(res['message'] ?? '未知错误');
+        final msg = tr.s944(res['message'] ?? tr.s1253);
         if (kDebugMode) debugPrint('[Apple Sign In] $msg');
         widget.onAppleLoginError?.call(msg);
       }
@@ -1535,9 +1535,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
         builder: (ctx) => AlertDialog(
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ZaiNeRadius.card)),
-          title: const Text('守护码未能绑定'),
+          title: Text(tr.s1236),
           content: Text(
-            msg.isNotEmpty ? msg : '守护码无效或已失效，您可以在「我的 → 输入守护码」重新录入。',
+            msg.isNotEmpty ? msg : tr.s1237,
             style: TextStyle(
                 fontSize: ZaiNeFontSize.bodySm,
                 color: ZaiNeColors.textSecondary(),
@@ -1546,7 +1546,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('知道了'),
+              child: Text(tr.s1238),
             ),
           ],
         ),

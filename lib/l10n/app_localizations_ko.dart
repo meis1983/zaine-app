@@ -231,7 +231,7 @@ class SKo extends S {
   String get s074 => '멤버십';
 
   @override
-  String get s075 => 'Zaine 스마트';
+  String get s075 => 'Zaine Smart';
 
   @override
   String get s076 => '더 많은 보호 기능 잠금 해제';
@@ -498,7 +498,7 @@ class SKo extends S {
   String get s159 => '나중에';
 
   @override
-  String get s160 => '스마트 버전으로 업그레이드';
+  String get s160 => 'Zaine Smart로 업그레이드';
 
   @override
   String get s161 => '모든 기능 잠금 해제';
@@ -963,7 +963,7 @@ class SKo extends S {
 
   @override
   String s308(Object? maxContacts) {
-    return '스마트 버전은 최대 $maxContacts명의 연락처를 추가할 수 있습니다';
+    return 'Zaine Smart는 최대 $maxContacts명의 연락처를 추가할 수 있습니다';
   }
 
   @override
@@ -975,7 +975,7 @@ class SKo extends S {
   }
 
   @override
-  String get s311 => '스마트 버전으로 업그레이드하면 다음을 얻을 수 있습니다:';
+  String get s311 => 'Zaine Smart로 업그레이드하면 다음을 얻을 수 있습니다:';
 
   @override
   String s312(Object? p1) {
@@ -1004,7 +1004,7 @@ class SKo extends S {
   }
 
   @override
-  String get s318 => '스마트 버전 업그레이드로 더 많은 연락처 추가 가능';
+  String get s318 => 'Zaine Smart 업그레이드로 더 많은 연락처 추가 가능';
 
   @override
   String get s319 => '업그레이드하러 가기';
@@ -2563,12 +2563,12 @@ class SKo extends S {
 
   @override
   String s849(Object? p1) {
-    return '북위 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s850(Object? p1) {
-    return '동경 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2616,12 +2616,12 @@ class SKo extends S {
 
   @override
   String s864(Object? p1) {
-    return '북위 $p1°';
+    return '$p1° N';
   }
 
   @override
   String s865(Object? p1) {
-    return '동경 $p1°';
+    return '$p1° E';
   }
 
   @override
@@ -2718,7 +2718,7 @@ class SKo extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '[Zaine·긴급 도움] $r님, 저는 $s입니다. 제가 위험에 처했을 수 있어 «Zaine»을 통해 실시간 위치와 도움 요청 정보를 보냈습니다. 빨리 아래 링크를 열어 제 위치를 보고, $num 구급 전화를 대신 걸어주세요! $shortUrl';
+    return '[Zaine·긴급 도움] $r님, 저는 $s입니다. 제가 위험에 처했을 수 있어 «Zaine»을 통해 실시간 위치와 도움 요청 정보를 보냈습니다. 빨리 아래 링크를 열어 제 위치를 보고, $num 구급 전화를 대신 걸어주세요! \n$shortUrl';
   }
 
   @override
@@ -3371,7 +3371,7 @@ class SKo extends S {
   String get s1096 => '체험판';
 
   @override
-  String get s1097 => '스마트판';
+  String get s1097 => 'Zaine Smart';
 
   @override
   String get s1098 => '긴급 연락처 상한';
@@ -4316,7 +4316,7 @@ class SKo extends S {
   String get z0741 => '위치 정보';
 
   @override
-  String get z0712 => '스마트판으로 업그레이드하여 모든 보호인 알림 잠금 해제';
+  String get z0712 => 'Zaine Smart로 업그레이드하여 모든 보호인 알림 잠금 해제';
 
   @override
   String z0713(Object? p1) {
@@ -6351,7 +6351,7 @@ class SKo extends S {
   String get z0851 => 'Starter 플랜 (무료)';
 
   @override
-  String get z0852 => 'Smart 플랜 (₩9,000/월)';
+  String get z0852 => 'Zaine Smart (₩9,000/월)';
 
   @override
   String get z0853 => '긴급 SOS 빠른 전화 1명 · 최대 5명 연락처';
@@ -6633,7 +6633,7 @@ class SKo extends S {
   String get z0665 => '편집';
 
   @override
-  String get z0760 => 'Smart 플랜 활성화됨!';
+  String get z0760 => 'Zaine Smart 활성화됨!';
 
   @override
   String get z0761 => '이제 가디언 3명에게 동시 알림 가능';
@@ -6877,7 +6877,7 @@ class SKo extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      '귀가 알림은 백그라운드에서 귀가를 감지하기 위해 \'항상 허용\' 위치 권한이 필요해요';
+      '귀가 알림은 백그라운드에서 귀가를 감지하기 위해 위치 권한이 필요해요';
 
   @override
   String get homeArrivalSetHomeHint => '먼저 집 위치를 설정하세요 (현재 위치로 한 번에)';
@@ -6912,17 +6912,17 @@ class SKo extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '앱이 닫혀 있을 때도 귀가 알림이 작동하려면 \'항상 허용\' 위치 권한이 필요해요. iPhone 설정 → Zaine → 위치에서 \'항상\'을 선택하세요.';
+      '귀가 알림이 백그라운드에서 작동하려면 위치 권한이 필요해요. iPhone 설정 → Zaine → 위치에서 \'앱 사용 중\' 또는 \'항상\'을 선택하세요.';
 
   @override
   String get homeArrivalGoSettings => '설정 열기';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      '팝업에서 \'항상 허용\'을 선택해야 앱이 닫혀 있을 때도 귀가 알림이 작동해요.';
+      '팝업에서 위치 권한을 허용해 주세요. 귀가 알림이 백그라운드에서 작동해요.';
 
   @override
-  String get homeArrivalAlwaysGranted => '항상 위치 권한 켜짐 — 귀가 알림 활성화 🏠';
+  String get homeArrivalAlwaysGranted => '위치 권한 켜짐 — 귀가 알림 활성화 🏠';
 
   @override
   String get s1196 => '가디언 코드 생성 실패, 잠시 후 다시 시도해 주세요';
@@ -6985,4 +6985,133 @@ class SKo extends S {
   String s1218(Object t) {
     return '· $t 답장';
   }
+
+  @override
+  String get s1219 => '지오펜스 진단(디버그)';
+
+  @override
+  String get s1220 => '위치 권한 / 지오펜스 등록 / 최근 트리거 보기';
+
+  @override
+  String get s1221 => '위치 정보 안내';
+
+  @override
+  String get s1222 => 'Zaine에서 위치 정보는 다음 원칙에 따라 사용됩니다:';
+
+  @override
+  String get s1223 => '• 당신이 직접 SOS를 요청할 때만 지정한 보호자/긴급 연락처로 당시 위치가 전송됩니다;';
+
+  @override
+  String get s1224 =>
+      '• 위치 정보는 도움을 요청하는 순간에만 가져오며, 종료 직후 중단됩니다. 백그라운드에서 추적하거나 수시로 확인하지 않습니다;';
+
+  @override
+  String get s1225 => '• 앱을 사용하지 않는 동안에는 위치 정보를 수집하거나 가져오지 않습니다;';
+
+  @override
+  String get s1226 => '• 보호 관계는 별도의 동의 후에만 설정됩니다;';
+
+  @override
+  String get s1227 =>
+      '• 보호자 목록에서 언제든 관계를 해제할 수 있습니다. 해제 후에는 위치 정보 수집이 즉시 중단되며 상대방의 동의가 필요하지 않습니다.';
+
+  @override
+  String get s1228 => '알겠습니다';
+
+  @override
+  String get s1229 => '당신이 직접 도움을 요청할 때만 현재 위치를 가져옵니다';
+
+  @override
+  String get s1230 => '걱정하는 사람에게 당신의 안부를 전하세요';
+
+  @override
+  String get s1231 => 'Zaine';
+
+  @override
+  String get s1232 => '보호 관계 설정 확인';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1님이 보호자가 되고자 합니다.\n\n당신이 직접 도움을 요청한 후 상대방이 현재 위치를 볼 수 있습니다.\n\n위 정보 공유를 이해하고 동의하는지 확인해 주세요.';
+  }
+
+  @override
+  String get s1234 => '거절';
+
+  @override
+  String get s1235 => '동의하고 연결';
+
+  @override
+  String get s1236 => '보호 코드를 연결할 수 없습니다';
+
+  @override
+  String get s1237 =>
+      '보호 코드가 유효하지 않거나 만료되었습니다. \'나 → 보호 코드 입력\'에서 다시 입력할 수 있습니다.';
+
+  @override
+  String get s1238 => '확인';
+
+  @override
+  String get s1239 => '보호 카드';
+
+  @override
+  String get s1240 =>
+      '보호 카드는 현재 지역에서 사용할 수 없습니다.\n친지와 보호 관계를 맺으려면 \'나\'에서 보호 코드를 보여주고, 상대방이 \'보호 코드 입력\'에서 입력하고 확인하도록 하세요.';
+
+  @override
+  String s1241(Object p1) {
+    return '끝자리 $p1';
+  }
+
+  @override
+  String get s1242 => '알 수 없음';
+
+  @override
+  String get s1243 => '설정 안 됨';
+
+  @override
+  String s1244(Object p1) {
+    return '만 $p1세';
+  }
+
+  @override
+  String get s1245 => '상대방';
+
+  @override
+  String get s1246 => '네트워크를 확인한 후 다시 시도해 주세요';
+
+  @override
+  String get s1247 => '잠시 후 다시 시도해 주세요';
+
+  @override
+  String get s1248 => '✓ 체크인 완료';
+
+  @override
+  String get s1249 => '체크인 안 함';
+
+  @override
+  String get s1250 => '5초 후 재시도 예약됨';
+
+  @override
+  String get s1251 => '재시도 후에도 페어링되지 않음';
+
+  @override
+  String get s1252 => '안전 구역';
+
+  @override
+  String get s1253 => '알 수 없는 오류';
+
+  @override
+  String s1254(Object p1) {
+    return ', $p1개 남음';
+  }
+
+  @override
+  String get s1255 => '거절하셨습니다. 보호 관계가 설정되지 않았습니다';
+
+  @override
+  String get s1256 => 'id=3(시스템 알림)';
+
+  @override
+  String get s1257 => '(시스템 알림 꺼짐)';
 }

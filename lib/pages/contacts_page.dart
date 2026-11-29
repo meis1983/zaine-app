@@ -756,7 +756,7 @@ class _ContactsPageState extends State<ContactsPage> {
         if (mounted) {
           HapticFeedback.lightImpact();
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(tr.s332(recipientName.isNotEmpty ? recipientName : '对方')),
+            content: Text(tr.s332(recipientName.isNotEmpty ? recipientName : tr.s1245)),
             backgroundColor: Colors.teal,
             behavior: SnackBarBehavior.floating,
             shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
@@ -924,7 +924,7 @@ class _ContactsPageState extends State<ContactsPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(tr.s336(res['error'] ?? '请检查网络后重试')),
+              content: Text(tr.s336(res['error'] ?? tr.s1246)),
               backgroundColor: Colors.orange.shade700,
               behavior: SnackBarBehavior.floating,
               shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),

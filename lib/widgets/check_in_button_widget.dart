@@ -90,14 +90,21 @@ class CheckInButtonWidget extends StatelessWidget {
                       color: Colors.white,
                     ),
                   const SizedBox(height: ZaiNeSpacing.xs),
-                  Text(
-                    checkedInToday
-                        ? S.of(context)!.signInButtonCheckedIn
-                        : S.of(context)!.signInButtonTapToCheckIn,
-                    style: const TextStyle(
-                      fontSize: ZaiNeFontSize.title,  // 20
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        checkedInToday
+                            ? S.of(context)!.signInButtonCheckedIn
+                            : S.of(context)!.signInButtonTapToCheckIn,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: ZaiNeFontSize.title, // 20
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                   // 【P3】连续签到 >=1 天即显示徽章和天数

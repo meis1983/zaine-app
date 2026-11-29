@@ -78,7 +78,12 @@ class HomeHeaderWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: ZaiNeSpacing.xs),
-                Row(
+                // 【德语长词修复】整行缩放：德语 "Eingecheckt/Testversion" 比中英长，
+                // 超宽时整体缩小保证不溢出（文字完整不截断）；中英内容短时不缩放。
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
                   children: [
                     Text(
                       tr.appTitle,
@@ -142,6 +147,7 @@ class HomeHeaderWidget extends StatelessWidget {
                       ),
                     ),
                   ],
+                  ),
                 ),
               ],
             ),

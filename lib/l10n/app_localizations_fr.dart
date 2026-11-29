@@ -2850,7 +2850,7 @@ class SFr extends S {
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【Zaine · Appel d\'urgence】$r, je suis $s. Je suis peut-être en danger et j\'ai déjà envoyé ma position en temps réel et mon message de détresse via « Zaine ». Ouvrez tout de suite le lien ci-dessous pour voir où je suis et appelez le $num pour moi ! $shortUrl';
+    return '【Zaine · Appel d\'urgence】$r, je suis $s. Je suis peut-être en danger et j\'ai déjà envoyé ma position en temps réel et mon message de détresse via « Zaine ». Ouvrez tout de suite le lien ci-dessous pour voir où je suis et appelez le $num pour moi ! \n$shortUrl';
   }
 
   @override
@@ -4767,7 +4767,7 @@ class SFr extends S {
   String get z0877 => 'Envoi de l\'appel à l\'aide...';
 
   @override
-  String get z0005 => 'Aide';
+  String get z0005 => 'SOS';
 
   @override
   String get z0878 => 'Touchez pour déclencher l\'appel d\'urgence';
@@ -6835,7 +6835,7 @@ class SFr extends S {
   String get z0036 => 'Accueil';
 
   @override
-  String get z0037 => 'Cercle de gardiens';
+  String get z0037 => 'Cercle';
 
   @override
   String get z0038 => 'Moi';
@@ -7253,7 +7253,7 @@ class SFr extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Le rappel d\'arrivée nécessite l\'accès à la localisation « Toujours autoriser » pour détecter votre retour en arrière-plan';
+      'Le rappel d\'arrivée nécessite un accès à la localisation pour détecter votre retour en arrière-plan';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7291,18 +7291,18 @@ class SFr extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Le rappel d\'arrivée nécessite l\'accès à la localisation « Toujours autoriser » pour se déclencher lorsque l\'app est fermée. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Toujours autoriser ».';
+      'Le rappel d\'arrivée nécessite un accès à la localisation pour se déclencher en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Pendant l\'utilisation de l\'app » ou « Toujours ».';
 
   @override
   String get homeArrivalGoSettings => 'Ouvrir les réglages';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Choisissez « Toujours autoriser » dans la fenêtre pour que le rappel d\'arrivée fonctionne lorsque l\'app est fermée.';
+      'Autorisez l\'accès à la localisation dans la fenêtre pour que le rappel d\'arrivée fonctionne en arrière-plan.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Localisation « toujours » activée : le rappel d\'arrivée est opérationnel 🏠';
+      'Accès à la localisation activé : le rappel d\'arrivée est opérationnel 🏠';
 
   @override
   String get s1196 =>
@@ -7369,4 +7369,140 @@ class SFr extends S {
   String s1218(Object t) {
     return '· Réponse de $t';
   }
+
+  @override
+  String get s1219 => 'Diagnostic géofence (débogage)';
+
+  @override
+  String get s1220 =>
+      'Voir l\'autorisation de localisation / l\'enregistrement géofence / les déclenchements récents';
+
+  @override
+  String get s1221 => 'Informations sur la position';
+
+  @override
+  String get s1222 =>
+      'Dans Zaine, vos informations de position sont utilisées selon les principes suivants :';
+
+  @override
+  String get s1223 =>
+      '• Votre position n\'est envoyée à vos gardiens / contacts d\'urgence désignés que lorsque vous déclenchez activement un SOS ;';
+
+  @override
+  String get s1224 =>
+      '• Nous n\'accédons à votre position qu\'au moment où vous demandez de l\'aide, puis arrêtons immédiatement — aucun suivi en arrière-plan ni consultation permanente ;';
+
+  @override
+  String get s1225 =>
+      '• Nous ne collectons ni n\'accédons à votre position lorsque l\'application n\'est pas utilisée ;';
+
+  @override
+  String get s1226 =>
+      '• Un lien de gardiennage n\'est établi qu\'avec votre consentement séparé ;';
+
+  @override
+  String get s1227 =>
+      '• Vous pouvez retirer un gardien à tout moment ; l\'accès à la position s\'arrête immédiatement, sans consentement de l\'autre partie.';
+
+  @override
+  String get s1228 => 'Compris';
+
+  @override
+  String get s1229 =>
+      'Votre position n\'est accessible que lorsque vous demandez activement de l\'aide';
+
+  @override
+  String get s1230 => 'Faites savoir à vos proches que vous allez bien';
+
+  @override
+  String get s1231 => 'Zaine';
+
+  @override
+  String get s1232 => 'Confirmer le lien de gardiennage';
+
+  @override
+  String s1233(Object p1) {
+    return '$p1 souhaite devenir votre gardien.\n\nAprès que vous ayez demandé de l\'aide activement, il pourra voir votre position actuelle.\n\nVeuillez confirmer que vous comprenez et acceptez ce partage d\'informations.';
+  }
+
+  @override
+  String get s1234 => 'Refuser';
+
+  @override
+  String get s1235 => 'Accepter et lier';
+
+  @override
+  String get s1236 => 'Impossible de lier le code de gardiennage';
+
+  @override
+  String get s1237 =>
+      'Le code de gardiennage est invalide ou expiré. Vous pouvez le saisir à nouveau dans Moi → Saisir le code de gardiennage.';
+
+  @override
+  String get s1238 => 'OK';
+
+  @override
+  String get s1239 => 'Cartes de gardiennage';
+
+  @override
+  String get s1240 =>
+      'Les cartes de gardiennage ne sont pas disponibles dans votre région.\nPour établir un lien avec un proche, montrez votre code de gardiennage dans Moi et demandez-lui de le saisir dans Saisir le code.';
+
+  @override
+  String s1241(Object p1) {
+    return 'Se terminant par $p1';
+  }
+
+  @override
+  String get s1242 => 'Inconnu';
+
+  @override
+  String get s1243 => 'Non défini';
+
+  @override
+  String s1244(Object p1) {
+    return '$p1 ans';
+  }
+
+  @override
+  String get s1245 => 'l\'autre partie';
+
+  @override
+  String get s1246 => 'Vérifiez votre connexion et réessayez';
+
+  @override
+  String get s1247 => 'Veuillez réessayer plus tard';
+
+  @override
+  String get s1248 => '✓ Enregistré';
+
+  @override
+  String get s1249 => 'Pas encore enregistré';
+
+  @override
+  String get s1250 => 'Nouvelle tentative dans 5 s';
+
+  @override
+  String get s1251 => 'Toujours non associé après nouvel essai';
+
+  @override
+  String get s1252 => 'Zone sûre';
+
+  @override
+  String get s1253 => 'Erreur inconnue';
+
+  @override
+  String s1254(Object p1) {
+    return ', $p1 restant(s)';
+  }
+
+  @override
+  String get s1255 =>
+      'Vous avez refusé ; aucun lien de gardiennage n\'a été créé';
+
+  @override
+  String get s1256 => 'id=3 (rappel système)';
+
+  @override
+  String get s1257 => '(rappel système désactivé)';
 }

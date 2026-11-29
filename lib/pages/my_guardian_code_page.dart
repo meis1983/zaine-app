@@ -362,9 +362,9 @@ class _MyGuardianCodePageState extends State<MyGuardianCodePage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  '在呢',
-                  style: TextStyle(
+                Text(
+                  tr.s1231,
+                  style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -375,7 +375,7 @@ class _MyGuardianCodePageState extends State<MyGuardianCodePage> {
             ),
             const SizedBox(height: 6),
             Text(
-              '让在乎的人，知道你很好',
+              tr.s1230,
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.white.withValues(alpha: 0.9),

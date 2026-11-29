@@ -325,7 +325,7 @@
   "s157": "Please complete your information first",
   "s158": "Before using the emergency help feature, please fill in your health profile and emergency contact information.\n\nThis ensures rescuers can access your key health information in an emergency.",
   "s159": "Later",
-  "s160": "Upgrade to Smart",
+  "s160": "Upgrade to Zaine Smart",
   "s161": "Unlock all features",
   "s162": "{p1}/{p2}",
   "@s162": {
@@ -545,7 +545,7 @@
   "s305": "Guardian",
   "s306": "Custom...",
   "s307": "Siblings",
-  "s308": "Smart plan allows up to {maxContacts} contacts",
+  "s308": "Zaine Smart allows up to {maxContacts} contacts",
   "@s308": {
     "placeholders": {
       "maxContacts": {
@@ -562,7 +562,7 @@
       }
     }
   },
-  "s311": "Upgrade to Smart plan, you'll get:",
+  "s311": "Upgrade to Zaine Smart plan, you'll get:",
   "s312": "Emergency contacts 5 → {p1}",
   "@s312": {
     "placeholders": {
@@ -597,7 +597,7 @@
       }
     }
   },
-  "s318": "Upgrade to Smart plan to add more contacts",
+  "s318": "Upgrade to Zaine Smart plan to add more contacts",
   "s319": "Upgrade",
   "s320": "Me",
   "s321": "【在呢】Hi {p1}! I'm {senderName}, and I've just added you as my emergency contact 🛡️\n\nI use the \"在呢\" app to keep myself safe—checking in daily to report I'm safe, and with one tap for help in an emergency, so I can share my real-time location with you after you confirm.\n\nIf you download \"在呢\" too, we can watch over each other and both feel more at ease. ❤️\n\nTap the link to accept the invitation: {p2}",
@@ -1784,7 +1784,7 @@
   "s846": "Go to settings",
   "s847": "Location permission not enabled. Emergency SOS needs your location to send a distress message",
   "s848": "Location permission still not enabled; please make sure it's set to \"Allow While Using\"",
-  "s849": "N {p1}°",
+  "s849": "{p1}° N",
   "@s849": {
     "placeholders": {
       "p1": {
@@ -1792,7 +1792,7 @@
       }
     }
   },
-  "s850": "E {p1}°",
+  "s850": "{p1}° E",
   "@s850": {
     "placeholders": {
       "p1": {
@@ -1827,7 +1827,7 @@
   },
   "s862": "N ",
   "s863": "E ",
-  "s864": "N {p1}°",
+  "s864": "{p1}° N",
   "@s864": {
     "placeholders": {
       "p1": {
@@ -1835,7 +1835,7 @@
       }
     }
   },
-  "s865": "E {p1}°",
+  "s865": "{p1}° E",
   "@s865": {
     "placeholders": {
       "p1": {
@@ -1930,7 +1930,7 @@
   "s887": "Please contact me immediately or call {num}!",
   "s888": "在呢 - Solo Living Guardian App",
   "s889": "You",
-  "s890": "【在呢·Emergency SOS】{r}, I'm {s}. I may be in danger and have already sent my real-time location and SOS info via 在呢. Please open the link below right away to see my location and call {num} emergency for me! {shortUrl}",
+  "s890": "【在呢·Emergency SOS】{r}, I'm {s}. I may be in danger and have already sent my real-time location and SOS info via 在呢. Please open the link below right away to see my location and call {num} emergency for me! \n{shortUrl}",
   "@s890": {
     "placeholders": {
       "r": {
@@ -2262,7 +2262,7 @@
   "s1094": "Guardian plan comparison",
   "s1095": "Guardian features",
   "s1096": "Basic",
-  "s1097": "Smart",
+  "s1097": "Zaine Smart",
   "s1098": "Emergency contact limit",
   "s1099": "5",
   "s1100": "10",
@@ -3414,7 +3414,7 @@
   "@z0741": {
     "description": "auto i18n extracted"
   },
-  "z0712": "Upgrade to Smart for all notifications",
+  "z0712": "Upgrade to Zaine Smart for all notifications",
   "@z0712": {
     "description": "auto i18n extracted"
   },
@@ -6372,7 +6372,7 @@
   "@z0851": {
     "description": "auto i18n extracted"
   },
-  "z0852": "Smart Plan (¥9/month)",
+  "z0852": "Zaine Smart Plan (¥9/month)",
   "@z0852": {
     "description": "auto i18n extracted"
   },
@@ -6802,7 +6802,7 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Smart Plan Activated!",
+  "z0760": "Zaine Smart Activated!",
   "@z0760": {
     "description": "auto i18n extracted"
   },
@@ -7181,7 +7181,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "Home arrival needs \"Always\" location access to detect arrival in background",
+  "homeArrivalNeedLocationPerm": "Home arrival needs location access to detect arrival in the background",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7225,7 +7225,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Home Arrival needs \"Always\" location access to trigger when the app is closed. Go to iPhone Settings → 在呢+ → Location and choose \"Always\".",
+  "homeArrivalNeedAlways": "Home Arrival needs location access to trigger in the background. Go to iPhone Settings → Zaine → Location and choose \"While Using the App\" or \"Always\".",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7233,11 +7233,11 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "Choose \"Always\" in the popup so Home Arrival works when the app is closed.",
+  "homeArrivalAlwaysPrompt": "Allow location access in the popup so Home Arrival works in the background.",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "Always location enabled — Home Arrival is active 🏠",
+  "homeArrivalAlwaysGranted": "Location access enabled — Home Arrival is active 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7278,5 +7278,44 @@
   "s1217": "Last 30 days: {p1}",
   "@s1217": { "description": "Vitals page L2: last 30 days sleep apnea count" },
   "s1218": "· Replied {t}",
-  "@s1218": { "description": "Guardian card: time the other party replied to the peace check-in" }
+  "@s1218": { "description": "Guardian card: time the other party replied to the peace check-in" },
+  "s1219": "Geofence Diagnostics (Debug)",
+  "s1220": "View location permission / geofence registration / recent triggers",
+  "s1221": "Location Info",
+  "s1222": "In Zaine, your location information is used as follows:",
+  "s1223": "• Your location is sent to your designated guardians / emergency contacts only when you actively trigger SOS;",
+  "s1224": "• We access your location only at the moment you ask for help, and stop immediately afterwards — no background tracking or constant monitoring;",
+  "s1225": "• We do not collect or access your location while the app is not in use;",
+  "s1226": "• A guardian relationship is established only with your separate consent;",
+  "s1227": "• You can remove a guardian at any time; location access stops immediately, with no need for the other party's consent.",
+  "s1228": "Got it",
+  "s1229": "Your location is accessed only when you actively ask for help",
+  "s1230": "Let those who care know you're okay",
+  "s1231": "Zaine",
+  "s1232": "Confirm guardian relationship",
+  "s1233": "{p1} would like to be your guardian.\n\nThey can view your current location after you actively request help.\n\nPlease confirm that you understand and agree to this information sharing.",
+  "s1234": "Decline",
+  "s1235": "Agree & Bind",
+  "s1236": "Guardian code could not be linked",
+  "s1237": "The guardian code is invalid or expired. You can re-enter it under Me → Enter Guardian Code.",
+  "s1238": "OK",
+  "s1239": "Guardian Cards",
+  "s1240": "Guardian cards are not available in your region.\nTo establish a guardian relationship with a loved one, show your guardian code under Me and have them enter and confirm it under Enter Guardian Code.",
+  "s1241": "Ending in {p1}",
+  "s1242": "Unknown",
+  "s1243": "Not set",
+  "s1244": "{p1} years old",
+  "s1245": "the other party",
+  "s1246": "Check your connection and try again",
+  "s1247": "Please try again later",
+  "s1248": "✓ Checked in",
+  "s1249": "Not checked in",
+  "s1250": "Retry scheduled in 5s",
+  "s1251": "Still not paired after retry",
+  "s1252": "Safe zone",
+  "s1253": "Unknown error",
+  "s1254": ", {p1} remaining",
+  "s1255": "You declined; no guardian relationship was created",
+  "s1256": "id=3 (system reminder)",
+  "s1257": "(system reminder off)"
 }
