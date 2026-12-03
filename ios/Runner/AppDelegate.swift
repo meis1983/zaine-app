@@ -1198,10 +1198,11 @@ extension AppDelegate {
           locationManager = CLLocationManager()
           locationManager?.delegate = self
         }
-        // 【v1.98.x 降权】地理围栏只需 WhenInUse 即可后台触发（Apple 官方：system monitors regions
-        // and wakes the app as needed）。不再申请 Always，根除 iOS 周期性「后台使用位置」复查弹窗。
-        // channel 名保留 requestLocationAlways 以兼容 Dart 调用，实际申请 WhenInUse。
-        locationManager?.requestWhenInUseAuthorization()
+        // 【v1.98.9 修复】围栏唤醒被挂起/被杀的 App，Apple 官方要求 Always 授权
+        // ("If you are expecting your app to be woken up, that requires an 'always' authorization.")。
+        // WhenInUse 仅前台/后台宽限期有效，后台地理围栏不触发——11-30 到家提醒失效即此回归。
+        // channel 名保留 requestLocationAlways 兼容 Dart 调用。
+        locationManager?.requestAlwaysAuthorization()
         result(nil)
       case "getDiagnostics":
         // 【v1.98.2 诊断页】一次性返回围栏相关状态，供 App 内诊断页展示，无需 Mac 控制台。
@@ -1264,10 +1265,10 @@ extension AppDelegate {
       locationManager = CLLocationManager()
       locationManager?.delegate = self
     }
-    // 【v1.98.x 降权】围栏是系统级监控（startMonitoring for CLCircularRegion），
-    // Apple 官方明确 WhenInUse 即可在后台唤醒 App 投递 didEnterRegion，无需 Always。
-    // 改申请 WhenInUse 根除周期性「后台使用位置」复查弹窗；强杀场景 Any 权限都不唤醒，与权限无关。
-    locationManager?.requestWhenInUseAuthorization()
+    // 【v1.98.9 修复】恢复 Always：地理围栏唤醒后台/被杀的 App 唯一合法权限是 Always。
+    // Apple 工程师原话：期望被 woken up 必须 always 授权；WhenInUse 只在前台有效。
+    // iOS 周期性复查「始终允许」是系统机制（Life360/Find My 等后台定位 App 通病），非本 App 缺陷。
+    locationManager?.requestAlwaysAuthorization()
 
     let center = CLLocationCoordinate2D(latitude: lat, longitude: lng)
     let region = CLCircularRegion(center: center, radius: max(radius, 100), identifier: geofenceRegionId)

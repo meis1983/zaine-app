@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_ko.dart';
@@ -99,6 +100,7 @@ abstract class S {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('de'),
     Locale('en'),
+    Locale('es'),
     Locale('fr'),
     Locale('ja'),
     Locale('ko'),
@@ -12413,7 +12415,7 @@ abstract class S {
   /// v1.98.0 home arrival feature
   ///
   /// In zh_CN, this message translates to:
-  /// **'到家提醒需要定位权限，以便在后台检测你到家'**
+  /// **'到家提醒需要「始终允许」定位权限，才能在后台检测你到家'**
   String get homeArrivalNeedLocationPerm;
 
   /// v1.98.0 home arrival feature
@@ -12479,7 +12481,7 @@ abstract class S {
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。'**
+  /// **'到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。'**
   String get homeArrivalNeedAlways;
 
   /// v1.98.1 home arrival permission / copy tweaks
@@ -12491,13 +12493,13 @@ abstract class S {
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'请在弹窗中允许使用位置信息，到家提醒即可在后台生效。'**
+  /// **'请在弹窗选「始终允许」，家人才会在你到家时收到通知。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。'**
   String get homeArrivalAlwaysPrompt;
 
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'定位权限已开启，到家提醒生效 🏠'**
+  /// **'已开启「始终允许」，到家提醒生效 🏠'**
   String get homeArrivalAlwaysGranted;
 
   /// 我的守护码页：生成失败提示
@@ -12855,6 +12857,7 @@ class _SDelegate extends LocalizationsDelegate<S> {
   bool isSupported(Locale locale) => <String>[
         'de',
         'en',
+        'es',
         'fr',
         'ja',
         'ko',
@@ -12888,6 +12891,8 @@ S lookupS(Locale locale) {
       return SDe();
     case 'en':
       return SEn();
+    case 'es':
+      return SEs();
     case 'fr':
       return SFr();
     case 'ja':

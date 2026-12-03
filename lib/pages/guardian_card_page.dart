@@ -2362,15 +2362,19 @@ class _GuardianCardPageState extends State<GuardianCardPage> {
         children: [
           Icon(Icons.people_alt_rounded, color: Colors.green.shade600, size: 18),
           const SizedBox(width: ZaiNeSpacing.sm),
-          Text(
-            tr.s769(_invitedCount),
-            style: TextStyle(
-              fontSize: ZaiNeFontSize.caption,
-              color: Colors.green.shade700,
-              fontWeight: FontWeight.w500,
+          // 【v1.98.9 西语精修】长文案用 Expanded+ellipsis 约束，
+          // 避免西语等长语种把右侧「获赠徽章」挤出屏幕；Expanded 撑满后徽章自然靠右。
+          Expanded(
+            child: Text(
+              tr.s769(_invitedCount),
+              style: TextStyle(
+                fontSize: ZaiNeFontSize.caption,
+                color: Colors.green.shade700,
+                fontWeight: FontWeight.w500,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const Spacer(),
           // 【修复 v1.9.x】"获赠"改为显示已成功邀请注册的人数
           if (_invitedCount > 0) ...[
             Container(

@@ -49,14 +49,14 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   bool _homeArrivalModeB = false; // false=仅提醒本人(本地通知) true=同时通知守护人
   bool _homeSet = false;
   String? _homeAddress;
-  bool _locationAlways = false; // 定位权限是否有效（Always/WhenInUse 均可，围栏后台触发前提）
+  bool _locationAlways = false; // 定位权限是否有效（必须 Always，围栏后台唤醒前提）
 
   @override
   void initState() {
     super.initState();
     _loadSettings();
     themeNotifier.addListener(_onThemeChanged);
-    // 【v1.98.0】监听原生定位授权变更（用户在第2个系统弹窗选了始终/仅使用期间后回传）
+    // 【v1.98.9】监听原生定位授权变更（用户在系统弹窗选了始终/仅使用期间后回传）
     HomeArrivalService.onAuthChanged = _handleAuthChanged;
     // 【v1.98.0】新用户一次性引导开启到家提醒（仅海外版、仅一次）
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -193,10 +193,10 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   }
 
   // —— 到家提醒（v1.98.0）——
-  /// 【v1.98.x 降权】开启时只需「使用期间」定位：围栏是系统级 region monitoring，
-  /// WhenInUse 即可在后台唤醒 App，无需「始终允许」（不再触发 iOS 周期性复查弹窗）。
-  /// 流程：已有有效权限（Always/WhenInUse）→ 直接生效；否则先乐观开启 + 弹系统定位授权窗，
-  ///       待用户在弹窗选择后由 _handleAuthChanged 最终裁定（拒绝才回退关闭）。
+  /// 【v1.98.9 修复】开启到家提醒必须「始终允许」定位：Apple 规定后台地理围栏唤醒
+  /// 被挂起/被杀的 App 唯一合法权限是 Always；WhenInUse 仅前台有效。
+  /// 流程：已有 Always → 直接生效；否则先乐观开启 + 弹系统定位授权窗，
+  ///       待用户在弹窗选择后由 _handleAuthChanged 最终裁定（非 Always 回退关闭）。
   Future<void> _toggleHomeArrival(bool value) async {
     if (!mounted) return;
     if (!value) {
@@ -214,26 +214,23 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
       return;
     }
 
-    // 无有效定位权限：乐观开启并请求系统定位授权弹窗（WhenInUse 即可）
+    // 【v1.98.9 修复】无 Always 时只乐观开启开关，不再单独弹系统授权窗：
+    // 授权请求统一由 setEnabled → _startMonitoring → 原生 startHomeGeofence 发起，
+    // 消除同一次点击连续两次 requestAlwaysAuthorization() 导致的弹窗连发。
+    // 注意：_startMonitoring 在无家位置时会 early return，此时不弹窗，
+    // 故保留 _maybeHintSetHome 引导用户先设家位置（这条不与系统窗叠加）。
     setState(() => _homeArrivalEnabled = true);
     await HomeArrivalService.setEnabled(enabled: true, modeB: _homeArrivalModeB);
-    await HomeArrivalService.requestLocationAlways();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(tr.homeArrivalAlwaysPrompt),
-        backgroundColor: ZaiNeColors.brandOrange,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ZaiNeRadius.small)),
-        duration: const Duration(seconds: 4),
-      ),
-    );
     _maybeHintSetHome();
   }
 
   /// 用户在系统弹窗选完定位权限后，由原生 onAuthChanged 回调触发：
-  /// 【v1.98.x 降权】选了始终允许/使用期间 → 都算有效、真正生效；只有拒绝/受限 → 回退关闭。
+  /// 【v1.98.9 修复】只有选「始终允许」才真正生效；选「仅使用期间」/拒绝 → 回退关闭。
   Future<void> _handleAuthChanged() async {
+    // 【v1.98.9 修复】回调守卫：功能未开启时完全忽略授权变更。
+    // 否则冷启动创建 CLLocationManager / 用户在别处授权都会回传，
+    // 导致功能没开也弹「需要始终允许」SnackBar，甚至被下方 always 分支误开启。
+    if (!await HomeArrivalService.isEnabled()) return;
     final always = await HomeArrivalService.isLocationAlways();
     if (!mounted) return;
     setState(() => _locationAlways = always);
@@ -444,7 +441,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                               ],
                             ),
                           ),
-                          // 权限不足提示：功能需有效定位权限（始终/使用期间）才能在后台触发
+                          // 权限不足提示：功能需「始终允许」定位权限才能在后台触发
                           if (_homeArrivalEnabled && !_locationAlways)
                             Padding(
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -945,6 +942,8 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
         return 'Deutsch';
       case AppLanguage.french:
         return 'Français';
+      case AppLanguage.spanish:
+        return 'Español';
     }
   }
 
@@ -968,6 +967,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
             (AppLanguage.korean, Icons.translate_outlined, '한국어'),
             (AppLanguage.german, Icons.translate_outlined, 'Deutsch'),
             (AppLanguage.french, Icons.translate_outlined, 'Français'),
+            (AppLanguage.spanish, Icons.translate_outlined, 'Español'),
             (AppLanguage.traditionalChinese, Icons.translate_outlined, tr.langZhTw),
           ];
           return SafeArea(

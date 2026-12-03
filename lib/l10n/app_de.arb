@@ -7198,7 +7198,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "Die Ankunfts-Erinnerung benötigt einen Standortzugriff, um im Hintergrund zu erkennen, wann Sie daheim sind.",
+  "homeArrivalNeedLocationPerm": "Ankunft zu Hause benötigt den Standortzugriff „Immer\", um deine Ankunft im Hintergrund zu erkennen",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7242,7 +7242,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Die Ankunfts-Erinnerung benötigt Standortzugriff, um im Hintergrund ausgelöst zu werden. Gehen Sie zu iPhone Einstellungen → Zaine → Position und wählen Sie «Während der App-Nutzung» oder «Immer».",
+  "homeArrivalNeedAlways": "Ankunft zu Hause benötigt den Standortzugriff „Immer\" für den Hintergrundbetrieb. Gehe zu iPhone-Einstellungen → Zaine → Standort → wähle „Immer\". Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7250,11 +7250,11 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "Bitte erlauben Sie im Popup den Standortzugriff, damit die Ankunfts-Erinnerung im Hintergrund wirkt.",
+  "homeArrivalAlwaysPrompt": "Wähle im Popup „Immer\", damit deine Lieben bei deiner Ankunft benachrichtigt werden. Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "Standortzugriff aktiviert; Ankunfts-Erinnerung wirkt 🏠",
+  "homeArrivalAlwaysGranted": "„Immer\" ist aktiv — Ankunft zu Hause ist aktiv 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },

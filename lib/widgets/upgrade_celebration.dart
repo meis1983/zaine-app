@@ -15,7 +15,7 @@ class UpgradeCelebration extends StatefulWidget {
   static void show(BuildContext context) {
     showDialog(
       context: context,
-      barrierDismissible: false,
+      barrierDismissible: true, // ✅ 点弹窗外部可关闭，避免死屏
       barrierColor: Colors.black.withValues(alpha: 0.3),
       builder: (_) => const UpgradeCelebration(),
     );
@@ -71,12 +71,17 @@ class _UpgradeCelebrationState extends State<UpgradeCelebration>
 
     _controller.forward();
 
-    // 2.8 秒后自动关闭
+    // 2.8 秒后自动关闭（兜底；用户可随时手动关闭）
     Future.delayed(const Duration(milliseconds: 2800), () {
-      if (mounted) {
-        Navigator.of(context).pop();
-      }
+      _dismiss();
     });
+  }
+
+  /// 统一关闭入口：带 mounted 保护，避免 context 失效导致静默失败
+  void _dismiss() {
+    if (!mounted) return;
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) navigator.pop();
   }
 
   @override
@@ -88,7 +93,7 @@ class _UpgradeCelebrationState extends State<UpgradeCelebration>
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false, // 禁止用户手动关闭
+      canPop: true, // ✅ 允许返回键/侧滑关闭，避免死屏
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
@@ -135,7 +140,10 @@ class _UpgradeCelebrationState extends State<UpgradeCelebration>
                   opacity: _fadeIn,
                   child: ScaleTransition(
                     scale: _scaleIn,
-                    child: _buildSuccessCard(),
+                    child: GestureDetector(
+                      onTap: _dismiss, // ✅ 点卡片任意处关闭
+                      child: _buildSuccessCard(),
+                    ),
                   ),
                 ),
               ),

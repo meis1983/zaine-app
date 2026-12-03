@@ -7248,7 +7248,7 @@ class SDe extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Die Ankunfts-Erinnerung benötigt einen Standortzugriff, um im Hintergrund zu erkennen, wann Sie daheim sind.';
+      'Ankunft zu Hause benötigt den Standortzugriff „Immer\", um deine Ankunft im Hintergrund zu erkennen';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7287,18 +7287,18 @@ class SDe extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Die Ankunfts-Erinnerung benötigt Standortzugriff, um im Hintergrund ausgelöst zu werden. Gehen Sie zu iPhone Einstellungen → Zaine → Position und wählen Sie «Während der App-Nutzung» oder «Immer».';
+      'Ankunft zu Hause benötigt den Standortzugriff „Immer\" für den Hintergrundbetrieb. Gehe zu iPhone-Einstellungen → Zaine → Standort → wähle „Immer\". Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.';
 
   @override
   String get homeArrivalGoSettings => 'Zu Einstellungen';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Bitte erlauben Sie im Popup den Standortzugriff, damit die Ankunfts-Erinnerung im Hintergrund wirkt.';
+      'Wähle im Popup „Immer\", damit deine Lieben bei deiner Ankunft benachrichtigt werden. Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Standortzugriff aktiviert; Ankunfts-Erinnerung wirkt 🏠';
+      '„Immer\" ist aktiv — Ankunft zu Hause ist aktiv 🏠';
 
   @override
   String get s1196 =>

@@ -7198,7 +7198,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "Le rappel d'arrivée nécessite un accès à la localisation pour détecter votre retour en arrière-plan",
+  "homeArrivalNeedLocationPerm": "L'arrivée à la maison nécessite l'accès « Toujours » à la localisation pour détecter votre arrivée en arrière-plan",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7242,7 +7242,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Le rappel d'arrivée nécessite un accès à la localisation pour se déclencher en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Pendant l'utilisation de l'app » ou « Toujours ».",
+  "homeArrivalNeedAlways": "L'arrivée à la maison nécessite l'accès « Toujours » à la localisation pour fonctionner en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation → choisissez « Toujours ». Zaine ne suit jamais votre position en continu : elle n'est lue qu'une fois pour le SOS et une fois à votre arrivée.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7250,11 +7250,11 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "Autorisez l'accès à la localisation dans la fenêtre pour que le rappel d'arrivée fonctionne en arrière-plan.",
+  "homeArrivalAlwaysPrompt": "Choisissez « Toujours » dans la fenêtre pour que vos proches soient prévenus à votre arrivée. Zaine ne suit jamais votre position en continu : elle n'est lue qu'une fois pour le SOS et une fois à votre arrivée.",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "Accès à la localisation activé : le rappel d'arrivée est opérationnel 🏠",
+  "homeArrivalAlwaysGranted": "« Toujours » activé — arrivée à la maison active 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },

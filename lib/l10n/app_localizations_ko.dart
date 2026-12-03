@@ -6877,7 +6877,7 @@ class SKo extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      '귀가 알림은 백그라운드에서 귀가를 감지하기 위해 위치 권한이 필요해요';
+      '귀가 알림은 백그라운드에서 귀가를 감지하려면 \"항상 허용\" 위치 권한이 필요합니다';
 
   @override
   String get homeArrivalSetHomeHint => '먼저 집 위치를 설정하세요 (현재 위치로 한 번에)';
@@ -6912,17 +6912,17 @@ class SKo extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '귀가 알림이 백그라운드에서 작동하려면 위치 권한이 필요해요. iPhone 설정 → Zaine → 위치에서 \'앱 사용 중\' 또는 \'항상\'을 선택하세요.';
+      '귀가 알림은 백그라운드 작동을 위해 \"항상 허용\" 위치 권한이 필요합니다. iPhone 설정 → Zaine → 위치 → \"항상\"을 선택하세요. Zaine은 위치를 지속적으로 추적하지 않으며, SOS와 귀가 시 각각 한 번만 읽습니다.';
 
   @override
   String get homeArrivalGoSettings => '설정 열기';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      '팝업에서 위치 권한을 허용해 주세요. 귀가 알림이 백그라운드에서 작동해요.';
+      '팝업에서 \"항상 허용\"을 선택하면 귀가 시 가족에게 알림이 갑니다. Zaine은 위치를 지속적으로 추적하지 않으며, SOS와 귀가 시 각각 한 번만 읽습니다.';
 
   @override
-  String get homeArrivalAlwaysGranted => '위치 권한 켜짐 — 귀가 알림 활성화 🏠';
+  String get homeArrivalAlwaysGranted => '\"항상 허용\" 켜짐 — 귀가 알림이 활성화되었습니다 🏠';
 
   @override
   String get s1196 => '가디언 코드 생성 실패, 잠시 후 다시 시도해 주세요';

@@ -232,13 +232,16 @@ class IapService {
       if (purchaseDetails.status == PurchaseStatus.purchased ||
           purchaseDetails.status == PurchaseStatus.restored) {
         // 购买成功 → 通知外部（由外部在验证小票成功后再调 completePurchase）
+        // 【v2 真验签】serverVerificationData 是 Apple 签名的 JWS 交易凭证，
+        // 后端用官方库验签后只信任凭证字段发放权益，不再依赖裸字段/originalTransactionId。
         _purchaseResultController.add(PurchaseResult(
           success: true,
           productId: purchaseDetails.productID,
           transactionId: purchaseDetails.purchaseID,
-          // 注意：in_app_purchase 插件未暴露 originalTransactionId
-          // 后端会通过 App Store Server API 自动查询
-          originalTransactionId: null,
+          originalTransactionId: null, // 兼容字段保留；真验签路径不需要
+          jws: purchaseDetails.verificationData.serverVerificationData.isNotEmpty
+              ? purchaseDetails.verificationData.serverVerificationData
+              : null,
           purchaseDateMs: purchaseDetails.transactionDate != null
               ? DateTime.parse(purchaseDetails.transactionDate!)
                   .millisecondsSinceEpoch
@@ -280,6 +283,7 @@ class PurchaseResult {
   final String productId;
   final String? transactionId;
   final String? originalTransactionId;
+  final String? jws;  // 【v2】Apple 签名的交易凭证（真验签来源）
   final int purchaseDateMs;
   final PurchaseDetails purchaseDetails;
 
@@ -289,6 +293,7 @@ class PurchaseResult {
     required this.productId,
     this.transactionId,
     this.originalTransactionId,
+    this.jws,
     required this.purchaseDateMs,
     required this.purchaseDetails,
   });

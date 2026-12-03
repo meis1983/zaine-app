@@ -7253,7 +7253,7 @@ class SFr extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Le rappel d\'arrivée nécessite un accès à la localisation pour détecter votre retour en arrière-plan';
+      'L\'arrivée à la maison nécessite l\'accès « Toujours » à la localisation pour détecter votre arrivée en arrière-plan';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7291,18 +7291,18 @@ class SFr extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Le rappel d\'arrivée nécessite un accès à la localisation pour se déclencher en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation et choisissez « Pendant l\'utilisation de l\'app » ou « Toujours ».';
+      'L\'arrivée à la maison nécessite l\'accès « Toujours » à la localisation pour fonctionner en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation → choisissez « Toujours ». Zaine ne suit jamais votre position en continu : elle n\'est lue qu\'une fois pour le SOS et une fois à votre arrivée.';
 
   @override
   String get homeArrivalGoSettings => 'Ouvrir les réglages';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Autorisez l\'accès à la localisation dans la fenêtre pour que le rappel d\'arrivée fonctionne en arrière-plan.';
+      'Choisissez « Toujours » dans la fenêtre pour que vos proches soient prévenus à votre arrivée. Zaine ne suit jamais votre position en continu : elle n\'est lue qu\'une fois pour le SOS et une fois à votre arrivée.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Accès à la localisation activé : le rappel d\'arrivée est opérationnel 🏠';
+      '« Toujours » activé — arrivée à la maison active 🏠';
 
   @override
   String get s1196 =>

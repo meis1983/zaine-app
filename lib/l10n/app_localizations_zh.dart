@@ -6854,7 +6854,7 @@ class SZh extends S {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，才能在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -6888,16 +6888,17 @@ class SZh extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
+      '到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
+  String get homeArrivalAlwaysPrompt =>
+      '请在弹窗选「始终允许」，家人才会在你到家时收到通知。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
-  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '已开启「始终允许」，到家提醒生效 🏠';
 
   @override
   String get s1196 => '生成守护码失败，请稍后重试';
@@ -13936,7 +13937,7 @@ class SZhCn extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要「始终允许」定位权限，才能在后台检测你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -13970,16 +13971,17 @@ class SZhCn extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
+      '到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
+  String get homeArrivalAlwaysPrompt =>
+      '请在弹窗选「始终允许」，家人才会在你到家时收到通知。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
-  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '已开启「始终允许」，到家提醒生效 🏠';
 
   @override
   String get s1196 => '生成守护码失败，请稍后重试';
@@ -21018,7 +21020,7 @@ class SZhHk extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要「始終允許」定位權限，才能在背景偵測你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -21052,16 +21054,17 @@ class SZhHk extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
+      '到家提醒需要「始終允許」定位權限才能在背景觸發。請到 iPhone 設定 → 在呢+ → 位置 → 選「始終允許」。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
+  String get homeArrivalAlwaysPrompt =>
+      '請在彈窗選「始終允許」，家人才會在你到家時收到通知。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
-  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '已開啟「始終允許」，到家提醒生效 🏠';
 
   @override
   String get s1196 => '產生守護碼失敗，請稍後重試';
@@ -28100,7 +28103,7 @@ class SZhTw extends SZh {
   String get homeArrivalHomeNotSet => '尚未设置家的位置';
 
   @override
-  String get homeArrivalNeedLocationPerm => '到家提醒需要定位权限，以便在后台检测你到家';
+  String get homeArrivalNeedLocationPerm => '到家提醒需要「始終允許」定位權限，才能在背景偵測你到家';
 
   @override
   String get homeArrivalSetHomeHint => '记得先设置家的位置（一键用当前位置）';
@@ -28134,16 +28137,17 @@ class SZhTw extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。';
+      '到家提醒需要「始終允許」定位權限才能在背景觸發。請到 iPhone 設定 → 在呢+ → 位置 → 選「始終允許」。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
   String get homeArrivalGoSettings => '去设置';
 
   @override
-  String get homeArrivalAlwaysPrompt => '请在弹窗中允许使用位置信息，到家提醒即可在后台生效。';
+  String get homeArrivalAlwaysPrompt =>
+      '請在彈窗選「始終允許」，家人才會在你到家時收到通知。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
-  String get homeArrivalAlwaysGranted => '定位权限已开启，到家提醒生效 🏠';
+  String get homeArrivalAlwaysGranted => '已開啟「始終允許」，到家提醒生效 🏠';
 
   @override
   String get s1196 => '產生守護碼失敗，請稍後重試';

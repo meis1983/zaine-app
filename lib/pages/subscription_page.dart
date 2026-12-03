@@ -237,6 +237,7 @@ class _SubscriptionPageState extends State<SubscriptionPage>
     if (result.success) {
       try {
         final verifyResult = await SubscriptionService.verifyReceipt(
+          jws: result.jws,  // 【v2 真验签】Apple 签名交易凭证
           transactionId: result.transactionId ?? '',
           originalTransactionId: result.originalTransactionId ?? '',
           productId: result.productId,
@@ -1546,19 +1547,28 @@ class _SubscriptionPageState extends State<SubscriptionPage>
   }
 
   Widget _buildTrustItem(IconData icon, String label) {
-    return Column(
-      children: [
-        Icon(icon, size: 22, color: const Color(0xFFFF7043)),
-        const SizedBox(height: ZaiNeSpacing.sm),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: ZaiNeFontSize.micro,
-            color: Colors.grey[600],
-            fontWeight: FontWeight.w500,
+    // 【v1.98.9 西语布局修复】三个 chip 原本横排各自按内容宽度撑开，
+    // 西语长词（如 "Pago oficial de Apple"）挤爆屏幕。改为 Expanded 三等分 +
+    // 文字居中 + 最多两行，长短语种都能完整显示，不溢出。
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, size: 22, color: const Color(0xFFFF7043)),
+          const SizedBox(height: ZaiNeSpacing.sm),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: ZaiNeFontSize.micro,
+              color: Colors.grey[600],
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

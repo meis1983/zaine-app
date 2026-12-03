@@ -55,7 +55,7 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Zaine needs to read your health data to enable daily check-in reports and menstrual cycle tracking.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Zaine uses your location for emergency SOS sharing and for Home Arrival alerts (a geofence that detects when you get home, so your guardians can be notified). Location is only accessed when you trigger SOS or enable Home Arrival.</string>
+	<string>"Always" is needed only so iOS can notify your guardians when you arrive home — the system geofence must wake the app in the background, which requires this permission. Zaine does NOT track your location continuously: it reads it once when you send an SOS and once when you get home. No location history, no background tracking.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Zaine uses your location to share it with emergency contacts during SOS and to detect when you arrive home, so your guardians can be notified. Home Arrival uses a system geofence that works in the background without continuous tracking.</string>
 	<key>NSPhoneUsageDescription</key>

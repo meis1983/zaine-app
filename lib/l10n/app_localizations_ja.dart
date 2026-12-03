@@ -6872,7 +6872,7 @@ class SJa extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      '帰宅リマインダーには位置情報権限が必要です（バックグラウンドで帰宅を検知するため）';
+      '帰宅通知には、バックグラウンドで帰宅を検知するため「常に許可」の位置情報権限が必要です';
 
   @override
   String get homeArrivalSetHomeHint => '先に家の位置を設定してください（ワンタップで現在位置を使用）';
@@ -6906,17 +6906,17 @@ class SJa extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '帰宅リマインダーには位置情報権限が必要です（バックグラウンドで発動するため）。iPhone の設定 → Zaine → 位置 から「App 使用中」または「常に」を選択してください。';
+      '帰宅通知にはバックグラウンド動作のため「常に許可」の位置情報権限が必要です。iPhone の設定 → Zaine → 位置情報 → 「常に」を選択してください。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。';
 
   @override
   String get homeArrivalGoSettings => '設定へ';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'ポップアップで位置情報を許可してください。帰宅リマインダーがバックグラウンドで有効になります。';
+      'ポップアップで「常に許可」を選ぶと、帰宅時に家族に通知が届きます。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。';
 
   @override
-  String get homeArrivalAlwaysGranted => '位置情報が有効になりました。帰宅リマインダーが作動します 🏠';
+  String get homeArrivalAlwaysGranted => '「常に許可」をオンにしました。帰宅通知が有効です 🏠';
 
   @override
   String get s1196 => '見守りコードの生成に失敗しました。後ほど再度お試しください';

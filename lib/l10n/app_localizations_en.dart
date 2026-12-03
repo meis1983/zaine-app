@@ -1048,7 +1048,7 @@ class SEn extends S {
 
   @override
   String s321(Object? p1, Object? senderName, Object? p2) {
-    return '【在呢】Hi $p1! I\'m $senderName, and I\'ve just added you as my emergency contact 🛡️\n\nI use the \"在呢\" app to keep myself safe—checking in daily to report I\'m safe, and with one tap for help in an emergency, so I can share my real-time location with you after you confirm.\n\nIf you download \"在呢\" too, we can watch over each other and both feel more at ease. ❤️\n\nTap the link to accept the invitation: $p2';
+    return '【Zaine】Hi $p1! I\'m $senderName, and I\'ve just added you as my emergency contact 🛡️\n\nI use the \"Zaine\" app to keep myself safe—checking in daily to report I\'m safe, and with one tap for help in an emergency, so I can share my real-time location with you after you confirm.\n\nIf you download \"Zaine\" too, we can watch over each other and both feel more at ease. ❤️\n\nTap the link to accept the invitation: $p2';
   }
 
   @override
@@ -1080,7 +1080,7 @@ class SEn extends S {
   @override
   String s330(Object? recipientDisplayName, Object? finalSender,
       Object? inviteShortUrl) {
-    return '【在呢】Hi $recipientDisplayName! I\'m $finalSender, and I\'ve just added you as my emergency contact 🛡️\n\nKnowing you\'re there gives me peace of mind. I check in safely every day on \"在呢\", and I\'ll notify you in an emergency.\n\nWant to see the guardian app I use? Tap here:\n$inviteShortUrl';
+    return '【Zaine】Hi $recipientDisplayName! I\'m $finalSender, and I\'ve just added you as my emergency contact 🛡️\n\nKnowing you\'re there gives me peace of mind. I check in safely every day on \"Zaine\", and I\'ll notify you in an emergency.\n\nWant to see the guardian app I use? Tap here:\n$inviteShortUrl';
   }
 
   @override
@@ -1546,7 +1546,7 @@ class SEn extends S {
 
   @override
   String s549(Object? safeName, Object? landingUrl) {
-    return '【在呢】$safeName invites you to guard together 🛡️ I use the \"在呢\" app to check in safely every day, so I feel safe even when alone.\nTap the link to sign up, and we can guard each other:\n$landingUrl';
+    return '【Zaine】$safeName invites you to guard together 🛡️ I use the \"Zaine\" app to check in safely every day, so I feel safe even when alone.\nTap the link to sign up, and we can guard each other:\n$landingUrl';
   }
 
   @override
@@ -1641,12 +1641,12 @@ class SEn extends S {
 
   @override
   String s568(Object? name) {
-    return 'A safety confirmation request will be sent to $name.\nOnce they open the 在呢 app, they can tap \"Safe\" to confirm.\n\nContinue?';
+    return 'A safety confirmation request will be sent to $name.\nOnce they open the Zaine app, they can tap \"Safe\" to confirm.\n\nContinue?';
   }
 
   @override
   String s569(Object? name) {
-    return '$name hasn\'t signed up for 在呢 yet, so a safety confirmation can\'t be sent';
+    return '$name hasn\'t signed up for Zaine yet, so a safety confirmation can\'t be sent';
   }
 
   @override
@@ -1681,7 +1681,7 @@ class SEn extends S {
 
   @override
   String s576(Object? senderName) {
-    return '【在呢】$senderName is safe. No need to worry ❤️';
+    return '【Zaine】$senderName is safe. No need to worry ❤️';
   }
 
   @override
@@ -2109,7 +2109,7 @@ class SEn extends S {
   String get s700 => 'Card generation failed, please retry';
 
   @override
-  String get s701 => 'Guardian Card · 在呢';
+  String get s701 => 'Guardian Card · Zaine';
 
   @override
   String s702(Object? e) {
@@ -2402,7 +2402,7 @@ class SEn extends S {
 
   @override
   String get s781 =>
-      'iOS: Settings → Health → Data Sources & Access → 在呢+ → Turn on all. After authorization, this page\'s data syncs immediately.';
+      'iOS: Settings → Health → Data Sources & Access → Zaine → Turn on all. After authorization, this page\'s data syncs immediately.';
 
   @override
   String get s782 => 'Re-check';
@@ -2617,7 +2617,7 @@ class SEn extends S {
 
   @override
   String get s845 =>
-      'You previously denied location permission; please enable it in system settings.\n\nPath:\nPrivacy → Location Services → 在呢 → \"While Using the App\"';
+      'You previously denied location permission; please enable it in system settings.\n\nPath:\nPrivacy → Location Services → Zaine → \"While Using the App\"';
 
   @override
   String get s846 => 'Go to settings';
@@ -2698,7 +2698,7 @@ class SEn extends S {
   String get s866 => 'Unknown address';
 
   @override
-  String get s867 => '【在呢 Emergency SOS】';
+  String get s867 => '【Zaine Emergency SOS】';
 
   @override
   String s868(Object? p1) {
@@ -2783,14 +2783,14 @@ class SEn extends S {
   }
 
   @override
-  String get s888 => '在呢 - Solo Living Guardian App';
+  String get s888 => 'Zaine - Solo Living Guardian App';
 
   @override
   String get s889 => 'You';
 
   @override
   String s890(Object? r, Object? s, Object? shortUrl, Object num) {
-    return '【在呢·Emergency SOS】$r, I\'m $s. I may be in danger and have already sent my real-time location and SOS info via 在呢. Please open the link below right away to see my location and call $num emergency for me! \n$shortUrl';
+    return '【Zaine·Emergency SOS】$r, I\'m $s. I may be in danger and have already sent my real-time location and SOS info via Zaine. Please open the link below right away to see my location and call $num emergency for me! \n$shortUrl';
   }
 
   @override
@@ -6845,7 +6845,7 @@ class SEn extends S {
   String get z0761 => 'You can now notify 3 guardians at once';
 
   @override
-  String get z0278 => '在呢+';
+  String get z0278 => 'Zaine';
 
   @override
   String z0292(Object? p1, Object? p2) {
@@ -7086,7 +7086,7 @@ class SEn extends S {
 
   @override
   String get homeArrivalNeedLocationPerm =>
-      'Home arrival needs location access to detect arrival in the background';
+      'Home Arrival needs \"Always\" location access to detect when you get home in the background';
 
   @override
   String get homeArrivalSetHomeHint =>
@@ -7124,18 +7124,18 @@ class SEn extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Home Arrival needs location access to trigger in the background. Go to iPhone Settings → Zaine → Location and choose \"While Using the App\" or \"Always\".';
+      'Home Arrival needs \"Always\" location access to work in the background. Go to iPhone Settings → Zaine → Location → choose \"Always\". Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.';
 
   @override
   String get homeArrivalGoSettings => 'Open Settings';
 
   @override
   String get homeArrivalAlwaysPrompt =>
-      'Allow location access in the popup so Home Arrival works in the background.';
+      'Choose \"Always\" in the popup so your loved ones get notified when you arrive. Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.';
 
   @override
   String get homeArrivalAlwaysGranted =>
-      'Location access enabled — Home Arrival is active 🏠';
+      '\"Always\" is on — Home Arrival is active 🏠';
 
   @override
   String get s1196 => 'Failed to generate guardian code, please retry';

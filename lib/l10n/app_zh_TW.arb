@@ -2496,7 +2496,7 @@
   },
   "s1210": "從相簿選取",
   "@s1210": {
-    "description": "相簿選擇：從相簿選取"
+    "description": "掃碼頁：從相簿選圖按鈕"
   },
   "s1212": "出示給親友",
   "@s1212": {
@@ -7181,7 +7181,7 @@
   "@homeArrivalHomeNotSet": {
     "description": "v1.98.0 home arrival feature"
   },
-  "homeArrivalNeedLocationPerm": "到家提醒需要定位权限，以便在后台检测你到家",
+  "homeArrivalNeedLocationPerm": "到家提醒需要「始終允許」定位權限，才能在背景偵測你到家",
   "@homeArrivalNeedLocationPerm": {
     "description": "v1.98.0 home arrival feature"
   },
@@ -7225,7 +7225,7 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "到家提醒需要定位权限，才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 中选择「使用 App 期间」或「始终」。",
+  "homeArrivalNeedAlways": "到家提醒需要「始終允許」定位權限才能在背景觸發。請到 iPhone 設定 → 在呢+ → 位置 → 選「始終允許」。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7233,52 +7233,89 @@
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysPrompt": "请在弹窗中允许使用位置信息，到家提醒即可在后台生效。",
+  "homeArrivalAlwaysPrompt": "請在彈窗選「始終允許」，家人才會在你到家時收到通知。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。",
   "@homeArrivalAlwaysPrompt": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalAlwaysGranted": "定位权限已开启，到家提醒生效 🏠",
+  "homeArrivalAlwaysGranted": "已開啟「始終允許」，到家提醒生效 🏠",
   "@homeArrivalAlwaysGranted": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
   "s1196": "產生守護碼失敗，請稍後重試",
-  "@s1196": { "description": "我的守護碼頁：產生失敗提示" },
+  "@s1196": {
+    "description": "我的守護碼頁：產生失敗提示"
+  },
   "s1197": "網路異常，請稍後重試",
-  "@s1197": { "description": "我的守護碼頁：網路異常" },
+  "@s1197": {
+    "description": "我的守護碼頁：網路異常"
+  },
   "s1198": "守護碼已複製",
-  "@s1198": { "description": "我的守護碼頁：複製成功" },
+  "@s1198": {
+    "description": "我的守護碼頁：複製成功"
+  },
   "s1199": "分享失敗，請重試",
-  "@s1199": { "description": "我的守護碼頁：分享失敗" },
+  "@s1199": {
+    "description": "我的守護碼頁：分享失敗"
+  },
   "s1200": "重試",
-  "@s1200": { "description": "我的守護碼頁：重試按鈕" },
+  "@s1200": {
+    "description": "我的守護碼頁：重試按鈕"
+  },
   "s1201": "複製守護碼",
-  "@s1201": { "description": "我的守護碼頁：複製按鈕 label" },
+  "@s1201": {
+    "description": "我的守護碼頁：複製按鈕 label"
+  },
   "s1202": "將此守護碼出示給您想守護的親友。對方在 App 內「輸入守護碼」錄入並確認後，即與您建立守護關係。",
-  "@s1202": { "description": "我的守護碼頁：說明文字第 1 行" },
+  "@s1202": {
+    "description": "我的守護碼頁：說明文字第 1 行"
+  },
   "s1203": "建立後，僅在對方主動發起求助時，您可獲取其當時的位置；您可隨時在守護人列表中解除關係。",
-  "@s1203": { "description": "我的守護碼頁：說明文字第 2 行" },
+  "@s1203": {
+    "description": "我的守護碼頁：說明文字第 2 行"
+  },
   "s1204": "您已拒絕，未建立守護關係",
-  "@s1204": { "description": "輸入守護碼頁：使用者拒絕單獨同意" },
+  "@s1204": {
+    "description": "輸入守護碼頁：使用者拒絕單獨同意"
+  },
   "s1205": "掃描對方的守護碼",
-  "@s1205": { "description": "輸入守護碼頁：掃碼按鈕 label" },
+  "@s1205": {
+    "description": "輸入守護碼頁：掃碼按鈕 label"
+  },
   "s1206": "{senderName} 已成功成為您的守護者",
-  "@s1206": { "description": "輸入守護碼頁：綁定成功（帶對方暱稱）", "placeholders": { "senderName": {} } },
+  "@s1206": {
+    "description": "輸入守護碼頁：綁定成功（帶對方暱稱）",
+    "placeholders": {
+      "senderName": {}
+    }
+  },
   "s1207": "未能從圖片中識別守護碼，請手動輸入或重新選擇",
-  "@s1207": { "description": "掃碼頁：圖片識別失敗" },
+  "@s1207": {
+    "description": "掃碼頁：圖片識別失敗"
+  },
   "s1208": "掃描守護碼",
-  "@s1208": { "description": "掃碼頁：AppBar 標題" },
+  "@s1208": {
+    "description": "掃碼頁：AppBar 標題"
+  },
   "s1209": "將對方出示的守護碼 / QR Code 置於框內",
-  "@s1209": { "description": "掃碼頁：取景框提示" },
-  "s1210": "從相簿選取",
-  "@s1210": { "description": "掃碼頁：從相簿選圖按鈕" },
+  "@s1209": {
+    "description": "掃碼頁：取景框提示"
+  },
   "s1215": "睡眠",
-  "@s1215": { "description": "首頁健康卡/守護指標：睡眠" },
+  "@s1215": {
+    "description": "首頁健康卡/守護指標：睡眠"
+  },
   "s1216": "睡眠呼吸中止症",
-  "@s1216": { "description": "守護指標頁 L2：睡眠呼吸中止症事件" },
+  "@s1216": {
+    "description": "守護指標頁 L2：睡眠呼吸中止症事件"
+  },
   "s1217": "近30天 {p1} 次",
-  "@s1217": { "description": "守護指標頁 L2：近30天睡眠呼吸中止症次數" },
+  "@s1217": {
+    "description": "守護指標頁 L2：近30天睡眠呼吸中止症次數"
+  },
   "s1218": "· {t} 回覆",
-  "@s1218": { "description": "守護圈卡片：對方回覆平安確認的時間" },
+  "@s1218": {
+    "description": "守護圈卡片：對方回覆平安確認的時間"
+  },
   "s1219": "地理圍欄診斷（除錯）",
   "s1220": "查看定位授權 / 圍欄註冊 / 最近觸發記錄",
   "s1221": "位置說明",

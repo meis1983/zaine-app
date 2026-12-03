@@ -14,6 +14,7 @@ enum AppLanguage {
   korean,
   german,
   french,
+  spanish,
 }
 
 extension AppLanguageX on AppLanguage {
@@ -34,6 +35,8 @@ extension AppLanguageX on AppLanguage {
         return const Locale('de');
       case AppLanguage.french:
         return const Locale('fr');
+      case AppLanguage.spanish:
+        return const Locale('es');
       case AppLanguage.system:
         return null;
     }
@@ -56,6 +59,8 @@ extension AppLanguageX on AppLanguage {
         return 'de';
       case AppLanguage.french:
         return 'fr';
+      case AppLanguage.spanish:
+        return 'es';
       case AppLanguage.system:
         return 'system';
     }
@@ -78,6 +83,8 @@ extension AppLanguageX on AppLanguage {
         return AppLanguage.german;
       case 'fr':
         return AppLanguage.french;
+      case 'es':
+        return AppLanguage.spanish;
       default:
         return AppLanguage.system;
     }

@@ -30,7 +30,7 @@ class HomeArrivalService {
 
   /// 授权状态变更回调（原生 didChangeAuthorization → onAuthChanged）。
   /// 设置页在 initState 注册，dispose 置空；用于「权限变更后刷新开关状态」。
-  /// 【v1.98.x 降权】Always/WhenInUse 都算有效权限，仅 denied/restricted 才关闭功能。
+  /// 【v1.98.9 修复】恢复 Always 为唯一有效权限：后台围栏唤醒必须 Always。
   static VoidCallback? onAuthChanged;
 
   // —— SharedPreferences 键 ——
@@ -86,12 +86,11 @@ class HomeArrivalService {
         debugPrint('[HomeArrival] 清除 pending 失败(非致命): $e');
       }
     } else if (call.method == 'onAuthChanged') {
-      // 【v1.98.x 降权】授权变更后只要拿到可用定位权限（Always 或 WhenInUse）且功能已开，
-      // 就自动重启围栏。WhenInUse 已足以让系统级 region monitoring 在后台唤醒 App。
-      // 这同时拆掉了旧陷阱：用户在系统弹窗点「仅使用期间」不再导致到家提醒失效。
+      // 【v1.98.9 修复】只有 Always 才能在后台唤醒围栏并投递 didEnterRegion。
+      // WhenInUse 无法唤醒被挂起/被杀的 App，仅前台/宽限期有效——11-30 到家提醒失效根因。
       final arg = (call.arguments as String?) ?? '';
       debugPrint('[HomeArrival] onAuthChanged: $arg');
-      if (arg == 'always' || arg == 'whileInUse') {
+      if (arg == 'always') {
         final prefs = await SharedPreferences.getInstance();
         final enabled = prefs.getBool(_kEnabled) ?? false;
         if (enabled && Platform.isIOS) {
@@ -136,16 +135,16 @@ class HomeArrivalService {
     }
   }
 
-  /// 当前是否具备可用的定位授权：Always 或 WhenInUse 均可。
-  /// 【v1.98.x 降权】围栏是系统级 region monitoring，WhenInUse 即可后台唤醒 App，
-  /// 两者都算有效权限。方法名保留 isLocationAlways 仅为兼容调用点，语义已放宽。
+  /// 当前是否具备后台围栏唤醒所需权限：只有 Always 有效。
+  /// 【v1.98.9 修复】WhenInUse 无法唤醒被挂起/被杀的 App（Apple 官方规则），
+  /// 曾错误地当作有效权限导致到家提醒后台失效。方法名保留仅为兼容调用点。
   static Future<bool> isLocationAlways() async {
     final p = await Geolocator.checkPermission();
-    return p == LocationPermission.always || p == LocationPermission.whileInUse;
+    return p == LocationPermission.always;
   }
 
-  /// 触发系统定位授权弹窗（现申请 WhenInUse，已足以支撑围栏后台触发）。
-  /// 方法名保留 requestLocationAlways 仅为兼容调用点，实际不再申请 Always。
+  /// 触发系统定位授权弹窗（申请 Always，后台围栏唤醒唯一合法权限）。
+  /// 方法名 requestLocationAlways 与语义一致。
   static Future<void> requestLocationAlways() async {
     if (!Platform.isIOS) return;
     try {

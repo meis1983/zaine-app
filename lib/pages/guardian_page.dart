@@ -2325,23 +2325,21 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
                   ),
                 ],
                 const SizedBox(height: ZaiNeSpacing.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(actionHint,
-                          style: TextStyle(
-                            fontSize: ZaiNeFontSize.micro,
-                            color: color,
-                            fontWeight: FontWeight.w500,
-                          )),
-                    ),
-                    Text(syncHint,
-                        style: TextStyle(
-                          fontSize: ZaiNeFontSize.micro,
-                          color: Colors.grey[500],
-                        )),
-                  ],
-                ),
+                // 【v1.98.9 西语布局修复】原本 actionHint 与 syncHint 并排在同一 Row，
+                // 西语长文本（"Guardia automática · Toca para ver todos los signos vitales"）
+                // 把两行挤在一起视觉粘连。改为上下两行并加间距，所有语言都更清晰。
+                Text(actionHint,
+                    style: TextStyle(
+                      fontSize: ZaiNeFontSize.micro,
+                      color: color,
+                      fontWeight: FontWeight.w500,
+                    )),
+                const SizedBox(height: ZaiNeSpacing.xs),
+                Text(syncHint,
+                    style: TextStyle(
+                      fontSize: ZaiNeFontSize.micro,
+                      color: Colors.grey[500],
+                    )),
               ],
             ),
           ),
