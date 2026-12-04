@@ -6902,10 +6902,11 @@ class SEs extends S {
   String get z0665 => 'Editar';
 
   @override
-  String get z0760 => '¡Zaine Smart activado!';
+  String get z0760 => 'Tu cuidado, ahora tiene eco.';
 
   @override
-  String get z0761 => 'Ahora puedes avisar a 3 guardianes a la vez';
+  String get z0761 =>
+      'Cuando llegas a casa seguro, quienes más te importan lo saben de inmediato.';
 
   @override
   String get z0278 => 'Zaine';
@@ -7189,10 +7190,10 @@ class SEs extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'La llegada a casa necesita acceso de ubicación «Siempre» para funcionar en segundo plano. Ve a Ajustes del iPhone → Zaine → Ubicación → elige «Siempre». Zaine nunca rastrea tu ubicación de forma continua: la lee una vez para el SOS y otra al llegar a casa.';
+      'La llegada a casa necesita acceso de ubicación «Siempre» para avisar a tus seres queridos en segundo plano. Toca «Activar» abajo y elige «Siempre» en el diálogo del sistema. Zaine nunca rastrea tu ubicación de forma continua: la lee una vez para el SOS y otra al llegar a casa.';
 
   @override
-  String get homeArrivalGoSettings => 'Abrir ajustes';
+  String get homeArrivalGoSettings => 'Activar';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7401,4 +7402,27 @@ class SEs extends S {
 
   @override
   String get s1257 => '(recordatorio del sistema desactivado)';
+
+  @override
+  String get s1258 =>
+      'Ya eres miembro Smart: no necesitas comprar de nuevo. ¡Gracias por tu apoyo!';
+
+  @override
+  String get z1002 => 'Un año entero de tranquilidad, por fin asegurado.';
+
+  @override
+  String get z1003 =>
+      '365 días — cada vez que llegas a casa seguro, quienes más te importan lo saben.';
+
+  @override
+  String get z1004 => 'Guardar tarjeta';
+
+  @override
+  String get z1005 => 'Tarjeta guardada en Fotos';
+
+  @override
+  String get z1006 => 'Zaine Smart · Miembro mensual';
+
+  @override
+  String get z1007 => 'Zaine Smart · Miembro anual';
 }

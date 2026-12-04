@@ -11983,13 +11983,13 @@ abstract class S {
   /// auto i18n extracted
   ///
   /// In zh_CN, this message translates to:
-  /// **'智能版已激活！'**
+  /// **'牵挂，从此有了回响'**
   String get z0760;
 
   /// auto i18n extracted
   ///
   /// In zh_CN, this message translates to:
-  /// **'现在可同时通知3位守护人'**
+  /// **'你平安到家，最在意的人会第一时间知道'**
   String get z0761;
 
   /// auto i18n extracted
@@ -12481,13 +12481,13 @@ abstract class S {
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。'**
+  /// **'到家提醒需要「始终允许」定位权限，才能在到家时后台唤醒通知守护人。点下方「一键开启」，在系统弹窗里选「始终允许」即可。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。'**
   String get homeArrivalNeedAlways;
 
   /// v1.98.1 home arrival permission / copy tweaks
   ///
   /// In zh_CN, this message translates to:
-  /// **'去设置'**
+  /// **'一键开启'**
   String get homeArrivalGoSettings;
 
   /// v1.98.1 home arrival permission / copy tweaks
@@ -12843,6 +12843,48 @@ abstract class S {
   /// In zh_CN, this message translates to:
   /// **'(系统提醒关)'**
   String get s1257;
+
+  /// No description provided for @s1258.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'你已是智能版会员，无需重复购买，感谢你的支持'**
+  String get s1258;
+
+  /// No description provided for @z1002.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'一整年的安心，有了着落'**
+  String get z1002;
+
+  /// No description provided for @z1003.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'365 天，你平安到家，最在意的人都会知道'**
+  String get z1003;
+
+  /// No description provided for @z1004.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'保存卡片'**
+  String get z1004;
+
+  /// No description provided for @z1005.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'卡片已保存到相册'**
+  String get z1005;
+
+  /// No description provided for @z1006.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'在呢+ · 智能版会员'**
+  String get z1006;
+
+  /// No description provided for @z1007.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'在呢+ · 智能版会员'**
+  String get z1007;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

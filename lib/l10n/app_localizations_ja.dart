@@ -6628,10 +6628,10 @@ class SJa extends S {
   String get z0665 => '編集';
 
   @override
-  String get z0760 => 'Zaine Smart が有効化されました！';
+  String get z0760 => '想いが、今、響く。';
 
   @override
-  String get z0761 => 'これで3名の見守り人に同時に通知できます';
+  String get z0761 => '無事に帰宅すると、あなたを想う人にすぐ伝わります。';
 
   @override
   String get z0278 => 'Zaine';
@@ -6906,10 +6906,10 @@ class SJa extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '帰宅通知にはバックグラウンド動作のため「常に許可」の位置情報権限が必要です。iPhone の設定 → Zaine → 位置情報 → 「常に」を選択してください。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。';
+      '帰宅通知には、帰宅時にバックグラウンドで保護者に通知するため「常に許可」の位置情報権限が必要です。下の「ワンタップで有効化」を押し、システムのダイアログで「常に」を選んでください。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。';
 
   @override
-  String get homeArrivalGoSettings => '設定へ';
+  String get homeArrivalGoSettings => 'ワンタップで有効化';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7106,4 +7106,25 @@ class SJa extends S {
 
   @override
   String get s1257 => '（システムリマインダーoff）';
+
+  @override
+  String get s1258 => 'すでにスマート版会員です。再度購入の必要はありません。ご支援に感謝します';
+
+  @override
+  String get z1002 => '一年分の安心が、ここに。';
+
+  @override
+  String get z1003 => '365日、無事に帰宅するたび、あなたを想う人がすぐに知ります。';
+
+  @override
+  String get z1004 => 'カードを保存';
+
+  @override
+  String get z1005 => 'カードを写真に保存しました';
+
+  @override
+  String get z1006 => 'Zaine Smart · 月額メンバー';
+
+  @override
+  String get z1007 => 'Zaine Smart · 年間メンバー';
 }

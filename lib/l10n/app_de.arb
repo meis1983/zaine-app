@@ -6823,11 +6823,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Zaine Smart ist aktiviert!",
+  "z0760": "Deine Fürsorge, jetzt erwidert.",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "Jetzt können bis zu 3 Beschützer gleichzeitig informiert werden",
+  "z0761": "Wenn du sicher zu Hause ankommst, wissen es die Menschen, die dir am meisten am Herzen liegen.",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7242,11 +7242,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Ankunft zu Hause benötigt den Standortzugriff „Immer\" für den Hintergrundbetrieb. Gehe zu iPhone-Einstellungen → Zaine → Standort → wähle „Immer\". Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.",
+  "homeArrivalNeedAlways": "Ankunft zu Hause benötigt den Standortzugriff „Immer\", um deine Angehörigen im Hintergrund zu benachrichtigen. Tippe unten auf „Aktivieren“ und wähle im Systemdialog „Immer“. Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "Zu Einstellungen",
+  "homeArrivalGoSettings": "Aktivieren",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7371,5 +7371,12 @@
   "s1254": ", {p1} verbleibend",
   "s1255": "Du hast abgelehnt; es wurde keine Schutzbeziehung erstellt",
   "s1256": "id=3 (Systemerinnerung)",
-  "s1257": "(Systemerinnerung aus)"
+  "s1257": "(Systemerinnerung aus)",
+  "s1258": "Sie sind bereits Smart-Mitglied — eine erneute Buchung ist nicht nötig. Vielen Dank für Ihre Unterstützung!",
+  "z1002": "Ein ganzes Jahr Sicherheit, endlich gesichert.",
+  "z1003": "365 Tage – jedes Mal, wenn du sicher zu Hause ankommst, wissen es die Menschen, die dir am meisten am Herzen liegen.",
+  "z1004": "Karte speichern",
+  "z1005": "Karte in Fotos gespeichert",
+  "z1006": "Zaine Smart · Monatsmitglied",
+  "z1007": "Zaine Smart · Jahresmitglied"
 }

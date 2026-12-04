@@ -7003,10 +7003,11 @@ class SFr extends S {
   String get z0665 => 'Modifier';
 
   @override
-  String get z0760 => 'Zaine Smart est activé !';
+  String get z0760 => 'Votre attention, enfin partagée.';
 
   @override
-  String get z0761 => 'Vous pouvez désormais notifier 3 gardiens à la fois';
+  String get z0761 =>
+      'Quand vous rentrez chez vous en sécurité, ceux qui comptent le plus pour vous le savent immédiatement.';
 
   @override
   String get z0278 => 'Zaine';
@@ -7291,10 +7292,10 @@ class SFr extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'L\'arrivée à la maison nécessite l\'accès « Toujours » à la localisation pour fonctionner en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation → choisissez « Toujours ». Zaine ne suit jamais votre position en continu : elle n\'est lue qu\'une fois pour le SOS et une fois à votre arrivée.';
+      'L\'arrivée à la maison nécessite l\'accès « Toujours » à la localisation pour prévenir vos proches en arrière-plan. Touchez « Activer » ci-dessous et choisissez « Toujours » dans la fenêtre système. Zaine ne suit jamais votre position en continu : elle n\'est lue qu\'une fois pour le SOS et une fois à votre arrivée.';
 
   @override
-  String get homeArrivalGoSettings => 'Ouvrir les réglages';
+  String get homeArrivalGoSettings => 'Activer';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7505,4 +7506,27 @@ class SFr extends S {
 
   @override
   String get s1257 => '(rappel système désactivé)';
+
+  @override
+  String get s1258 =>
+      'Vous êtes déjà membre Smart — inutile de racheter. Merci pour votre soutien !';
+
+  @override
+  String get z1002 => 'Une année entière de sérénité, enfin assurée.';
+
+  @override
+  String get z1003 =>
+      '365 jours — chaque fois que vous rentrez en sécurité, ceux qui comptent le plus pour vous le savent.';
+
+  @override
+  String get z1004 => 'Enregistrer la carte';
+
+  @override
+  String get z1005 => 'Carte enregistrée dans Photos';
+
+  @override
+  String get z1006 => 'Zaine Smart · Membre mensuel';
+
+  @override
+  String get z1007 => 'Zaine Smart · Membre annuel';
 }

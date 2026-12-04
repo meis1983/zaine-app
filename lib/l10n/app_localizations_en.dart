@@ -6839,10 +6839,10 @@ class SEn extends S {
   String get z0665 => 'Edit';
 
   @override
-  String get z0760 => 'Zaine Smart Activated!';
+  String get z0760 => 'Your care, now answered.';
 
   @override
-  String get z0761 => 'You can now notify 3 guardians at once';
+  String get z0761 => 'The people who matter most will know you\'re home safe.';
 
   @override
   String get z0278 => 'Zaine';
@@ -7124,10 +7124,10 @@ class SEn extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Home Arrival needs \"Always\" location access to work in the background. Go to iPhone Settings → Zaine → Location → choose \"Always\". Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.';
+      'Home Arrival needs \"Always\" location access to notify your guardians in the background when you get home. Tap \"Turn on\" below and choose \"Always\" in the system dialog. Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.';
 
   @override
-  String get homeArrivalGoSettings => 'Open Settings';
+  String get homeArrivalGoSettings => 'Turn on';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7334,4 +7334,27 @@ class SEn extends S {
 
   @override
   String get s1257 => '(system reminder off)';
+
+  @override
+  String get s1258 =>
+      'You\'re already a Smart member — no need to purchase again. Thanks for your support!';
+
+  @override
+  String get z1002 => 'A whole year of peace of mind, assured.';
+
+  @override
+  String get z1003 =>
+      '365 days — every time you get home safe, the people who matter most will know.';
+
+  @override
+  String get z1004 => 'Save card';
+
+  @override
+  String get z1005 => 'Card saved to Photos';
+
+  @override
+  String get z1006 => 'Zaine Smart · Monthly member';
+
+  @override
+  String get z1007 => 'Zaine Smart · Annual member';
 }

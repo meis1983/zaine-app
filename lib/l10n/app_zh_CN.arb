@@ -6823,11 +6823,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "智能版已激活！",
+  "z0760": "牵挂，从此有了回响",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "现在可同时通知3位守护人",
+  "z0761": "你平安到家，最在意的人会第一时间知道",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7242,11 +7242,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。",
+  "homeArrivalNeedAlways": "到家提醒需要「始终允许」定位权限，才能在到家时后台唤醒通知守护人。点下方「一键开启」，在系统弹窗里选「始终允许」即可。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "去设置",
+  "homeArrivalGoSettings": "一键开启",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7371,5 +7371,12 @@
   "s1254": "，剩余{p1}条",
   "s1255": "您已拒绝，未建立守护关系",
   "s1256": "id=3(系统提醒)",
-  "s1257": "(系统提醒关)"
+  "s1257": "(系统提醒关)",
+  "s1258": "你已是智能版会员，无需重复购买，感谢你的支持",
+  "z1002": "一整年的安心，有了着落",
+  "z1003": "365 天，你平安到家，最在意的人都会知道",
+  "z1004": "保存卡片",
+  "z1005": "卡片已保存到相册",
+  "z1006": "在呢+ · 智能版会员",
+  "z1007": "在呢+ · 智能版会员"
 }

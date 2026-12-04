@@ -42,6 +42,10 @@ class IapService {
   // 交易更新订阅
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
+  /// 【v1.99.0】已转发/已处理的交易 ID 集合（内存级，进程重启自动清空）
+  /// 用途：同一笔交易被 StoreKit 重投时只转发一次，避免庆祝弹窗连续弹多次。
+  final Set<String> _processedTransactionIds = {};
+
   /// 初始化 — 监听交易更新
   Future<void> init() async {
     // 取消旧订阅
@@ -162,6 +166,20 @@ class IapService {
   String? _classifyError(dynamic e) {
     final errStr = e.toString();
 
+    // 【v1.99.0】已是订阅用户还点购买 → StoreKit 报"已拥有"，给友好提示
+    // 覆盖 StoreKit 2 / PlatformException 多种文案（大小写不敏感）
+    final errLower = errStr.toLowerCase();
+    if (errLower.contains('alreadyowned') ||
+        errLower.contains('already owned') ||
+        errLower.contains('already purchased') ||
+        errLower.contains('already subscribed') ||
+        errLower.contains('already have') ||
+        errLower.contains('product is already') ||
+        errLower.contains('你已购买') ||
+        errLower.contains('已订阅')) {
+      return tr.s1258;
+    }
+
     // 沙盒 SSL/网络错误（最常见）
     if (errStr.contains('storekit2_failed_to_fetch_product') ||
         errStr.contains('-1200') ||
@@ -231,6 +249,22 @@ class IapService {
     for (final purchaseDetails in purchaseDetailsList) {
       if (purchaseDetails.status == PurchaseStatus.purchased ||
           purchaseDetails.status == PurchaseStatus.restored) {
+        // 【v1.99.0】交易级去重：同一笔交易（purchaseID / JWS）只转发一次，
+        // 防止 StoreKit 重投未结束交易时重复弹庆祝窗。
+        final dedupKey = purchaseDetails.purchaseID?.isNotEmpty == true
+            ? purchaseDetails.purchaseID!
+            : purchaseDetails.verificationData.serverVerificationData;
+        if (dedupKey.isNotEmpty) {
+          if (_processedTransactionIds.contains(dedupKey)) {
+            if (kDebugMode) debugPrint('[IAP] ⏭️ 交易已处理，跳过重复转发: $dedupKey');
+            // 已处理的重投交易直接标记完成，避免一直 pending 被反复重投
+            if (purchaseDetails.pendingCompletePurchase) {
+              _iap.completePurchase(purchaseDetails);
+            }
+            continue;
+          }
+          _processedTransactionIds.add(dedupKey);
+        }
         // 购买成功 → 通知外部（由外部在验证小票成功后再调 completePurchase）
         // 【v2 真验签】serverVerificationData 是 Apple 签名的 JWS 交易凭证，
         // 后端用官方库验签后只信任凭证字段发放权益，不再依赖裸字段/originalTransactionId。

@@ -6612,10 +6612,10 @@ class SZh extends S {
   String get z0665 => '编辑';
 
   @override
-  String get z0760 => '智能版已激活！';
+  String get z0760 => '牵挂，从此有了回响';
 
   @override
-  String get z0761 => '现在可同时通知3位守护人';
+  String get z0761 => '你平安到家，最在意的人会第一时间知道';
 
   @override
   String get z0278 => '在呢+';
@@ -6888,10 +6888,10 @@ class SZh extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
+      '到家提醒需要「始终允许」定位权限，才能在到家时后台唤醒通知守护人。点下方「一键开启」，在系统弹窗里选「始终允许」即可。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
-  String get homeArrivalGoSettings => '去设置';
+  String get homeArrivalGoSettings => '一键开启';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7085,6 +7085,27 @@ class SZh extends S {
 
   @override
   String get s1257 => '(系统提醒关)';
+
+  @override
+  String get s1258 => '你已是智能版会员，无需重复购买，感谢你的支持';
+
+  @override
+  String get z1002 => '一整年的安心，有了着落';
+
+  @override
+  String get z1003 => '365 天，你平安到家，最在意的人都会知道';
+
+  @override
+  String get z1004 => '保存卡片';
+
+  @override
+  String get z1005 => '卡片已保存到相册';
+
+  @override
+  String get z1006 => '在呢+ · 智能版会员';
+
+  @override
+  String get z1007 => '在呢+ · 智能版会员';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -13695,10 +13716,10 @@ class SZhCn extends SZh {
   String get z0665 => '编辑';
 
   @override
-  String get z0760 => '智能版已激活！';
+  String get z0760 => '牵挂，从此有了回响';
 
   @override
-  String get z0761 => '现在可同时通知3位守护人';
+  String get z0761 => '你平安到家，最在意的人会第一时间知道';
 
   @override
   String get z0278 => '在呢+';
@@ -13971,10 +13992,10 @@ class SZhCn extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始终允许」定位权限才能在后台触发。请到 iPhone 设置 → 在呢+ → 位置 → 选「始终允许」。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
+      '到家提醒需要「始终允许」定位权限，才能在到家时后台唤醒通知守护人。点下方「一键开启」，在系统弹窗里选「始终允许」即可。Zaine 不会持续追踪你的位置，只在 SOS 和到家时读取一次。';
 
   @override
-  String get homeArrivalGoSettings => '去设置';
+  String get homeArrivalGoSettings => '一键开启';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -14168,6 +14189,27 @@ class SZhCn extends SZh {
 
   @override
   String get s1257 => '(系统提醒关)';
+
+  @override
+  String get s1258 => '你已是智能版会员，无需重复购买，感谢你的支持';
+
+  @override
+  String get z1002 => '一整年的安心，有了着落';
+
+  @override
+  String get z1003 => '365 天，你平安到家，最在意的人都会知道';
+
+  @override
+  String get z1004 => '保存卡片';
+
+  @override
+  String get z1005 => '卡片已保存到相册';
+
+  @override
+  String get z1006 => '在呢+ · 智能版会员';
+
+  @override
+  String get z1007 => '在呢+ · 智能版会员';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -20778,10 +20820,10 @@ class SZhHk extends SZh {
   String get z0665 => '編輯';
 
   @override
-  String get z0760 => '智能版已啟用！';
+  String get z0760 => '牽掛，從此有了回響';
 
   @override
-  String get z0761 => '現在可同時通知3位守護人';
+  String get z0761 => '你平安到家，最在意的人會第一時間知道';
 
   @override
   String get z0278 => '在呢+';
@@ -21054,10 +21096,10 @@ class SZhHk extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始終允許」定位權限才能在背景觸發。請到 iPhone 設定 → 在呢+ → 位置 → 選「始終允許」。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
+      '到家提醒需要「始終允許」定位權限，才能在到家時背景喚醒通知守護人。點下方「一鍵開啟」，在系統彈窗裡選「始終允許」即可。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
-  String get homeArrivalGoSettings => '去设置';
+  String get homeArrivalGoSettings => '一鍵開啟';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -21251,6 +21293,27 @@ class SZhHk extends SZh {
 
   @override
   String get s1257 => '(系統提醒關)';
+
+  @override
+  String get s1258 => '你已是智能版會員，無需重複購買，感謝你的支持';
+
+  @override
+  String get z1002 => '一整年的安心，有了著落';
+
+  @override
+  String get z1003 => '365 天，你平安到家，最在意的人都會知道';
+
+  @override
+  String get z1004 => '儲存卡片';
+
+  @override
+  String get z1005 => '卡片已儲存到相簿';
+
+  @override
+  String get z1006 => '在呢+ · 智能版會員';
+
+  @override
+  String get z1007 => '在呢+ · 智能版會員';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -27861,10 +27924,10 @@ class SZhTw extends SZh {
   String get z0665 => '編輯';
 
   @override
-  String get z0760 => '智能版已啟用！';
+  String get z0760 => '牽掛，從此有了回響';
 
   @override
-  String get z0761 => '現在可同時通知3位守護人';
+  String get z0761 => '你平安到家，最在意的人會第一時間知道';
 
   @override
   String get z0278 => '在呢+';
@@ -28137,10 +28200,10 @@ class SZhTw extends SZh {
 
   @override
   String get homeArrivalNeedAlways =>
-      '到家提醒需要「始終允許」定位權限才能在背景觸發。請到 iPhone 設定 → 在呢+ → 位置 → 選「始終允許」。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
+      '到家提醒需要「始終允許」定位權限，才能在到家時背景喚醒通知守護人。點下方「一鍵開啟」，在系統彈窗裡選「始終允許」即可。Zaine 不會持續追蹤你的位置，只在 SOS 和到家時讀取一次。';
 
   @override
-  String get homeArrivalGoSettings => '去设置';
+  String get homeArrivalGoSettings => '一鍵開啟';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -28334,4 +28397,25 @@ class SZhTw extends SZh {
 
   @override
   String get s1257 => '(系統提醒關)';
+
+  @override
+  String get s1258 => '你已是智能版會員，無需重複購買，感謝你的支持';
+
+  @override
+  String get z1002 => '一整年的安心，有了著落';
+
+  @override
+  String get z1003 => '365 天，你平安到家，最在意的人都會知道';
+
+  @override
+  String get z1004 => '儲存卡片';
+
+  @override
+  String get z1005 => '卡片已儲存到相簿';
+
+  @override
+  String get z1006 => '在呢+ · 智能版會員';
+
+  @override
+  String get z1007 => '在呢+ · 智能版會員';
 }

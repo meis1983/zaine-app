@@ -252,7 +252,11 @@ class _SubscriptionPageState extends State<SubscriptionPage>
           await _loadSubscriptionStatus();
           if (mounted) {
             setState(() => _isPurchasing = false);  // ✅ 停止 loading
-            UpgradeCelebration.show(context);            // ✅ 弹庆祝
+            // ✅ 弹庆祝：按实际购买的产品 ID 判断月/年，避免依赖 UI 选择态
+            UpgradeCelebration.show(
+              context,
+              isYearly: result.productId == IapService.productIdYearly,
+            );
           }
         } else {
           // ⚠️ 验证失败 → 给机会让用户手动重试

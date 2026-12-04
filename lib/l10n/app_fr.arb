@@ -6823,11 +6823,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Zaine Smart est activé !",
+  "z0760": "Votre attention, enfin partagée.",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "Vous pouvez désormais notifier 3 gardiens à la fois",
+  "z0761": "Quand vous rentrez chez vous en sécurité, ceux qui comptent le plus pour vous le savent immédiatement.",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7242,11 +7242,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "L'arrivée à la maison nécessite l'accès « Toujours » à la localisation pour fonctionner en arrière-plan. Allez dans Réglages iPhone → Zaine → Localisation → choisissez « Toujours ». Zaine ne suit jamais votre position en continu : elle n'est lue qu'une fois pour le SOS et une fois à votre arrivée.",
+  "homeArrivalNeedAlways": "L'arrivée à la maison nécessite l'accès « Toujours » à la localisation pour prévenir vos proches en arrière-plan. Touchez « Activer » ci-dessous et choisissez « Toujours » dans la fenêtre système. Zaine ne suit jamais votre position en continu : elle n'est lue qu'une fois pour le SOS et une fois à votre arrivée.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "Ouvrir les réglages",
+  "homeArrivalGoSettings": "Activer",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7371,5 +7371,12 @@
   "s1254": ", {p1} restant(s)",
   "s1255": "Vous avez refusé ; aucun lien de gardiennage n'a été créé",
   "s1256": "id=3 (rappel système)",
-  "s1257": "(rappel système désactivé)"
+  "s1257": "(rappel système désactivé)",
+  "s1258": "Vous êtes déjà membre Smart — inutile de racheter. Merci pour votre soutien !",
+  "z1002": "Une année entière de sérénité, enfin assurée.",
+  "z1003": "365 jours — chaque fois que vous rentrez en sécurité, ceux qui comptent le plus pour vous le savent.",
+  "z1004": "Enregistrer la carte",
+  "z1005": "Carte enregistrée dans Photos",
+  "z1006": "Zaine Smart · Membre mensuel",
+  "z1007": "Zaine Smart · Membre annuel"
 }

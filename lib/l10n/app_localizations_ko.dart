@@ -6633,10 +6633,10 @@ class SKo extends S {
   String get z0665 => '편집';
 
   @override
-  String get z0760 => 'Zaine Smart 활성화됨!';
+  String get z0760 => '마음이, 이제 닿습니다.';
 
   @override
-  String get z0761 => '이제 가디언 3명에게 동시 알림 가능';
+  String get z0761 => '안전하게 집에 도착하면, 가장 소중한 사람이 가장 먼저 알아요.';
 
   @override
   String get z0278 => 'Zaine';
@@ -6912,10 +6912,10 @@ class SKo extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      '귀가 알림은 백그라운드 작동을 위해 \"항상 허용\" 위치 권한이 필요합니다. iPhone 설정 → Zaine → 위치 → \"항상\"을 선택하세요. Zaine은 위치를 지속적으로 추적하지 않으며, SOS와 귀가 시 각각 한 번만 읽습니다.';
+      '귀가 알림은 귀가 시 백그라운드에서 보호자에게 알리기 위해 \"항상 허용\" 위치 권한이 필요합니다. 아래 \"한 번에 켜기\"를 누르고 시스템 창에서 \"항상\"을 선택하세요. Zaine은 위치를 지속적으로 추적하지 않으며, SOS와 귀가 시 각각 한 번만 읽습니다.';
 
   @override
-  String get homeArrivalGoSettings => '설정 열기';
+  String get homeArrivalGoSettings => '한 번에 켜기';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7114,4 +7114,25 @@ class SKo extends S {
 
   @override
   String get s1257 => '(시스템 알림 꺼짐)';
+
+  @override
+  String get s1258 => '이미 스마트 버전 회원입니다. 다시 구매하실 필요가 없습니다. 지원해 주셔서 감사합니다';
+
+  @override
+  String get z1002 => '일 년 내내 안심, 이제 확실하게.';
+
+  @override
+  String get z1003 => '365일, 안전하게 집에 도착할 때마다 가장 소중한 사람이 알아요.';
+
+  @override
+  String get z1004 => '카드 저장';
+
+  @override
+  String get z1005 => '카드를 사진첩에 저장했어요';
+
+  @override
+  String get z1006 => 'Zaine Smart · 월간 멤버';
+
+  @override
+  String get z1007 => 'Zaine Smart · 연간 멤버';
 }

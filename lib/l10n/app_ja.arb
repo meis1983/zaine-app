@@ -6823,11 +6823,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Zaine Smart が有効化されました！",
+  "z0760": "想いが、今、響く。",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "これで3名の見守り人に同時に通知できます",
+  "z0761": "無事に帰宅すると、あなたを想う人にすぐ伝わります。",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7242,11 +7242,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "帰宅通知にはバックグラウンド動作のため「常に許可」の位置情報権限が必要です。iPhone の設定 → Zaine → 位置情報 → 「常に」を選択してください。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。",
+  "homeArrivalNeedAlways": "帰宅通知には、帰宅時にバックグラウンドで保護者に通知するため「常に許可」の位置情報権限が必要です。下の「ワンタップで有効化」を押し、システムのダイアログで「常に」を選んでください。Zaine は位置情報を常に追跡せず、SOS と帰宅時にそれぞれ一度だけ読み取ります。",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "設定へ",
+  "homeArrivalGoSettings": "ワンタップで有効化",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7371,5 +7371,12 @@
   "s1254": "、残り{p1}件",
   "s1255": "拒否されたため、守護関係は確立されませんでした",
   "s1256": "id=3（システムリマインダー）",
-  "s1257": "（システムリマインダーoff）"
+  "s1257": "（システムリマインダーoff）",
+  "s1258": "すでにスマート版会員です。再度購入の必要はありません。ご支援に感謝します",
+  "z1002": "一年分の安心が、ここに。",
+  "z1003": "365日、無事に帰宅するたび、あなたを想う人がすぐに知ります。",
+  "z1004": "カードを保存",
+  "z1005": "カードを写真に保存しました",
+  "z1006": "Zaine Smart · 月額メンバー",
+  "z1007": "Zaine Smart · 年間メンバー"
 }

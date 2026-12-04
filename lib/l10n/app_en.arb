@@ -6802,11 +6802,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "Zaine Smart Activated!",
+  "z0760": "Your care, now answered.",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "You can now notify 3 guardians at once",
+  "z0761": "The people who matter most will know you're home safe.",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7225,11 +7225,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "Home Arrival needs \"Always\" location access to work in the background. Go to iPhone Settings → Zaine → Location → choose \"Always\". Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.",
+  "homeArrivalNeedAlways": "Home Arrival needs \"Always\" location access to notify your guardians in the background when you get home. Tap \"Turn on\" below and choose \"Always\" in the system dialog. Zaine never tracks your location continuously — it reads it once for SOS and once when you get home.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "Open Settings",
+  "homeArrivalGoSettings": "Turn on",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7354,5 +7354,12 @@
   "s1254": ", {p1} remaining",
   "s1255": "You declined; no guardian relationship was created",
   "s1256": "id=3 (system reminder)",
-  "s1257": "(system reminder off)"
+  "s1257": "(system reminder off)",
+  "s1258": "You're already a Smart member — no need to purchase again. Thanks for your support!",
+  "z1002": "A whole year of peace of mind, assured.",
+  "z1003": "365 days — every time you get home safe, the people who matter most will know.",
+  "z1004": "Save card",
+  "z1005": "Card saved to Photos",
+  "z1006": "Zaine Smart · Monthly member",
+  "z1007": "Zaine Smart · Annual member"
 }

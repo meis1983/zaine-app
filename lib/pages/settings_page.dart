@@ -268,6 +268,22 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
     if (mounted) setState(() => _locationAlways = always);
   }
 
+  /// 【v1.99.0+278】到家提醒权限「一键开启」：
+  /// 先请求系统升级弹窗（含「始终允许」选项），用户在弹窗里选始终即可，
+  /// 免去跳系统设置页手动翻找。
+  /// 仅当用户已选「不允许」（永久拒绝，iOS 不会再弹窗）时才回退跳设置页。
+  Future<void> _upgradeLocationAlways() async {
+    final status = await Permission.locationWhenInUse.status;
+    if (status.isPermanentlyDenied) {
+      // 用户已拒绝，系统不会再弹窗 → 只能跳系统设置手动开启
+      await HomeArrivalService.openAppSettings();
+      return;
+    }
+    // 未决定 / 仅使用期间 / 受限 → 触发系统升级弹窗（含「始终」选项）
+    // 授权结果由原生 onAuthChanged → _handleAuthChanged 最终裁定
+    await HomeArrivalService.requestLocationAlways();
+  }
+
   void _maybeHintSetHome() {
     if (!mounted) return;
     if (!_homeSet) {
@@ -474,7 +490,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                                     Align(
                                       alignment: Alignment.centerRight,
                                       child: TextButton(
-                                        onPressed: () => HomeArrivalService.openAppSettings(),
+                                        onPressed: _upgradeLocationAlways,
                                         child: Text(tr.homeArrivalGoSettings),
                                       ),
                                     ),

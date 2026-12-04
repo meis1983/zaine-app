@@ -6802,11 +6802,11 @@
   "@z0665": {
     "description": "auto i18n extracted"
   },
-  "z0760": "¡Zaine Smart activado!",
+  "z0760": "Tu cuidado, ahora tiene eco.",
   "@z0760": {
     "description": "auto i18n extracted"
   },
-  "z0761": "Ahora puedes avisar a 3 guardianes a la vez",
+  "z0761": "Cuando llegas a casa seguro, quienes más te importan lo saben de inmediato.",
   "@z0761": {
     "description": "auto i18n extracted"
   },
@@ -7225,11 +7225,11 @@
   "@homeArrivalPickOnMap": {
     "description": "v1.98.0 home arrival pick home on Apple Maps"
   },
-  "homeArrivalNeedAlways": "La llegada a casa necesita acceso de ubicación «Siempre» para funcionar en segundo plano. Ve a Ajustes del iPhone → Zaine → Ubicación → elige «Siempre». Zaine nunca rastrea tu ubicación de forma continua: la lee una vez para el SOS y otra al llegar a casa.",
+  "homeArrivalNeedAlways": "La llegada a casa necesita acceso de ubicación «Siempre» para avisar a tus seres queridos en segundo plano. Toca «Activar» abajo y elige «Siempre» en el diálogo del sistema. Zaine nunca rastrea tu ubicación de forma continua: la lee una vez para el SOS y otra al llegar a casa.",
   "@homeArrivalNeedAlways": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
-  "homeArrivalGoSettings": "Abrir ajustes",
+  "homeArrivalGoSettings": "Activar",
   "@homeArrivalGoSettings": {
     "description": "v1.98.1 home arrival permission / copy tweaks"
   },
@@ -7354,5 +7354,12 @@
   "s1254": ", quedan {p1}",
   "s1255": "Lo rechazaste; no se creó ninguna relación de guardián",
   "s1256": "id=3 (recordatorio del sistema)",
-  "s1257": "(recordatorio del sistema desactivado)"
+  "s1257": "(recordatorio del sistema desactivado)",
+  "s1258": "Ya eres miembro Smart: no necesitas comprar de nuevo. ¡Gracias por tu apoyo!",
+  "z1002": "Un año entero de tranquilidad, por fin asegurado.",
+  "z1003": "365 días — cada vez que llegas a casa seguro, quienes más te importan lo saben.",
+  "z1004": "Guardar tarjeta",
+  "z1005": "Tarjeta guardada en Fotos",
+  "z1006": "Zaine Smart · Miembro mensual",
+  "z1007": "Zaine Smart · Miembro anual"
 }

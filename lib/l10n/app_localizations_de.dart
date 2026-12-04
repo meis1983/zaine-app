@@ -6995,11 +6995,11 @@ class SDe extends S {
   String get z0665 => 'Bearbeiten';
 
   @override
-  String get z0760 => 'Zaine Smart ist aktiviert!';
+  String get z0760 => 'Deine Fürsorge, jetzt erwidert.';
 
   @override
   String get z0761 =>
-      'Jetzt können bis zu 3 Beschützer gleichzeitig informiert werden';
+      'Wenn du sicher zu Hause ankommst, wissen es die Menschen, die dir am meisten am Herzen liegen.';
 
   @override
   String get z0278 => 'Zaine';
@@ -7287,10 +7287,10 @@ class SDe extends S {
 
   @override
   String get homeArrivalNeedAlways =>
-      'Ankunft zu Hause benötigt den Standortzugriff „Immer\" für den Hintergrundbetrieb. Gehe zu iPhone-Einstellungen → Zaine → Standort → wähle „Immer\". Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.';
+      'Ankunft zu Hause benötigt den Standortzugriff „Immer\", um deine Angehörigen im Hintergrund zu benachrichtigen. Tippe unten auf „Aktivieren“ und wähle im Systemdialog „Immer“. Zaine verfolgt deinen Standort nie durchgehend – er wird einmal für SOS und einmal bei deiner Ankunft gelesen.';
 
   @override
-  String get homeArrivalGoSettings => 'Zu Einstellungen';
+  String get homeArrivalGoSettings => 'Aktivieren';
 
   @override
   String get homeArrivalAlwaysPrompt =>
@@ -7501,4 +7501,27 @@ class SDe extends S {
 
   @override
   String get s1257 => '(Systemerinnerung aus)';
+
+  @override
+  String get s1258 =>
+      'Sie sind bereits Smart-Mitglied — eine erneute Buchung ist nicht nötig. Vielen Dank für Ihre Unterstützung!';
+
+  @override
+  String get z1002 => 'Ein ganzes Jahr Sicherheit, endlich gesichert.';
+
+  @override
+  String get z1003 =>
+      '365 Tage – jedes Mal, wenn du sicher zu Hause ankommst, wissen es die Menschen, die dir am meisten am Herzen liegen.';
+
+  @override
+  String get z1004 => 'Karte speichern';
+
+  @override
+  String get z1005 => 'Karte in Fotos gespeichert';
+
+  @override
+  String get z1006 => 'Zaine Smart · Monatsmitglied';
+
+  @override
+  String get z1007 => 'Zaine Smart · Jahresmitglied';
 }
