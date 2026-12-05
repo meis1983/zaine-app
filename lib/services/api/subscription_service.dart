@@ -41,4 +41,13 @@ class SubscriptionService {
   static Future<Map<String, dynamic>> restorePurchase() async {
     return await ApiService.post('/api/subscription/restore');
   }
+
+  /// 【v1.99.0 订阅状态权威化】主动校准
+  ///
+  /// 后端拿用户的 originalTransactionId 向 Apple 查真实订阅状态，
+  /// 与本地会员镜像对比并以 Apple 为准修正（续费延续/退款降级/过期回收）。
+  /// 建议在登录成功后、进入订阅页时调用；失败不影响主链路（后端静默降级）。
+  static Future<Map<String, dynamic>> reconcile() async {
+    return await ApiService.post('/api/subscription/reconcile');
+  }
 }

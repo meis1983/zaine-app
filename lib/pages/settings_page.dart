@@ -226,15 +226,27 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
 
   /// 用户在系统弹窗选完定位权限后，由原生 onAuthChanged 回调触发：
   /// 【v1.98.9 修复】只有选「始终允许」才真正生效；选「仅使用期间」/拒绝 → 回退关闭。
-  Future<void> _handleAuthChanged() async {
+  /// 【v1.99.1+283 修复】直接接收原生传入的 status，区分 iOS 两阶段授权：
+  ///   - whileInUse = 中间态（用户刚点「使用期间允许」，紧跟着还会弹「始终允许」升级窗），
+  ///     ★ 绝不能在此回退关闭★，否则第 2 阶段选了「始终」也会被守卫挡住、开关永远开不了。
+  ///   - always = 最终授予 → 生效；denied/restricted = 明确拒绝 → 回退关闭。
+  Future<void> _handleAuthChanged(String status) async {
     // 【v1.98.9 修复】回调守卫：功能未开启时完全忽略授权变更。
     // 否则冷启动创建 CLLocationManager / 用户在别处授权都会回传，
     // 导致功能没开也弹「需要始终允许」SnackBar，甚至被下方 always 分支误开启。
     if (!await HomeArrivalService.isEnabled()) return;
-    final always = await HomeArrivalService.isLocationAlways();
     if (!mounted) return;
-    setState(() => _locationAlways = always);
-    if (always) {
+
+    // 【v1.99.1+283】中间态：只更新 UI 标记，不动开关。
+    // iOS 申请 Always 时先弹「使用期间」窗，选完紧接着弹「后台/始终」升级窗；
+    // 第一次回调 status=whileInUse 时若关闭开关，第二次选了始终也会被判功能已关而丢弃。
+    if (status == 'whileInUse' || status == 'notDetermined') {
+      setState(() => _locationAlways = false);
+      return;
+    }
+
+    setState(() => _locationAlways = (status == 'always'));
+    if (status == 'always') {
       await HomeArrivalService.setEnabled(enabled: true, modeB: _homeArrivalModeB);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -247,7 +259,7 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
         );
       }
     } else {
-      // 未授予始终允许 → 功能无法后台触发，回退关闭
+      // denied / restricted：明确拒绝 → 功能无法后台触发，回退关闭
       setState(() => _homeArrivalEnabled = false);
       await HomeArrivalService.setEnabled(enabled: false, modeB: _homeArrivalModeB);
       if (mounted) {
@@ -274,12 +286,15 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   /// 仅当用户已选「不允许」（永久拒绝，iOS 不会再弹窗）时才回退跳设置页。
   Future<void> _upgradeLocationAlways() async {
     final status = await Permission.locationWhenInUse.status;
-    if (status.isPermanentlyDenied) {
-      // 用户已拒绝，系统不会再弹窗 → 只能跳系统设置手动开启
+    // 【v1.99.1+283】边界：升级窗 iOS 只弹一次。若已弹过（记录标志）却仍非 Always，
+    // 说明用户在升级窗选了「仅使用期间」/拒绝——再请求会被系统静默忽略，
+    // 必须跳系统设置让用户手动改「始终」，否则点了没反应、卡死。
+    final alreadyPrompted = await HomeArrivalService.hasPromptedAlways();
+    if (status.isPermanentlyDenied || (alreadyPrompted && !await HomeArrivalService.isLocationAlways())) {
       await HomeArrivalService.openAppSettings();
       return;
     }
-    // 未决定 / 仅使用期间 / 受限 → 触发系统升级弹窗（含「始终」选项）
+    // 首次：未决定 / 仅使用期间 → 触发系统升级弹窗（含「始终」选项）
     // 授权结果由原生 onAuthChanged → _handleAuthChanged 最终裁定
     await HomeArrivalService.requestLocationAlways();
   }
@@ -553,6 +568,9 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
             onPressed: () async {
               Navigator.pop(context);
               await HomeArrivalService.markNewUserPrompted();
+              // 【v1.99.1+283】默认同时开启「通知守护人」——兑现「让牵挂有回音」卖点：
+              // 用户点「开启」即让守护人收到「已安全到家」，不必再手动翻找第二行开关。
+              if (mounted) setState(() => _homeArrivalModeB = true);
               await _toggleHomeArrival(true);
             },
             child: Text(tr.homeArrivalNewUserEnable),

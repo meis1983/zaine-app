@@ -31,7 +31,9 @@ class HomeArrivalService {
   /// 授权状态变更回调（原生 didChangeAuthorization → onAuthChanged）。
   /// 设置页在 initState 注册，dispose 置空；用于「权限变更后刷新开关状态」。
   /// 【v1.98.9 修复】恢复 Always 为唯一有效权限：后台围栏唤醒必须 Always。
-  static VoidCallback? onAuthChanged;
+  /// 【v1.99.1+283 修复】携带原生真实 status（always/whileInUse/denied/restricted/notDetermined），
+  /// 让上层能区分 iOS 两阶段授权的中间态（whileInUse），避免误判为「拒绝」而关闭开关。
+  static void Function(String status)? onAuthChanged;
 
   // —— SharedPreferences 键 ——
   static const String _kEnabled = 'home_arrival_enabled';
@@ -41,6 +43,10 @@ class HomeArrivalService {
   static const String _kRadius = 'home_arrival_radius';
   static const String _kAddress = 'home_arrival_address';
   static const String _kNewUserPrompted = 'home_arrival_newuser_prompted';
+  /// 【v1.99.1+283】是否已弹过「升级到始终允许」系统窗。
+  /// iOS 的 Always 升级窗每位用户只弹一次，拒绝后 requestAlwaysAuthorization 不再弹窗，
+  /// 必须跳系统设置手动开启。此标志用于区分「首次可弹窗」与「已拒绝需跳设置」。
+  static const String _kAlwaysPrompted = 'home_arrival_always_prompted';
 
   static bool _listening = false;
 
@@ -98,7 +104,7 @@ class HomeArrivalService {
           debugPrint('[HomeArrival] ✅ 定位授权($arg) + 功能已开，围栏已重启');
         }
       }
-      onAuthChanged?.call();
+      onAuthChanged?.call(arg);
     }
     return null;
   }
@@ -143,11 +149,22 @@ class HomeArrivalService {
     return p == LocationPermission.always;
   }
 
+  /// 是否已弹过「升级到始终允许」系统窗（v1.99.1+283）。
+  /// 用于边界：用户拒绝升级后 iOS 不再弹窗，再点「一键开启」须跳系统设置。
+  static Future<bool> hasPromptedAlways() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_kAlwaysPrompted) ?? false;
+  }
+
   /// 触发系统定位授权弹窗（申请 Always，后台围栏唤醒唯一合法权限）。
   /// 方法名 requestLocationAlways 与语义一致。
+  /// 【v1.99.1+283】发出请求即记录「已弹窗」标志——iOS 升级窗只弹一次，
+  /// 拒绝后再请求会被系统静默忽略，上层据此改跳系统设置。
   static Future<void> requestLocationAlways() async {
     if (!Platform.isIOS) return;
     try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_kAlwaysPrompted, true);
       await _channel.invokeMethod('requestLocationAlways');
     } catch (e) {
       debugPrint('[HomeArrival] 请求始终定位失败(非致命): $e');

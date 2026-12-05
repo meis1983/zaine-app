@@ -15,6 +15,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import '../services/membership_service.dart';
 import '../services/api/subscription_service.dart';
 import '../services/iap_service.dart';
+import '../services/subscription_manage_service.dart';
 import '../data/app_constants.dart';
 import '../widgets/upgrade_celebration.dart';
 import '../l10n/i18n.dart';
@@ -72,6 +73,31 @@ class _SubscriptionPageState extends State<SubscriptionPage>
     );
     _initIap();
     _loadSubscriptionStatus();
+    // 【v1.99.0 订阅状态权威化】后台异步校准：不阻塞页面打开，
+    // 用 Apple 真实订阅状态修正本地镜像（续费延续/退款降级/过期回收）。
+    _reconcileInBackground();
+  }
+
+  /// 后台校准会员权益（失败静默，不影响主链路）
+  Future<void> _reconcileInBackground() async {
+    try {
+      final result = await SubscriptionService.reconcile();
+      if (result['success'] == true && result['applied'] == true && mounted) {
+        if (kDebugMode) {
+          debugPrint('[IAP] 权益已校准: ${result['reason']} → ${result['membership_level']}');
+        }
+        // 校准改变了权益 → 同步到本地缓存 + 刷新 UI
+        await MembershipService.syncFromLoginResponse(result);
+        if (!mounted) return;
+        setState(() {
+          _membershipLevel = result['membership_level'] ?? 'free';
+          _expiresAt = result['expires_at'];
+        });
+      }
+    } catch (e) {
+      // 校准失败不影响用户：本地镜像仍可用，下次进入再试
+      if (kDebugMode) debugPrint('[IAP] 后台校准失败（已忽略）: $e');
+    }
   }
 
   @override
@@ -1466,10 +1492,12 @@ class _SubscriptionPageState extends State<SubscriptionPage>
           const SizedBox(height: ZaiNeSpacing.lg),
           InkWell(
             onTap: () async {
-              final uri = Uri.parse('https://apps.apple.com/account/subscriptions');
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
+              // 【v1.99.1 修复】原实现硬编码跳生产 iTunes Store 的
+              // apps.apple.com/account/subscriptions，沙盒账号在那里不存在 →
+              // 弹「不可建立 iTunes 账户」→ 沙盒用户无法取消订阅。
+              // 改走 StoreKit 2 系统内嵌订阅管理面板（沙盒/生产通吃），
+              // 原生失败时由 service 内部回退到原网页。
+              await SubscriptionManageService.showManageSubscriptions();
             },
             borderRadius: BorderRadius.circular(ZaiNeRadius.small),
             child: Container(

@@ -5,6 +5,7 @@ import UserNotifications
 import HealthKit
 import CoreLocation
 import MapKit
+import StoreKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, WCSessionDelegate, CLLocationManagerDelegate {
@@ -367,7 +368,8 @@ import MapKit
     self.setupWatchMethodChannel(messenger: messenger)
     self.setupPushMethodChannel(messenger: messenger)
     self.setupGeofenceMethodChannel(messenger: messenger)
-    print("[AppDelegate] ✅ 引擎就绪，Watch/HealthKit/Push MethodChannel 已在 didInitializeImplicitFlutterEngine 注册")
+    self.setupSubscriptionMethodChannel(messenger: messenger)
+    print("[AppDelegate] ✅ 引擎就绪，Watch/HealthKit/Push/Subscription MethodChannel 已在 didInitializeImplicitFlutterEngine 注册")
 
     // 【2026-07-16 修复】重新夺回 WCSession delegate。
     // watch_connectivity 插件在 GeneratedPluginRegistrant.register 时会把自己设为
@@ -1137,6 +1139,63 @@ extension AppDelegate {
       box.set("workout_count_7d", arr.count)
     }
     store.execute(q)
+  }
+
+  // MARK: - 订阅管理 Method Channel（v1.99.1 修复沙盒无法取消订阅）
+  /// 【修复】原实现跳 https://apps.apple.com/account/subscriptions（生产 iTunes Store），
+  /// 沙盒账号（xxx@test.com）在生产 iTunes Store 不存在 → 弹「不可建立 iTunes 账户」，
+  /// 沙盒用户完全无法取消订阅（进而无法验证降级链路）。
+  /// 改用 StoreKit 2 的 AppStore.showManageSubscriptions(in: UIWindowScene)：调起系统内嵌
+  /// 订阅管理面板，沙盒/生产通吃，沙盒下可直接看到并取消订阅。
+  /// 注：StoreKit 2 的 AppStore 需要 iOS 15.0+（本项目 deployment target = 15.0，满足）。
+  ///     showManageSubscriptions(in:) 有 scene 参数版本，避免 SwiftUI 的 sheet 修饰符依赖。
+
+  /// 取当前激活的 UIWindowScene（多 scene 环境下取前台那个）
+  private static func activeWindowScene() -> UIWindowScene? {
+    let scenes = UIApplication.shared.connectedScenes
+    // 优先取前台激活的 UIWindowScene
+    if let active = scenes.first(where: {
+      ($0 as? UIWindowScene)?.activationState == .foregroundActive
+    }) as? UIWindowScene {
+      return active
+    }
+    // 兜底：取任意 UIWindowScene
+    return scenes.compactMap { $0 as? UIWindowScene }.first
+  }
+
+  private func setupSubscriptionMethodChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "zaine/subscription", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard self != nil else {
+        result(FlutterError(code: "UNAVAILABLE", message: "AppDelegate released", details: nil))
+        return
+      }
+      switch call.method {
+      case "showManageSubscriptions":
+        // showManageSubscriptions(in:) 在主线程弹系统订阅管理面板
+        Task { @MainActor in
+          do {
+            // 取当前激活的 UIWindowScene（AppDelegate 有多 scene 时取第一个激活的）
+            guard let scene = Self.activeWindowScene() else {
+              print("[AppDelegate] ❌ showManageSubscriptions 失败：找不到 active UIWindowScene")
+              result(FlutterError(code: "NO_WINDOW_SCENE",
+                                  message: "No active UIWindowScene",
+                                  details: nil))
+              return
+            }
+            try await AppStore.showManageSubscriptions(in: scene)
+            result(nil)
+          } catch {
+            print("[AppDelegate] ❌ showManageSubscriptions 失败: \(error.localizedDescription)")
+            result(FlutterError(code: "SHOW_MANAGE_FAILED",
+                                message: error.localizedDescription,
+                                details: nil))
+          }
+        }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 
   // MARK: - 地理围栏 Method Channel（v1.98.0 到家提醒）

@@ -70,8 +70,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   /// 锁在点击瞬间置 true、按钮 disabled，全流程 await 完成才置 false，从根本上消除竞态。
   bool _isSigning = false;
   String? _userName;
-  int _guardianCount = 0;
-  int _totalRegistered = 0; // 新增：已成功邀请并注册的人数
   /// 日历月份偏移量（0=当前月，-1=上个月，1=下个月）
   int _calendarMonthOffset = 0;
   String? _avatarPath;
@@ -223,8 +221,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     }
     
     await _loadPendingPeaceRequests();
-    await _loadInviteStats();
-    
+
     // ====== 新增：检查并展示 DeepLink / welcome-pending 带来的守护卡仪式感 ======
     _checkAndShowGuardianRituals();
 
@@ -380,26 +377,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
         _isRitualShowing = false;
         // 【修复 2026-07-12】服务端标记该关系已见证，防跨设备/重装重复弹
         CardService.welcomeAck(cardCode: code, role: role).catchError((_) {});
-        _loadInviteStats();
         _showNextRitual(); // 继续展示队列中的下一个
       },
     );
-  }
-
-  /// 加载邀请统计（我的守护圈人数）
-  Future<void> _loadInviteStats() async {
-    if (!_isLoggedIn) return;
-    try {
-      final res = await CardService.getInviteStats();
-      if (res['success'] == true && mounted) {
-        setState(() {
-          _totalRegistered = (res['total_registered'] as int?) ?? 0;
-        });
-        if (kDebugMode) debugPrint('[HomePage] ✅ 获取邀请统计: total_registered=$_totalRegistered');
-      }
-    } catch (e) {
-      if (kDebugMode) debugPrint('[HomePage] 加载邀请统计失败: $e');
-    }
   }
 
   @override
@@ -485,8 +465,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
         await AvatarHelper.clear(prefs);
       }
     }
-    // 读取守护人数量（与 contacts_page.dart 保持一致的 key 规则）
-    int guardianCount = 0;
+    // 读取签到状态（与 contacts_page.dart 保持一致的 key 规则）
     String? userId;
     String? phone;
     // 【修复 v1.90.1】提前读取签到状态，避免首次渲染显示"未签到"
@@ -540,7 +519,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
       }
       _userName = userName ?? prefs.getString('user_name') ?? (phone ?? '');
       _avatarPath = validAvatarPath;
-      _guardianCount = guardianCount;
       _membershipLevel = MembershipService.getLevel();
     });
   }
@@ -1447,8 +1425,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 userName: _userName,
                 avatarPath: _avatarPath,
                 membershipLevel: _membershipLevel,
-                totalRegistered: _totalRegistered,
-                guardianCount: _guardianCount,
                 continuousDays: _continuousDays,
                 onTapAvatar: _openProfile,
                 onTapMembership: _openSubscription,
@@ -1507,14 +1483,12 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               // NewbieTaskCard(
               //   isLoggedIn: _isLoggedIn,
               //   continuousDays: _continuousDays,
-              //   guardianCount: _guardianCount,
               //   onOpenProfile: _openProfile,
               //   onOpenGuardian: () {
               //     Navigator.of(context).push(
               //       MaterialPageRoute(builder: (_) => const GuardianPage()),
               //     ).then((_) {
               //       _checkLoginStatus();
-              //       _loadInviteStats();
               //     });
               //   },
               //   onOpenCard: () {
@@ -1522,7 +1496,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               //       MaterialPageRoute(builder: (_) => const GuardianCardPage()),
               //     ).then((_) {
               //       _checkLoginStatus();
-              //       _loadInviteStats();
               //     });
               //   },
               // ),
@@ -1539,8 +1512,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               GuardStatusWidget(
                 isLoggedIn: _isLoggedIn,
                 continuousDays: _continuousDays,
-                totalRegistered: _totalRegistered,
-                guardianCount: _guardianCount,
               ),
 
               const SizedBox(height: ZaiNeSpacing.xl),

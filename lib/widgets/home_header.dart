@@ -15,8 +15,6 @@ class HomeHeaderWidget extends StatelessWidget {
   final String? userName;
   final String? avatarPath;
   final String membershipLevel;
-  final int totalRegistered;
-  final int guardianCount;
   final int continuousDays;
   final VoidCallback onTapAvatar;
   final VoidCallback onTapMembership;
@@ -28,8 +26,6 @@ class HomeHeaderWidget extends StatelessWidget {
     this.userName,
     this.avatarPath,
     required this.membershipLevel,
-    required this.totalRegistered,
-    required this.guardianCount,
     required this.continuousDays,
     required this.onTapAvatar,
     required this.onTapMembership,
