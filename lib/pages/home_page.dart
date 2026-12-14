@@ -1878,53 +1878,66 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                       ),
                     ],
                   ),
-                  // 右侧按钮组
-                  Row(
-                    children: [
-                      // 今天按钮（快速跳转到今天）
-                      if (!_isTodayInCurrentMonth())
-                        GestureDetector(
-                          onTap: _jumpToToday,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
-                            decoration: BoxDecoration(
-                              color: ZaiNeColors.brandOrange.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(ZaiNeRadius.input),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.today, size: 14, color: ZaiNeColors.brandOrange),
-                                const SizedBox(width: 4),
-                                Text(
-                                  tr.s164,
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
-                                      color: ZaiNeColors.brandOrange),
+                  // 右侧按钮组（v1.99.1+286 Flexible 防长文案溢出卡片）
+                  Flexible(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        // 今天按钮（快速跳转到今天）
+                        if (!_isTodayInCurrentMonth())
+                          Flexible(
+                            child: GestureDetector(
+                              onTap: _jumpToToday,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
+                                decoration: BoxDecoration(
+                                  color: ZaiNeColors.brandOrange.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(ZaiNeRadius.input),
                                 ),
-                              ],
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.today, size: 14, color: ZaiNeColors.brandOrange),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        tr.s164,
+                                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
+                                            color: ZaiNeColors.brandOrange),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      // 今月按钮（回到当月）
-                      if (_calendarMonthOffset != 0) ...[
-                        if (!_isTodayInCurrentMonth()) const SizedBox(width: ZaiNeSpacing.xs),
-                        GestureDetector(
-                          onTap: () => setState(() => _calendarMonthOffset = 0),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.md, vertical: ZaiNeSpacing.xs),
-                            decoration: BoxDecoration(
-                              color: Colors.teal.shade50,
-                              borderRadius: BorderRadius.circular(ZaiNeRadius.input),
-                            ),
-                            child: Text(
-                              tr.s165,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
-                                  color: Colors.teal.shade700),
+                        // 今月按钮（回到当月）
+                        if (_calendarMonthOffset != 0) ...[
+                          if (!_isTodayInCurrentMonth()) const SizedBox(width: ZaiNeSpacing.xs),
+                          Flexible(
+                            child: GestureDetector(
+                              onTap: () => setState(() => _calendarMonthOffset = 0),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
+                                decoration: BoxDecoration(
+                                  color: Colors.teal.shade50,
+                                  borderRadius: BorderRadius.circular(ZaiNeRadius.input),
+                                ),
+                                child: Text(
+                                  tr.s165,
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
+                                      color: Colors.teal.shade700),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ],
               ),
@@ -1992,13 +2005,11 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     for (int row = 0; row < rowCount; row++) {
       final cells = <Widget>[];
 
-      // 如果是第一行且不是从周一开始，前面补空
-      if (row == 0 && firstWeekday > 1) {
-        for (int i = 1; i < firstWeekday; i++) {
-          cells.add(const Expanded(child: SizedBox(height: ZaiNeSpacing.xl)));
-        }
-      }
-
+      // 【v1.99.1+289 修复】删掉此处重复的前置补空段。
+      // 旧逻辑这里先补 firstWeekday-1 个空，下面 col 循环的 index<0 分支又补一遍，
+      // 首日非周一时第一行变成 (firstWeekday-1)+7 个格子均分宽度——11/1 是周日，
+      // 第一行塞了 6+7=13 格，1号被挤成 1/13 宽的竖条。
+      // index 公式 row*7+col-(firstWeekday-1) 本身已能正确补空，col 循环保留即可。
       for (int col = 0; col < 7; col++) {
         final index = row * 7 + col - (firstWeekday - 1);
         if (index < 0 || index >= days.length) {

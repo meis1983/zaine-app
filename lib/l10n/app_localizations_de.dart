@@ -1346,7 +1346,7 @@ class SDe extends S {
       'Ansehen und Bearbeiten der von Ihnen gesendeten Beschützerkarten';
 
   @override
-  String get s422 => 'Sicherheitsbestätigung';
+  String get s422 => 'Bestätigung';
 
   @override
   String get s423 =>
@@ -1363,8 +1363,7 @@ class SDe extends S {
   String get s426 => 'Du hast heute eingegcheckt';
 
   @override
-  String get s427 =>
-      'Du hast den heutigen Eintrag abgeschlossen, alles in Ordnung';
+  String get s427 => 'Check-in abgeschlossen, alles gut';
 
   @override
   String get s429 => 'Deine Beschützen haben sich gemeldet und sind wohlauf';
@@ -1400,7 +1399,7 @@ class SDe extends S {
   String get s440 => 'Herzfrequenz';
 
   @override
-  String get s441 => 'Sauerstoffgehalt';
+  String get s441 => 'SpO₂';
 
   @override
   String get s442 => 'Schlaf';
@@ -1420,7 +1419,7 @@ class SDe extends S {
   String get s446 => 'Gerade synchronisiert';
 
   @override
-  String get s449 => 'Im Schutzgraben';
+  String get s449 => 'Im Beschützerkreis';
 
   @override
   String get s450 =>
@@ -1431,7 +1430,7 @@ class SDe extends S {
 
   @override
   String get s1214 =>
-      'Sie beschützen dich · Sehen Sie, ob Ihre Gegenüber sicher online sind';
+      'Ihre Beschützer schützen Sie · Sehen Sie, ob Ihre Gegenüber sicher online sind';
 
   @override
   String get s451 => 'Noch keine geschützten Personen';
@@ -1441,13 +1440,13 @@ class SDe extends S {
       'Teilen Sie Ihrem Gegenüber Ihren Beschützercode mit; dieser kann die Beziehung im App erstellen';
 
   @override
-  String get s454 => 'Gegenseitiger Schutzgraben';
+  String get s454 => 'Gegenseitiger Beschützerkreis';
 
   @override
   String get s455 => 'Anrufen';
 
   @override
-  String get s456 => 'Sicherheitsbestätigung';
+  String get s456 => 'Bestätigen';
 
   @override
   String get s457 => 'Erinnerung';
@@ -1486,7 +1485,7 @@ class SDe extends S {
       'Netzwerk-Anfrage fehlgeschlagen; überprüfen Sie das Netzwerk und versuchen Sie es erneut';
 
   @override
-  String get s476 => 'Schutzgraben-Beziehung auflösen';
+  String get s476 => 'Beschützerkreis-Beziehung auflösen';
 
   @override
   String get s479 => 'Beschützerbeziehung auflösen';
@@ -1498,11 +1497,11 @@ class SDe extends S {
   String get s482 => 'Auflösung fehlgeschlagen';
 
   @override
-  String get s484 => 'Der Schutzgraben ist Ihr exklusives Sicherheitsnetz.';
+  String get s484 => 'Der Beschützerkreis ist Ihr exklusives Sicherheitsnetz.';
 
   @override
   String get s485 =>
-      '🖯7 Fügen Sie vertrauenswürdige Familienmitglieder und Freunde als Beschützer hinzu';
+      '🛡️ Fügen Sie vertrauenswürdige Familienmitglieder und Freunde als Beschützer hinzu';
 
   @override
   String get s486 =>
@@ -1587,12 +1586,12 @@ class SDe extends S {
 
   @override
   String s549(Object? safeName, Object? landingUrl) {
-    return '[[ZH:Zaine]]$safeName lädt dich ein, um gemeinsam zu beschützen 🛡️ Ich nutze die Zaine-App täglich, um sicherzustellen, dass alles in Ordnung ist. Auch wenn ich allein bin, fühle ich mich beruhigt.\nKlicke den Link, registriere dich und wir können uns gegenseitig beschützen:\n$landingUrl';
+    return '【Zaine】$safeName lädt dich ein, um gemeinsam zu beschützen 🛡️ Ich nutze die Zaine-App täglich, um sicherzustellen, dass alles in Ordnung ist. Auch wenn ich allein bin, fühle ich mich beruhigt.\nKlicke den Link, registriere dich und wir können uns gegenseitig beschützen:\n$landingUrl';
   }
 
   @override
   String s550(Object? name) {
-    return '[[ZH:name]] wurde erinnert, herunterzuladen und sich einzuchecken ✅ $name';
+    return '$name wurde erinnert, herunterzuladen und sich einzuchecken ✅';
   }
 
   @override
@@ -1607,12 +1606,12 @@ class SDe extends S {
 
   @override
   String s553(Object? p1) {
-    return 'Erfolgreich [[ZH:p1]] Freunde beschützt $p1';
+    return 'Erfolgreich $p1 Freunde beschützt';
   }
 
   @override
   String s554(Object? p1) {
-    return 'Mit [[ZH:p1]] Personen wechselseitig beschützen $p1';
+    return 'Mit $p1 Personen wechselseitig beschützen';
   }
 
   @override
@@ -1627,12 +1626,12 @@ class SDe extends S {
 
   @override
   String s557(Object? p1) {
-    return 'Verwalten von [[ZH:p1]] Personen, die du beschützt hast $p1';
+    return 'Verwalten von $p1 Personen, die du beschützt hast';
   }
 
   @override
   String s558(Object? name) {
-    return '[[ZH:name]] heute eingeccheckt $name';
+    return '$name heute eingecheckt';
   }
 
   @override
@@ -1657,17 +1656,17 @@ class SDe extends S {
 
   @override
   String s563(Object? boundAt) {
-    return '· [[ZH:boundAt]] gebunden $boundAt';
+    return '· $boundAt gebunden';
   }
 
   @override
   String s564(Object? name) {
-    return 'Anrufen bei [[ZH:name]] $name';
+    return 'Anrufen bei $name';
   }
 
   @override
   String s565(Object? p1) {
-    return 'Demnächst anrufen: [[ZH:p1]]\n\nNach Bestätigung wird das Anruf-Interface geöffnet. $p1';
+    return 'Demnächst anrufen: $p1\n\nNach Bestätigung wird das Anruf-Interface geöffnet.';
   }
 
   @override
@@ -1677,7 +1676,7 @@ class SDe extends S {
 
   @override
   String s567(Object? name) {
-    return 'Sicherheitsbestätigungsanfrage bei [[ZH:name]] senden $name';
+    return 'Sicherheitsbestätigungsanfrage bei $name senden';
   }
 
   @override
@@ -2004,7 +2003,7 @@ class SDe extends S {
 
   @override
   String get s657 =>
-      'Legen Sie den Standort Ihres Zuhauses oder einen häufig besuchten Ort als sichere Zone fest. Wenn Sie gehen, können Sie entscheiden, ob der Beschützer benachrichtigt werden soll.';
+      'Legen Sie den Standort Ihres Zuhauses oder einen häufig besuchten Ort als sichere Zone fest.\nIhre Beschützer können Ihre heutige Route ansehen, nachdem Sie sie verlassen haben.';
 
   @override
   String get s658 => 'Erste Zone hinzufügen';
@@ -3509,11 +3508,11 @@ class SDe extends S {
 
   @override
   String get s1081 =>
-      'Die Menschen, die sich um dich kümmern, fühlen sich jetzt beruhigt.';
+      'Die Menschen, die sich um Sie kümmern, fühlen sich jetzt beruhigt.';
 
   @override
   String get s1082 =>
-      'Machen Sie es denjenigen, die sich um dich kümmern, jederzeit sicherheitshalber zu wissen, wo du bist.';
+      'Machen Sie es denjenigen, die sich um Sie kümmern, jederzeit sicherheitshalber zu wissen, wo Sie sind.';
 
   @override
   String s1083(Object? p1) {
@@ -3521,7 +3520,7 @@ class SDe extends S {
   }
 
   @override
-  String get s1084 => 'Schnattele an 3 Personen';
+  String get s1084 => 'Schnellanruf an 3 Personen';
 
   @override
   String get s1085 => 'Kurznachricht an 3 Personen';
@@ -3533,11 +3532,11 @@ class SDe extends S {
   String get s1087 => 'Ein \'Ich bin hier\' ist wertvoller als tausend Worte.';
 
   @override
-  String get s1088 => 'In Notfällen, schnellstmeldung an 3 Kontakten.';
+  String get s1088 => 'In Notfällen: Schnellstmeldung an 3 Kontakte.';
 
   @override
   String get s1089 =>
-      'Eine Handlung der Hilfe: Schnellste Anruf und SMS-Nachricht an die ersten 3 Kontakte, jede Sekunde zählt.';
+      'Schnelle Hilfe: Schnellster Anruf und SMS an die ersten 3 Kontakte – jede Sekunde zählt.';
 
   @override
   String get s1090 => 'Maximal 10 Beschützer, ganze Familie beruhigt.';
@@ -3569,19 +3568,19 @@ class SDe extends S {
   String get s1098 => 'Maximale Anzahl an Notfallkontakten';
 
   @override
-  String get s1099 => '5 Personen';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10 Personen';
+  String get s1100 => '10';
 
   @override
   String get s1101 => 'Notfall-Quick-Anruf';
 
   @override
-  String get s1102 => '1 Person';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3 Personen';
+  String get s1103 => '3';
 
   @override
   String get s1104 => 'Notfall-Quick-SMS';
@@ -3697,10 +3696,10 @@ class SDe extends S {
   String get s1136 => '≈\$5.00/Monat';
 
   @override
-  String get s1192 => 'Jährliche automatische Verlängerung';
+  String get s1192 => 'Monatliche automatische Verlängerung';
 
   @override
-  String get s1193 => 'Monatliche automatische Verlängerung';
+  String get s1193 => 'Jährliche automatische Verlängerung';
 
   @override
   String s1194(Object? p1, Object? p2) {
@@ -3723,10 +3722,10 @@ class SDe extends S {
   }
 
   @override
-  String get s1139 => 'Datenschutzerklärung anzeigen';
+  String get s1139 => 'Datenschutz anzeigen';
 
   @override
-  String get s1140 => 'Nutzungsbedingungen (Benutzervereinbarung) anzeigen';
+  String get s1140 => 'Nutzungsbedingungen anzeigen';
 
   @override
   String s1141(Object? url) {
@@ -4208,7 +4207,7 @@ class SDe extends S {
 
   @override
   String get z0608 =>
-      'Wenn Sie den Sicherheitsbereich verlassen, können Sie entscheiden, ob der Beschützer benachrichtigt werden soll.';
+      'Nach dem Verlassen der sicheren Zone können Ihre Beschützer Ihre heutige Route ansehen.';
 
   @override
   String get z0528 =>
@@ -4568,10 +4567,10 @@ class SDe extends S {
   String get z0742 => 'Abgerufen';
 
   @override
-  String get z0740 => 'Ausstehend zum Senden';
+  String get z0740 => 'Ausstehend';
 
   @override
-  String get z0738 => 'Ausstehend zum Anrufen';
+  String get z0738 => 'Ausstehend';
 
   @override
   String get z0708 => 'Ich bin in Ordnung';
@@ -4589,7 +4588,7 @@ class SDe extends S {
   String get z0720 => 'Suchender';
 
   @override
-  String get z0718 => 'Vorschau der Notrufnachricht (aufklappen)';
+  String get z0718 => 'SOS-Nachricht anzeigen';
 
   @override
   String get z0717 => 'Notrufnachricht (einklappen)';
@@ -4604,7 +4603,7 @@ class SDe extends S {
   String get z0707 => 'Dringlicher Notruf ausgelöst';
 
   @override
-  String get z0736 => 'Telefonnummer des Notfallkontakts';
+  String get z0736 => 'Notfall-Tel.';
 
   @override
   String get z0729 => 'Apple Kartenapp';
@@ -5182,7 +5181,7 @@ class SDe extends S {
   String get z0016 => 'Morgens Zustand gut';
 
   @override
-  String get z0017 => 'Heute stabiler Zustand';
+  String get z0017 => 'Heute stabil';
 
   @override
   String get z0018 => 'Heute alles in Ordnung';
@@ -7524,4 +7523,23 @@ class SDe extends S {
 
   @override
   String get z1007 => 'Zaine Smart · Jahresmitglied';
+
+  @override
+  String get z1008 => 'Ort suchen und hinzufügen';
+
+  @override
+  String get z1009 => 'Ortsname eingeben, z. B. Zuhause, Firma, Central Park';
+
+  @override
+  String get z1010 => 'Suchen';
+
+  @override
+  String get z1011 => 'Kein Ort gefunden. Versuchen Sie einen anderen Namen.';
+
+  @override
+  String get z1012 => 'Ausgewählter Ort';
+
+  @override
+  String get z1013 =>
+      'Sobald die Standortfreigabe aktiv ist, erscheint hier ihre Aktivitätskarte';
 }

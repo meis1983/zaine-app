@@ -643,7 +643,12 @@ class _SubscriptionPageState extends State<SubscriptionPage>
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.format_quote_rounded, size: 16, color: ZaiNeColors.brandOrangeSwatch[300]),
+              // v1.99.1+286 左侧翻转为上引号（原两侧皆下引号，缺上引号）
+              Transform(
+                transform: Matrix4.rotationZ(3.1415926535897932),
+                alignment: Alignment.center,
+                child: Icon(Icons.format_quote_rounded, size: 16, color: ZaiNeColors.brandOrangeSwatch[300]),
+              ),
               const SizedBox(width: ZaiNeSpacing.md),
               Expanded(
                 child: Text(
@@ -673,7 +678,8 @@ class _SubscriptionPageState extends State<SubscriptionPage>
               height: 1.6,
             ),
             textAlign: TextAlign.center,
-            maxLines: 5,
+            // v1.99.1+286 德语长文案 maxLines 5→8，减少「…es ist ei…」截断
+            maxLines: 8,
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -807,8 +813,10 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                 flex: 2,
                 child: Text(
                   tr.s1095,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: ZaiNeFontSize.caption,
+                    fontSize: ZaiNeFontSize.micro,
                     fontWeight: FontWeight.w600,
                     color: Colors.grey[400],
                   ),
@@ -818,8 +826,10 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                 child: Text(
                   tr.s1096,
                   textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: ZaiNeFontSize.caption,
+                    fontSize: ZaiNeFontSize.micro,
                     fontWeight: FontWeight.w600,
                     color: Colors.grey[400],
                   ),
@@ -829,8 +839,10 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                 child: Text(
                   tr.s1097,
                   textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: ZaiNeFontSize.caption,
+                    fontSize: ZaiNeFontSize.micro,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFFFF7043),
                   ),
@@ -891,12 +903,17 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                       size: 16,
                     ),
                     const SizedBox(width: ZaiNeSpacing.xs),
-                    Text(
-                      smartValue,
-                      style: const TextStyle(
-                        fontSize: ZaiNeFontSize.bodySm,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFFFF7043),
+                    // v1.99.1+286 Flexible 防德语「10 Personen」冲出卡片右边框
+                    Flexible(
+                      child: Text(
+                        smartValue,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: ZaiNeFontSize.bodySm,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFFF7043),
+                        ),
                       ),
                     ),
                   ],
@@ -1175,60 +1192,82 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                 )
               : null,
         ),
+        // 【v1.99.1+289 修复】徽章独立占顶部一行（含月卡等高占位），
+        // 标题/价格/单位三段固定高度，月/年卡严格对齐；长文案（日语等）不再被悬浮徽章压住。
         child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: ZaiNeFontSize.body,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected ? const Color(0xFFFF7043) : const Color(0xFF9999AA),
+                // 徽章行：年付卡塞入徽章，月付卡等高占位，保证两卡标题行起止一致
+                SizedBox(
+                  height: 26,
+                  child: badge != null
+                      ? Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFFFF8A65), Color(0xFFFF5722)],
+                              ),
+                              borderRadius: BorderRadius.circular(ZaiNeRadius.small),
+                            ),
+                            child: Text(
+                              badge,
+                              style: const TextStyle(
+                                fontSize: ZaiNeFontSize.micro,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+                SizedBox(
+                  height: 34,
+                  child: Center(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: ZaiNeFontSize.bodySm,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                        color: isSelected ? const Color(0xFFFF7043) : const Color(0xFF9999AA),
+                      ),
+                    ),
                   ),
                 ),
-                if (badge != null) ...[
-                  const SizedBox(width: ZaiNeSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.sm, vertical: ZaiNeSpacing.xs),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFFF8A65), Color(0xFFFF5722)],
-                      ),
-                      borderRadius: BorderRadius.circular(ZaiNeRadius.small),
-                    ),
+                const SizedBox(height: ZaiNeSpacing.sm),
+                SizedBox(
+                  height: 26,
+                  child: Center(
                     child: Text(
-                      badge,
-                      style: const TextStyle(
-                        fontSize: ZaiNeFontSize.micro,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                      price,
+                      style: TextStyle(
+                        fontSize: ZaiNeFontSize.subtitle,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                        color: isSelected ? const Color(0xFFFF7043) : const Color(0xFF9999AA),
                       ),
                     ),
                   ),
-                ],
+                ),
+                const SizedBox(height: ZaiNeSpacing.xs),
+                SizedBox(
+                  height: 16,
+                  child: Center(
+                    child: Text(
+                      unit,
+                      style: TextStyle(
+                        fontSize: ZaiNeFontSize.micro,
+                        color: isSelected ? const Color(0xFFFF7043).withValues(alpha: 0.7) : const Color(0xFFBBBBCC),
+                        decoration: label == tr.s1115 && !isSelected ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                  ),
+                ),
               ],
-            ),
-            const SizedBox(height: ZaiNeSpacing.sm),
-            Text(
-              price,
-              style: TextStyle(
-                fontSize: ZaiNeFontSize.subtitle,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                color: isSelected ? const Color(0xFFFF7043) : const Color(0xFF9999AA),
-              ),
-            ),
-            const SizedBox(height: ZaiNeSpacing.xs),
-            Text(
-              unit,
-              style: TextStyle(
-                fontSize: ZaiNeFontSize.micro,
-                color: isSelected ? const Color(0xFFFF7043).withValues(alpha: 0.7) : const Color(0xFFBBBBCC),
-                decoration: label == tr.s1115 && !isSelected ? TextDecoration.lineThrough : null,
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -1278,39 +1317,37 @@ class _SubscriptionPageState extends State<SubscriptionPage>
                             strokeWidth: 2.5,
                           ),
                         )
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.favorite_rounded,
-                              color: Colors.white,
-                              size: 20,
-                            ),
-                            const SizedBox(width: ZaiNeSpacing.sm),
-                            // 【v1.97.8-220】Flexible(fit: loose)：默认 tight 会强制
-                            // 撑满剩余宽（216/217 图标钉最左的根因）；loose 允许文字自然宽，
-                            // 空间不足才收缩 → maxLines 2 换行生效，长英文分两段显示，
-                            // Row 收缩后 Center 整体居中保留。
-                            Flexible(
-                              fit: FlexFit.loose,
-                              child: Text(
-                                _selectedPlan == 'monthly'
-                                    ? tr.s1118
-                                    : tr.s1119,
+                      // 【v1.99.1+289 修复】心型图标改为内联进文字流（Text.rich + WidgetSpan），
+                      // 与健康页同架构：❤️ 永远紧贴文字首行，整块 textAlign:center 居中，
+                      // 不再出现「图标离文字太远/垂到两行中间」——与按钮无限宽约束彻底解耦。
+                      : ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 280),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 6),
+                                  child: Icon(Icons.favorite_rounded, color: Colors.white, size: 18),
+                                ),
+                              ),
+                              TextSpan(
+                                text: _selectedPlan == 'monthly' ? tr.s1118 : tr.s1119,
                                 style: const TextStyle(
                                   fontSize: ZaiNeFontSize.bodySm,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                   letterSpacing: 0.5,
                                 ),
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
+                      ),
                 ),
               ),
             );
@@ -1551,15 +1588,20 @@ class _SubscriptionPageState extends State<SubscriptionPage>
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(Icons.verified_user_outlined, size: 18, color: ZaiNeColors.brandOrangeSwatch[400]),
               const SizedBox(width: ZaiNeSpacing.sm),
-              Text(
-                tr.s1130,
-                style: TextStyle(
-                  fontSize: ZaiNeFontSize.bodySm,
-                  fontWeight: FontWeight.w600,
-                  color: ZaiNeColors.brandOrangeSwatch[800],
+              Expanded(
+                child: Text(
+                  tr.s1130,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyle(
+                    fontSize: ZaiNeFontSize.bodySm,
+                    fontWeight: FontWeight.w600,
+                    color: ZaiNeColors.brandOrangeSwatch[800],
+                  ),
                 ),
               ),
             ],
@@ -1567,6 +1609,8 @@ class _SubscriptionPageState extends State<SubscriptionPage>
           const SizedBox(height: ZaiNeSpacing.lg),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
+            // v1.99.1+288 三列顶部对齐，避免图标/文案高低不齐
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildTrustItem(Icons.apple, tr.s1131),
               _buildTrustItem(Icons.cancel_outlined, tr.s1132),
@@ -1586,17 +1630,24 @@ class _SubscriptionPageState extends State<SubscriptionPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 22, color: const Color(0xFFFF7043)),
+          // v1.99.1+288 固定图标/文案区高度，三列严格对齐
+          SizedBox(
+            height: 24,
+            child: Icon(icon, size: 22, color: const Color(0xFFFF7043)),
+          ),
           const SizedBox(height: ZaiNeSpacing.sm),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: ZaiNeFontSize.micro,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
+          SizedBox(
+            height: 34,
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: ZaiNeFontSize.micro,
+                color: Colors.grey[600],
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -1699,20 +1750,42 @@ class _SubscriptionPageState extends State<SubscriptionPage>
           ),
           const SizedBox(height: ZaiNeSpacing.md),
 
-          // ── 订阅条款详情 ──
-          Text(
-            tr.z0281 +
-                tr.z0282(_selectedPlan == 'monthly' ? tr.s1192 : tr.s1193) +
-                tr.z0283(_selectedPlan == 'monthly' ? tr.s1194(_dynamicPrice(), _perDayLabel()) : tr.s1195(_dynamicPrice(), _perDayLabel())) +
-                tr.z0284 +
-                tr.z0285,
-            style: TextStyle(
-              fontSize: ZaiNeFontSize.micro,
-              color: Colors.grey[600],
-              height: 1.7,
-            ),
-            textAlign: TextAlign.left,
-          ),
+          // ── 订阅条款详情：v1.99.1+287 拆成紧凑条目列表，不再一整段长串 ──
+          ...[
+            tr.z0281,
+            tr.z0282(_selectedPlan == 'monthly' ? tr.s1192 : tr.s1193),
+            tr.z0283(_selectedPlan == 'monthly'
+                ? tr.s1194(_dynamicPrice(), _perDayLabel())
+                : tr.s1195(_dynamicPrice(), _perDayLabel())),
+            tr.z0284,
+            tr.z0285,
+          ].where((s) => s.trim().isNotEmpty).map((raw) {
+            final clean = raw.replaceAll('\n', '').trim();
+            final body = clean.startsWith('•') ? clean.substring(1).trimLeft() : clean;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: ZaiNeSpacing.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    '•',
+                    style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.grey, height: 1.4),
+                  ),
+                  const SizedBox(width: ZaiNeSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      body,
+                      style: TextStyle(
+                        fontSize: ZaiNeFontSize.micro,
+                        color: Colors.grey[600],
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
           const SizedBox(height: ZaiNeSpacing.md),
 
           // ── 隐私政策 + 服务条款 链接（Apple 审核 3.1.2(c) 必需）──

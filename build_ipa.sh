@@ -173,8 +173,17 @@ fi
 SIGN_ARGS="--dart-define=ZAINE_SIGN_SECRET=${ZAINE_SIGN_SECRET:-zaine-storekit-mvp-v1}"
 echo "ℹ️  IAP 签名密钥已注入"
 
-# 用 eval 让 $VERSION_ARGS / $REGION_ARGS / $SIGN_ARGS 正确展开为多个参数
-eval "flutter build ios --release --no-codesign $VERSION_ARGS $REGION_ARGS $SIGN_ARGS"
+# 诊断入口开关（默认关闭）：仅供 TestFlight 排障包显式开启。
+# 🔴 正式上架包【绝对不要】传 ZAI_SHOW_DIAGNOSTICS=true——否则诊断入口（含经纬度/
+# APNs/守护人 token）会出现在设置页，对终端用户暴露调试信息。默认不传=入口不存在。
+DIAG_ARGS=""
+if [ "$ZAI_SHOW_DIAGNOSTICS" = "true" ]; then
+    DIAG_ARGS="--dart-define=ZAI_SHOW_DIAGNOSTICS=true"
+    echo "⚠️  诊断入口已开启（仅限 TestFlight 排障包，正式上架包请勿传此变量）"
+fi
+
+# 用 eval 让 $VERSION_ARGS / $REGION_ARGS / $SIGN_ARGS / $DIAG_ARGS 正确展开为多个参数
+eval "flutter build ios --release --no-codesign $VERSION_ARGS $REGION_ARGS $SIGN_ARGS $DIAG_ARGS"
 
 echo ""
 echo "===== Step 3: Xcode Archive ====="

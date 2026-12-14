@@ -1905,7 +1905,7 @@ class SZh extends S {
   String get s656 => '暂无安全围栏';
 
   @override
-  String get s657 => '设置家的位置或常去地点作为安全区域\n离开时你可以选择通知守护者';
+  String get s657 => '设置家的位置或常去地点作为安全区域\n离开后守护人可查看你的今日轨迹';
 
   @override
   String get s658 => '添加第一个围栏';
@@ -3984,7 +3984,7 @@ class SZh extends S {
   String get z0540 => '离开安全区';
 
   @override
-  String get z0608 => '离开安全区域时，你可以选择通知守护者';
+  String get z0608 => '离开安全区域后，守护人可查看你的今日轨迹';
 
   @override
   String get z0528 => '离开安全区时自动确认，无需固定时间';
@@ -7106,6 +7106,24 @@ class SZh extends S {
 
   @override
   String get z1007 => '在呢+ · 智能版会员';
+
+  @override
+  String get z1008 => '搜索地点添加';
+
+  @override
+  String get z1009 => '输入地点名称，如：家、公司、中央公园';
+
+  @override
+  String get z1010 => '搜索';
+
+  @override
+  String get z1011 => '未找到该地点，换个名称试试';
+
+  @override
+  String get z1012 => '已选位置';
+
+  @override
+  String get z1013 => '开启位置共享后，这里会显示 TA 的活动地图';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -9009,7 +9027,7 @@ class SZhCn extends SZh {
   String get s656 => '暂无安全围栏';
 
   @override
-  String get s657 => '设置家的位置或常去地点作为安全区域\n离开时你可以选择通知守护者';
+  String get s657 => '设置家的位置或常去地点作为安全区域\n离开后守护人可查看你的今日轨迹';
 
   @override
   String get s658 => '添加第一个围栏';
@@ -10470,19 +10488,19 @@ class SZhCn extends SZh {
   String get s1098 => '紧急联系人上限';
 
   @override
-  String get s1099 => '5位';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10位';
+  String get s1100 => '10';
 
   @override
   String get s1101 => '紧急快捷拨打';
 
   @override
-  String get s1102 => '1位';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3位';
+  String get s1103 => '3';
 
   @override
   String get s1104 => '紧急快捷短信';
@@ -11088,7 +11106,7 @@ class SZhCn extends SZh {
   String get z0540 => '离开安全区';
 
   @override
-  String get z0608 => '离开安全区域时，你可以选择通知守护者';
+  String get z0608 => '离开安全区域后，守护人可查看你的今日轨迹';
 
   @override
   String get z0528 => '离开安全区时自动确认，无需固定时间';
@@ -14210,6 +14228,24 @@ class SZhCn extends SZh {
 
   @override
   String get z1007 => '在呢+ · 智能版会员';
+
+  @override
+  String get z1008 => '搜索地点添加';
+
+  @override
+  String get z1009 => '输入地点名称，如：家、公司、中央公园';
+
+  @override
+  String get z1010 => '搜索';
+
+  @override
+  String get z1011 => '未找到该地点，换个名称试试';
+
+  @override
+  String get z1012 => '已选位置';
+
+  @override
+  String get z1013 => '开启位置共享后，这里会显示 TA 的活动地图';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -16113,7 +16149,7 @@ class SZhHk extends SZh {
   String get s656 => '暫無安全圍欄';
 
   @override
-  String get s657 => '設置家的位置或常去地點作為安全區域\n離開時你可以選擇通知守護者';
+  String get s657 => '設置家的位置或常去地點作為安全區域\n離開後守護人可查看你的今日軌跡';
 
   @override
   String get s658 => '添加第一個圍欄';
@@ -17574,19 +17610,19 @@ class SZhHk extends SZh {
   String get s1098 => '緊急聯繫人上限';
 
   @override
-  String get s1099 => '5位';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10位';
+  String get s1100 => '10';
 
   @override
   String get s1101 => '緊急快捷撥打';
 
   @override
-  String get s1102 => '1位';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3位';
+  String get s1103 => '3';
 
   @override
   String get s1104 => '緊急快捷短信';
@@ -18192,7 +18228,7 @@ class SZhHk extends SZh {
   String get z0540 => '離開安全區';
 
   @override
-  String get z0608 => '離開安全區域時，你可以選擇通知守護者';
+  String get z0608 => '離開安全區域後，守護人可查看你的今日軌跡';
 
   @override
   String get z0528 => '離開安全區時自動確認，無需固定時間';
@@ -21314,6 +21350,24 @@ class SZhHk extends SZh {
 
   @override
   String get z1007 => '在呢+ · 智能版會員';
+
+  @override
+  String get z1008 => '搜尋地點新增';
+
+  @override
+  String get z1009 => '輸入地點名稱，如：家、公司、中央公園';
+
+  @override
+  String get z1010 => '搜尋';
+
+  @override
+  String get z1011 => '找不到該地點，換個名稱試試';
+
+  @override
+  String get z1012 => '已選位置';
+
+  @override
+  String get z1013 => '開啟位置共享後，這裡會顯示 TA 的活動地圖';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -23217,7 +23271,7 @@ class SZhTw extends SZh {
   String get s656 => '暫無安全圍欄';
 
   @override
-  String get s657 => '設定家的位置或常去地點作為安全區域\n離開時你可以選擇通知守護者';
+  String get s657 => '設定家的位置或常去地點作為安全區域\n離開後守護人可查看你的今日軌跡';
 
   @override
   String get s658 => '新增第一個圍欄';
@@ -24678,19 +24732,19 @@ class SZhTw extends SZh {
   String get s1098 => '緊急聯絡人上限';
 
   @override
-  String get s1099 => '5位';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10位';
+  String get s1100 => '10';
 
   @override
   String get s1101 => '緊急快捷撥打';
 
   @override
-  String get s1102 => '1位';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3位';
+  String get s1103 => '3';
 
   @override
   String get s1104 => '緊急快捷簡訊';
@@ -25296,7 +25350,7 @@ class SZhTw extends SZh {
   String get z0540 => '離開安全區';
 
   @override
-  String get z0608 => '離開安全區域時，你可以選擇通知守護者';
+  String get z0608 => '離開安全區域後，守護人可查看你的今日軌跡';
 
   @override
   String get z0528 => '離開安全區時自動確認，無需固定時間';
@@ -28418,4 +28472,22 @@ class SZhTw extends SZh {
 
   @override
   String get z1007 => '在呢+ · 智能版會員';
+
+  @override
+  String get z1008 => '搜尋地點新增';
+
+  @override
+  String get z1009 => '輸入地點名稱，如：家、公司、中央公園';
+
+  @override
+  String get z1010 => '搜尋';
+
+  @override
+  String get z1011 => '找不到該地點，換個名稱試試';
+
+  @override
+  String get z1012 => '已選位置';
+
+  @override
+  String get z1013 => '開啟位置共享後，這裡會顯示 TA 的活動地圖';
 }

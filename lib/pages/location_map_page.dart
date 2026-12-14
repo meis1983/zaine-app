@@ -21,7 +21,12 @@ import '../l10n/i18n.dart';
 
 class LocationMapPage extends StatefulWidget {
   final DateTime? day;
-  const LocationMapPage({super.key, this.day});
+  /// 【v1.99.2 P0】守护人模式：传入被守护人 user_id 时，改查该用户的位置轨迹（后端校验关系）。
+  /// 不传则维持原行为——查当前登录用户自己的轨迹（安全中心入口）。
+  final int? targetUserId;
+  /// 被守护人显示名（守护人模式下显示在标题，便于区分"我在看谁"）
+  final String? targetName;
+  const LocationMapPage({super.key, this.day, this.targetUserId, this.targetName});
 
   @override
   State<LocationMapPage> createState() => _LocationMapPageState();
@@ -56,9 +61,22 @@ class _LocationMapPageState extends State<LocationMapPage>
   Future<void> _load() async {
     setState(() => _loading = true);
     await _safety.initialize();
-    await _geo?.init();
-    final records = await _safety.getLocationTrackForDay(_selectedDay);
-    final fences = await _geo?.getAllFences() ?? [];
+
+    List<LocationRecord> records;
+    if (widget.targetUserId != null) {
+      // 守护人模式：查被守护人轨迹（后端按紧急联系人关系校验权限）
+      await _geo?.init();
+      final guardianRecords =
+          await _safety.getGuardianLocationTrackForDay(widget.targetUserId!, day: _selectedDay);
+      records = guardianRecords ?? <LocationRecord>[];
+    } else {
+      // 原行为：查当前用户自己的轨迹（本地 + 后端合并）
+      await _geo?.init();
+      records = await _safety.getLocationTrackForDay(_selectedDay);
+    }
+
+    // 围栏仅在本人的地图上展示（守护人模式不加载本人的围栏，避免误导）
+    final fences = widget.targetUserId == null ? (await _geo?.getAllFences() ?? []) : <SafeZone>[];
     _computeStats(records, fences);
     if (mounted) {
       setState(() {
@@ -143,7 +161,11 @@ class _LocationMapPageState extends State<LocationMapPage>
     return Scaffold(
       backgroundColor: ZaiNeColors.scaffoldBg(),
       appBar: AppBar(
-        title:  Text(tr.s907),
+        title: Text(
+          widget.targetUserId != null && widget.targetName != null
+              ? '${widget.targetName} · ${tr.s907}'
+              : tr.s907,
+        ),
         backgroundColor: ZaiNeColors.cardBg(),
         foregroundColor: ZaiNeColors.textPrimary(),
         elevation: 0,
@@ -158,7 +180,11 @@ class _LocationMapPageState extends State<LocationMapPage>
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => LocationHistoryPage(day: _selectedDay),
+                builder: (context) => LocationHistoryPage(
+                  day: _selectedDay,
+                  targetUserId: widget.targetUserId,
+                  targetName: widget.targetName,
+                ),
               ),
             ),
             tooltip: tr.s908,
@@ -207,7 +233,10 @@ class _LocationMapPageState extends State<LocationMapPage>
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _records.isEmpty
-                    ? _buildEmptyMap()
+                    ? _buildEmptyMap(
+                        isGuardianMode: widget.targetUserId != null,
+                        targetName: widget.targetName,
+                      )
                     : LayoutBuilder(
                         builder: (context, constraints) {
                           return CustomPaint(
@@ -233,17 +262,23 @@ class _LocationMapPageState extends State<LocationMapPage>
     );
   }
 
-  Widget _buildEmptyMap() {
+  Widget _buildEmptyMap({required bool isGuardianMode, String? targetName}) {
+    // 【v1.99.2 P0】守护人模式：空状态文案用第三人称（TA），避免"你的"人称错乱
+    final title = isGuardianMode
+        ? (targetName != null ? '$targetName · ${tr.s909}' : tr.s909)
+        : tr.s909;
+    final subtitle = isGuardianMode ? tr.z1013 : tr.s910;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.map_outlined, size: 64, color: ZaiNeColors.textHint()),
           const SizedBox(height: 12),
-          Text(tr.s909,
+          Text(title,
               style: TextStyle(fontSize: ZaiNeFontSize.body, color: ZaiNeColors.textSecondary())),
           const SizedBox(height: 6),
-          Text(tr.s910,
+          Text(subtitle,
+              textAlign: TextAlign.center,
               style: TextStyle(fontSize: ZaiNeFontSize.caption, color: ZaiNeColors.textHint())),
         ],
       ),

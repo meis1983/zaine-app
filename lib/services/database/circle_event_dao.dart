@@ -4,6 +4,7 @@
 //       安全引擎触发写库的事件。签到类事件由 checkin_dao / 守护者缓存实时派生，不在此表。
 // 建表策略：惰性 CREATE TABLE IF NOT EXISTS，不 bump 数据库版本，兼容已发布版本升级。
 
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'database_service.dart';
 import '../../l10n/i18n.dart';
@@ -52,6 +53,53 @@ class CircleEvent {
         'ts': ts,
         'extra': extra,
       };
+
+  /// v1.99.1+286 跨语言重翻：写入时 extra 存 i18n 元数据（titleKey/detailKey/detailArg），
+  /// 展示时按当前语言重新翻译，避免切语言后仍显示写入时的语言快照。
+  /// 旧数据（extra 无 i18n 标记）返回原 summary/detail 兜底。
+  ({String title, String subtitle}) localized() {
+    if (extra.isEmpty) return _localizedByType();
+    Map<String, dynamic>? meta;
+    try {
+      meta = jsonDecode(extra) as Map<String, dynamic>?;
+    } catch (_) {}
+    if (meta == null || meta['i18n'] != true) {
+      return _localizedByType();
+    }
+    final titleKey = meta['titleKey'] as String?;
+    final detailKey = meta['detailKey'] as String?;
+    final detailArg = meta['detailArg'];
+    // 按 key 映射到当前语言的 getter
+    String reTitle = summary;
+    if (titleKey == 's495') {
+      reTitle = tr.s495;
+    } else if (titleKey == 'z0014') {
+      reTitle = tr.z0014;
+    }
+    String reDetail = detail;
+    if (detailKey == 's577') {
+      reDetail = tr.s577(detailArg);
+    }
+    return (title: reTitle, subtitle: reDetail);
+  }
+
+  /// v1.99.1+287 旧数据兜底：286 之前写入的事件没有 i18n 元数据，
+  /// 切到中文后仍显示写入时语言（西/德）的快照。按 type 用当前语言重翻，
+  /// 只处理本表已知的系统事件类型，不迁移 DB、不改表结构。
+  ({String title, String subtitle}) _localizedByType() {
+    switch (type) {
+      case CircleEventType.peace:
+        final count = int.tryParse(RegExp(r'\d+').firstMatch(detail)?.group(0) ?? '');
+        return (
+          title: tr.s495,
+          subtitle: count != null && count > 0 ? tr.s577(count) : detail,
+        );
+      case CircleEventType.vitalAnomaly:
+        return (title: tr.z0014, subtitle: detail);
+      default:
+        return (title: summary, subtitle: detail);
+    }
+  }
 }
 
 /// 守护圈事件 DAO（本地 SQLite）

@@ -1174,7 +1174,7 @@ class SJa extends S {
   String get s369 => '有効化待ち';
 
   @override
-  String get s370 => '今日はチェックインしていません';
+  String get s370 => '本日未チェックイン';
 
   @override
   String get s371 => '再度招待';
@@ -1912,7 +1912,7 @@ class SJa extends S {
   String get s656 => '安全ジオフェンスはまだありません';
 
   @override
-  String get s657 => '家やよく行く場所を安全エリアとして設定\n離れた時に見守り人への通知を選べます';
+  String get s657 => '家やよく行く場所を安全エリアとして設定\n離れた後、見守り人があなたの今日の軌跡を確認できます';
 
   @override
   String get s658 => '最初のジオフェンスを追加';
@@ -2706,7 +2706,7 @@ class SJa extends S {
 
   @override
   String s887(Object num) {
-    return 'すぐに私に連絡するか、$num に電話してください！';
+    return 'すぐに私に連絡するか、$num番に電話してください！';
   }
 
   @override
@@ -3376,19 +3376,19 @@ class SJa extends S {
   String get s1098 => '緊急連絡先上限';
 
   @override
-  String get s1099 => '5名';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10名';
+  String get s1100 => '10';
 
   @override
   String get s1101 => '緊急クイック通話';
 
   @override
-  String get s1102 => '1名';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3名';
+  String get s1103 => '3';
 
   @override
   String get s1104 => '緊急クイックSMS';
@@ -3482,7 +3482,7 @@ class SJa extends S {
   String get s1132 => 'いつでもキャンセル可能';
 
   @override
-  String get s1133 => 'プライバシー安全';
+  String get s1133 => 'プライバシー保護';
 
   @override
   String get s1134 => '購入を復元';
@@ -3995,7 +3995,7 @@ class SJa extends S {
   String get z0540 => '安全エリアを離脱';
 
   @override
-  String get z0608 => '安全エリアを離れた時に、見守り人への通知を選べます';
+  String get z0608 => '安全エリアを離れた後、見守り人があなたの今日の軌跡を確認できます';
 
   @override
   String get z0528 => '安全エリア離脱時に自動確認、固定時刻は不要';
@@ -4358,7 +4358,7 @@ class SJa extends S {
   String get z0721 => '未設定';
 
   @override
-  String get z0735 => '以下の行動を実行中：';
+  String get z0735 => '以下の対応を実行中：';
 
   @override
   String get z0720 => '救助依頼者';
@@ -4395,7 +4395,7 @@ class SJa extends S {
 
   @override
   String z0731(Object num) {
-    return 'すぐに私に連絡するか、$num に電話してください！\nZaine - ひとり暮らし見守りアプリ';
+    return 'すぐに私に連絡するか、$num番に電話してください！\nZaine - ひとり暮らし見守りアプリ';
   }
 
   @override
@@ -4417,12 +4417,12 @@ class SJa extends S {
 
   @override
   String z0710(Object? p1, Object? p2, Object? p3) {
-    return '📨 第 $p1/$p2 名にSOS SMSを送信：$p3';
+    return '📨 $p1/$p2 名にSOS SMSを送信：$p3';
   }
 
   @override
   String z0744(Object num) {
-    return '🚑 $num に救急電話';
+    return '🚑 $num番に救急電話';
   }
 
   @override
@@ -6840,7 +6840,7 @@ class SJa extends S {
   String get z1000 => '展開';
 
   @override
-  String get z1001 => '収束';
+  String get z1001 => '閉じる';
 
   @override
   String get homeArrivalTitle => '帰宅リマインダー';
@@ -7127,4 +7127,22 @@ class SJa extends S {
 
   @override
   String get z1007 => 'Zaine Smart · 年間メンバー';
+
+  @override
+  String get z1008 => '場所を検索して追加';
+
+  @override
+  String get z1009 => '場所名を入力（例：家、会社、中央公園）';
+
+  @override
+  String get z1010 => '検索';
+
+  @override
+  String get z1011 => '見つかりませんでした。別の名前でお試しください';
+
+  @override
+  String get z1012 => '選択した場所';
+
+  @override
+  String get z1013 => '位置共有をオンにすると、相手の活動マップがここに表示されます';
 }

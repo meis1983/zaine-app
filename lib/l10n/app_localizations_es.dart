@@ -1580,17 +1580,17 @@ class SEs extends S {
 
   @override
   String s552(Object? p1) {
-    return '$p1 guardianes';
+    return '$p1 guardián(es)';
   }
 
   @override
   String s553(Object? p1) {
-    return 'Cuidando a $p1 amigos';
+    return 'Cuidas a $p1';
   }
 
   @override
   String s554(Object? p1) {
-    return '$p1 guardianes mutuos';
+    return 'Mutuos: $p1';
   }
 
   @override
@@ -1983,7 +1983,7 @@ class SEs extends S {
 
   @override
   String get s657 =>
-      'Configura tu casa o tus lugares frecuentes como zonas seguras\nPuedes elegir avisar a tu guardián al salir';
+      'Configura tu casa o tus lugares frecuentes como zonas seguras\nTus guardianes pueden ver tu recorrido de hoy después de que salgas';
 
   @override
   String get s658 => 'Añade tu primera zona segura';
@@ -2292,7 +2292,7 @@ class SEs extends S {
 
   @override
   String s746(Object? _totalRegistered) {
-    return '$_totalRegistered personas a tu cuidado — invita a más para conseguir tarjetas';
+    return '$_totalRegistered a tu cuidado — invita para más tarjetas';
   }
 
   @override
@@ -2384,7 +2384,7 @@ class SEs extends S {
 
   @override
   String s769(Object? _invitedCount) {
-    return 'Invitaste a $_invitedCount personas a unirse';
+    return 'Invitaste a $_invitedCount';
   }
 
   @override
@@ -2393,7 +2393,7 @@ class SEs extends S {
   }
 
   @override
-  String get s771 => 'Apodo del destinatario (opcional), p. ej. «Mamá»';
+  String get s771 => 'Apodo (opcional), p. ej. «Mamá»';
 
   @override
   String get s772 => 'Elegir un mensaje';
@@ -2521,7 +2521,7 @@ class SEs extends S {
   String get s808 => 'Datos anómalos';
 
   @override
-  String get s809 => 'Sueño de anoche';
+  String get s809 => 'Sueño';
 
   @override
   String s810(Object? hours, Object? minutes) {
@@ -3876,7 +3876,7 @@ class SEs extends S {
   String get s1210 => 'Elegir del álbum';
 
   @override
-  String get s1212 => 'Mostrar a familiares y amigos';
+  String get s1212 => 'Mostrar a otros';
 
   @override
   String get s1191 =>
@@ -3929,7 +3929,7 @@ class SEs extends S {
   String get z0594 => 'Detección precisa de Apple Watch';
 
   @override
-  String get z0582 => 'Detección de caídas de Apple Watch';
+  String get z0582 => 'Caídas Apple Watch';
 
   @override
   String get z0601 => 'Detección de caídas de Apple Watch (precisa)';
@@ -4015,7 +4015,7 @@ class SEs extends S {
   String get z0556 => 'Activar';
 
   @override
-  String get z0593 => 'Activar detección por teléfono';
+  String get z0593 => 'Activar detección';
 
   @override
   String get z0566 => 'Iniciar seguimiento';
@@ -4027,7 +4027,7 @@ class SEs extends S {
   String get z0596 => 'Detección por teléfono · simplificada';
 
   @override
-  String get z0026 => 'Detección de caídas por teléfono (simplificada)';
+  String get z0026 => 'Caídas por teléfono';
 
   @override
   String get z0541 => 'Pulso del reloj';
@@ -4155,7 +4155,7 @@ class SEs extends S {
 
   @override
   String get z0608 =>
-      'Al salir de la zona segura, puedes elegir avisar a tus guardianes';
+      'Después de salir de la zona segura, tus guardianes pueden ver tu recorrido de hoy';
 
   @override
   String get z0528 =>
@@ -4477,7 +4477,7 @@ class SEs extends S {
   }
 
   @override
-  String get z0727 => '━━━━━━━━ Ubicación de quien ayuda ━━━━━━━━';
+  String get z0727 => '━━━━━━━━ Ubicación de quien pide ayuda ━━━━━━━━';
 
   @override
   String z0709(Object? p1) {
@@ -4539,10 +4539,10 @@ class SEs extends S {
   String get z0720 => 'Persona que pide ayuda';
 
   @override
-  String get z0718 => 'Vista previa del SOS (toca para expandir)';
+  String get z0718 => 'Vista previa (expandir)';
 
   @override
-  String get z0717 => 'Mensaje SOS (toca para contraer)';
+  String get z0717 => 'Mensaje (contraer)';
 
   @override
   String get z0724 => 'Historial médico';
@@ -5125,7 +5125,7 @@ class SEs extends S {
   String get z0016 => 'Estado de buenos días';
 
   @override
-  String get z0017 => 'Situación estable hoy';
+  String get z0017 => 'Situación estable';
 
   @override
   String get z0018 => 'Todo bien hoy';
@@ -6944,10 +6944,10 @@ class SEs extends S {
   String get z0751 => 'Como si te encontrara en persona';
 
   @override
-  String get z0752 => 'Escanea para recoger tu guardián';
+  String get z0752 => 'Escanea para vincular tu guardián';
 
   @override
-  String get z0753 => 'Zaine · Recibió un mensaje de cuidado cálido';
+  String get z0753 => 'Zaine · Recibiste un mensaje de cuidado cálido';
 
   @override
   String get z0754 =>
@@ -7425,4 +7425,23 @@ class SEs extends S {
 
   @override
   String get z1007 => 'Zaine Smart · Miembro anual';
+
+  @override
+  String get z1008 => 'Buscar un lugar';
+
+  @override
+  String get z1009 => 'Escribe un lugar, p. ej. Casa, Oficina, Parque Central';
+
+  @override
+  String get z1010 => 'Buscar';
+
+  @override
+  String get z1011 => 'No se encontró el lugar. Prueba con otro nombre.';
+
+  @override
+  String get z1012 => 'Lugar seleccionado';
+
+  @override
+  String get z1013 =>
+      'Cuando actives el uso compartido de ubicación, su mapa de actividad aparecerá aquí';
 }

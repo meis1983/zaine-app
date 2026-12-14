@@ -740,7 +740,7 @@
   "s405": "💌 Envoyer une carte de protection",
   "s406": "Invitez ceux qui comptent pour vous afin qu'ils soient protégés eux aussi",
   "s408": "Protection continue",
-  "s409": "Check-in effectué",
+  "s409": "Effectué",
   "s410": "Pas de check-in",
   "s411": "Statut du jour",
   "s413": "Total des check-ins",
@@ -766,8 +766,8 @@
   "s436": "Synchronisez la fréquence cardiaque, la saturation en oxygène et le sommeil de l'Apple Watch",
   "s438": "Protection prête · Collecte des données",
   "s439": "Surveillance des signes vitaux activée, synchronisation des données Apple Watch en cours",
-  "s440": "Fréquence cardiaque",
-  "s441": "Oxygène sanguin",
+  "s440": "Fréq. cardiaque",
+  "s441": "SpO₂",
   "s442": "Sommeil",
   "s443": "Appuyez pour voir tous les signes vitaux",
   "s444": "Protection automatique active · Appuyez pour voir tous les signes vitaux",
@@ -929,7 +929,7 @@
       }
     }
   },
-  "s552": "{p1} gardiens",
+  "s552": "{p1} gardien(s)",
   "@s552": {
     "placeholders": {
       "p1": {
@@ -937,7 +937,7 @@
       }
     }
   },
-  "s553": "Vous protégez {p1} amis",
+  "s553": "Protégés : {p1}",
   "@s553": {
     "placeholders": {
       "p1": {
@@ -945,7 +945,7 @@
       }
     }
   },
-  "s554": "Protection mutuelle avec {p1} personnes",
+  "s554": "Mutuelle : {p1}",
   "@s554": {
     "placeholders": {
       "p1": {
@@ -1274,7 +1274,7 @@
   "s622": "Historique des chutes",
   "s623": "À propos de la fonction",
   "s624": "Détection de précision activée",
-  "s625": "Appairé · Surveillance en arrière-plan",
+  "s625": "Appairé · Actif",
   "s626": "Non appairé",
   "s627": "Téléphone",
   "s628": "Détection auxiliaire prête",
@@ -1320,7 +1320,7 @@
   "s654": "Tout effacer",
   "s655": "Ajouter une zone",
   "s656": "Aucune zone sécurisée pour le moment",
-  "s657": "Définissez votre domicile ou vos lieux habituels comme zones sécurisées\nVous pourrez choisir de prévenir votre gardien lorsque vous les quittez",
+  "s657": "Définissez votre domicile ou vos lieux habituels comme zones sécurisées\nVos proches peuvent consulter votre parcours du jour après votre départ",
   "s658": "Ajouter votre première zone",
   "s659": "{p1} · Rayon de {p2} m",
   "@s659": {
@@ -2738,7 +2738,7 @@
   "@z0556": {
     "description": "auto i18n extracted"
   },
-  "z0593": "Activer la détection par téléphone",
+  "z0593": "Activer la détection",
   "@z0593": {
     "description": "auto i18n extracted"
   },
@@ -2754,7 +2754,7 @@
   "@z0596": {
     "description": "auto i18n extracted"
   },
-  "z0026": "Détection de chute par téléphone (simplifiée)",
+  "z0026": "Chute par téléphone",
   "@z0026": {
     "description": "auto i18n extracted"
   },
@@ -2923,7 +2923,7 @@
   "@z0547": {
     "description": "auto i18n extracted"
   },
-  "z0577": "Économie d'énergie",
+  "z0577": "Éco",
   "@z0577": {
     "description": "auto i18n extracted"
   },
@@ -2935,7 +2935,7 @@
   "@z0540": {
     "description": "auto i18n extracted"
   },
-  "z0608": "Lorsque vous quittez la zone sécurisée, vous pouvez choisir de prévenir vos gardiens",
+  "z0608": "Après avoir quitté la zone sécurisée, vos proches peuvent consulter votre parcours du jour",
   "@z0608": {
     "description": "auto i18n extracted"
   },
@@ -3504,11 +3504,11 @@
   "@z0720": {
     "description": "auto i18n extracted"
   },
-  "z0718": "Aperçu du message de détresse (touchez pour développer)",
+  "z0718": "Aperçu du message (déplier)",
   "@z0718": {
     "description": "auto i18n extracted"
   },
-  "z0717": "Message de détresse (touchez pour réduire)",
+  "z0717": "Message (replier)",
   "@z0717": {
     "description": "auto i18n extracted"
   },
@@ -4405,7 +4405,7 @@
   "@z0016": {
     "description": "auto i18n extracted"
   },
-  "z0017": "État stable aujourd'hui",
+  "z0017": "État stable",
   "@z0017": {
     "description": "auto i18n extracted"
   },
@@ -7378,5 +7378,11 @@
   "z1004": "Enregistrer la carte",
   "z1005": "Carte enregistrée dans Photos",
   "z1006": "Zaine Smart · Membre mensuel",
-  "z1007": "Zaine Smart · Membre annuel"
+  "z1007": "Zaine Smart · Membre annuel",
+  "z1008": "Rechercher un lieu",
+  "z1009": "Saisissez un lieu, ex. : Domicile, Bureau, Central Park",
+  "z1010": "Rechercher",
+  "z1011": "Aucun lieu trouvé. Essayez un autre nom.",
+  "z1012": "Lieu sélectionné",
+  "z1013": "Une fois le partage de position activé, leur carte d'activité s'affiche ici"
 }

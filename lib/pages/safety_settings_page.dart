@@ -164,26 +164,6 @@ class _SafetySettingsPageState extends State<SafetySettingsPage> {
     }
   }
 
-  Future<void> _performCheckIn() async {
-    await _safetyService.performCheckIn();
-    await _loadData();
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-         SnackBar(
-          content: Row(
-            children: [
-              Icon(Icons.check_circle, color: Colors.white),
-              SizedBox(width: ZaiNeSpacing.sm),
-              Text(tr.s1020),
-            ],
-          ),
-          backgroundColor: Colors.green,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
-  }
-
   /// 切换手机端跌倒检测
   void _togglePhoneDetection() {
     setState(() {
@@ -258,7 +238,6 @@ class _SafetySettingsPageState extends State<SafetySettingsPage> {
                           await _safetyService.saveReminderConfig(config);
                           await _loadData();
                         },
-                        onPerformCheckIn: _performCheckIn,
                       ),
                       const SizedBox(height: ZaiNeSpacing.lg),
                     ],

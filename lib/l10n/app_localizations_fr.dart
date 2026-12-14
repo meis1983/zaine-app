@@ -1309,7 +1309,7 @@ class SFr extends S {
   String get s408 => 'Protection continue';
 
   @override
-  String get s409 => 'Check-in effectué';
+  String get s409 => 'Effectué';
 
   @override
   String get s410 => 'Pas de check-in';
@@ -1393,10 +1393,10 @@ class SFr extends S {
       'Surveillance des signes vitaux activée, synchronisation des données Apple Watch en cours';
 
   @override
-  String get s440 => 'Fréquence cardiaque';
+  String get s440 => 'Fréq. cardiaque';
 
   @override
-  String get s441 => 'Oxygène sanguin';
+  String get s441 => 'SpO₂';
 
   @override
   String get s442 => 'Sommeil';
@@ -1599,17 +1599,17 @@ class SFr extends S {
 
   @override
   String s552(Object? p1) {
-    return '$p1 gardiens';
+    return '$p1 gardien(s)';
   }
 
   @override
   String s553(Object? p1) {
-    return 'Vous protégez $p1 amis';
+    return 'Protégés : $p1';
   }
 
   @override
   String s554(Object? p1) {
-    return 'Protection mutuelle avec $p1 personnes';
+    return 'Mutuelle : $p1';
   }
 
   @override
@@ -1894,7 +1894,7 @@ class SFr extends S {
   String get s624 => 'Détection de précision activée';
 
   @override
-  String get s625 => 'Appairé · Surveillance en arrière-plan';
+  String get s625 => 'Appairé · Actif';
 
   @override
   String get s626 => 'Non appairé';
@@ -2002,7 +2002,7 @@ class SFr extends S {
 
   @override
   String get s657 =>
-      'Définissez votre domicile ou vos lieux habituels comme zones sécurisées\nVous pourrez choisir de prévenir votre gardien lorsque vous les quittez';
+      'Définissez votre domicile ou vos lieux habituels comme zones sécurisées\nVos proches peuvent consulter votre parcours du jour après votre départ';
 
   @override
   String get s658 => 'Ajouter votre première zone';
@@ -4062,7 +4062,7 @@ class SFr extends S {
   String get z0556 => 'Activer';
 
   @override
-  String get z0593 => 'Activer la détection par téléphone';
+  String get z0593 => 'Activer la détection';
 
   @override
   String get z0566 => 'Démarrer le suivi';
@@ -4074,7 +4074,7 @@ class SFr extends S {
   String get z0596 => 'Détection par téléphone · Version simplifiée';
 
   @override
-  String get z0026 => 'Détection de chute par téléphone (simplifiée)';
+  String get z0026 => 'Chute par téléphone';
 
   @override
   String get z0541 => 'Battement de la montre';
@@ -4195,7 +4195,7 @@ class SFr extends S {
   String get z0547 => 'Ajouter une heure';
 
   @override
-  String get z0577 => 'Économie d\'énergie';
+  String get z0577 => 'Éco';
 
   @override
   String get z0569 => 'Suivi économe · 🔋économise la batterie';
@@ -4205,7 +4205,7 @@ class SFr extends S {
 
   @override
   String get z0608 =>
-      'Lorsque vous quittez la zone sécurisée, vous pouvez choisir de prévenir vos gardiens';
+      'Après avoir quitté la zone sécurisée, vos proches peuvent consulter votre parcours du jour';
 
   @override
   String get z0528 =>
@@ -4588,10 +4588,10 @@ class SFr extends S {
   String get z0720 => 'Personne en détresse';
 
   @override
-  String get z0718 => 'Aperçu du message de détresse (touchez pour développer)';
+  String get z0718 => 'Aperçu du message (déplier)';
 
   @override
-  String get z0717 => 'Message de détresse (touchez pour réduire)';
+  String get z0717 => 'Message (replier)';
 
   @override
   String get z0724 => 'Antécédents médicaux';
@@ -5183,7 +5183,7 @@ class SFr extends S {
   String get z0016 => 'Bonne forme ce matin';
 
   @override
-  String get z0017 => 'État stable aujourd\'hui';
+  String get z0017 => 'État stable';
 
   @override
   String get z0018 => 'Tout va bien aujourd\'hui';
@@ -7529,4 +7529,23 @@ class SFr extends S {
 
   @override
   String get z1007 => 'Zaine Smart · Membre annuel';
+
+  @override
+  String get z1008 => 'Rechercher un lieu';
+
+  @override
+  String get z1009 => 'Saisissez un lieu, ex. : Domicile, Bureau, Central Park';
+
+  @override
+  String get z1010 => 'Rechercher';
+
+  @override
+  String get z1011 => 'Aucun lieu trouvé. Essayez un autre nom.';
+
+  @override
+  String get z1012 => 'Lieu sélectionné';
+
+  @override
+  String get z1013 =>
+      'Une fois le partage de position activé, leur carte d\'activité s\'affiche ici';
 }

@@ -1295,7 +1295,7 @@ class SKo extends S {
   String get s426 => '당신  오늘 체크인';
 
   @override
-  String get s427 => '오늘의 보고를 완료했으며 모든 것이 좋습니다';
+  String get s427 => '오늘 체크인을 완료했어요. 모두 무사해요';
 
   @override
   String get s429 => '보호자가 안부를 전했습니다';
@@ -1913,7 +1913,8 @@ class SKo extends S {
   String get s656 => '안전 펜스가 없습니다';
 
   @override
-  String get s657 => '집 위치나 자주 가는 장소를 안전 구역으로 설정하세요\n떠날 때 보호자에게 알릴지 선택할 수 있습니다';
+  String get s657 =>
+      '집 위치나 자주 가는 장소를 안전 구역으로 설정하세요\n떠난 후 보호자가 오늘의 이동 경로를 확인할 수 있습니다';
 
   @override
   String get s658 => '첫 펜스 추가';
@@ -3377,19 +3378,19 @@ class SKo extends S {
   String get s1098 => '긴급 연락처 상한';
 
   @override
-  String get s1099 => '5명';
+  String get s1099 => '5';
 
   @override
-  String get s1100 => '10명';
+  String get s1100 => '10';
 
   @override
   String get s1101 => '긴급 빠른 전화';
 
   @override
-  String get s1102 => '1명';
+  String get s1102 => '1';
 
   @override
-  String get s1103 => '3명';
+  String get s1103 => '3';
 
   @override
   String get s1104 => '긴급 빠른 문자';
@@ -3997,7 +3998,7 @@ class SKo extends S {
   String get z0540 => '안전 구역 이탈';
 
   @override
-  String get z0608 => '안전 구역을 떠날 때 보호자에게 알릴지 선택할 수 있습니다';
+  String get z0608 => '안전 구역을 떠난 후 보호자가 오늘의 이동 경로를 확인할 수 있습니다';
 
   @override
   String get z0528 => '안전 구역 이탈 시 자동 확인, 고정 시간 불필요';
@@ -6851,7 +6852,7 @@ class SKo extends S {
   String get homeArrivalTitle => '귀가 알림';
 
   @override
-  String get homeArrivalDesc => '집에 도착하자마자, 당신을 걱정하는 사람들에게 안심을';
+  String get homeArrivalDesc => '집에 도착하자마자, 당신을 걱정하는 사람들을 안심시키세요';
 
   @override
   String get homeArrivalEnable => '귀가 알림 켜기';
@@ -7135,4 +7136,22 @@ class SKo extends S {
 
   @override
   String get z1007 => 'Zaine Smart · 연간 멤버';
+
+  @override
+  String get z1008 => '장소 검색하여 추가';
+
+  @override
+  String get z1009 => '장소 이름 입력 (예: 집, 회사, 센트럴 파크)';
+
+  @override
+  String get z1010 => '검색';
+
+  @override
+  String get z1011 => '장소를 찾지 못했습니다. 다른 이름으로 다시 시도하세요';
+
+  @override
+  String get z1012 => '선택한 장소';
+
+  @override
+  String get z1013 => '위치 공유를 켜면 상대의 활동 지도가 여기에 표시됩니다';
 }

@@ -929,7 +929,7 @@
       }
     }
   },
-  "s552": "{p1} guardianes",
+  "s552": "{p1} guardián(es)",
   "@s552": {
     "placeholders": {
       "p1": {
@@ -937,7 +937,7 @@
       }
     }
   },
-  "s553": "Cuidando a {p1} amigos",
+  "s553": "Cuidas a {p1}",
   "@s553": {
     "placeholders": {
       "p1": {
@@ -945,7 +945,7 @@
       }
     }
   },
-  "s554": "{p1} guardianes mutuos",
+  "s554": "Mutuos: {p1}",
   "@s554": {
     "placeholders": {
       "p1": {
@@ -1320,7 +1320,7 @@
   "s654": "Borrar todo",
   "s655": "Añadir zona segura",
   "s656": "Aún no hay zonas seguras",
-  "s657": "Configura tu casa o tus lugares frecuentes como zonas seguras\nPuedes elegir avisar a tu guardián al salir",
+  "s657": "Configura tu casa o tus lugares frecuentes como zonas seguras\nTus guardianes pueden ver tu recorrido de hoy después de que salgas",
   "s658": "Añade tu primera zona segura",
   "s659": "{p1} · radio de {p2} m",
   "@s659": {
@@ -1513,7 +1513,7 @@
   "s743": "• Saltarte un día no reinicia tus días acumulados",
   "s744": "• Niveles de desbloqueo: 3/7/14/30 días",
   "s745": "💡 Regístrate sin presión: ¡está bien saltarse días!",
-  "s746": "{_totalRegistered} personas a tu cuidado — invita a más para conseguir tarjetas",
+  "s746": "{_totalRegistered} a tu cuidado — invita para más tarjetas",
   "@s746": {
     "placeholders": {
       "_totalRegistered": {
@@ -1625,7 +1625,7 @@
       }
     }
   },
-  "s769": "Invitaste a {_invitedCount} personas a unirse",
+  "s769": "Invitaste a {_invitedCount}",
   "@s769": {
     "placeholders": {
       "_invitedCount": {
@@ -1641,7 +1641,7 @@
       }
     }
   },
-  "s771": "Apodo del destinatario (opcional), p. ej. «Mamá»",
+  "s771": "Apodo (opcional), p. ej. «Mamá»",
   "s772": "Elegir un mensaje",
   "s773": "Mensaje personalizado",
   "s774": "Escribe lo que quieras decir...",
@@ -1713,7 +1713,7 @@
   "s806": "Regular · vigilar",
   "s807": "Bajo · riesgo de caída alto",
   "s808": "Datos anómalos",
-  "s809": "Sueño de anoche",
+  "s809": "Sueño",
   "s810": "{hours} h {minutes} min",
   "@s810": {
     "placeholders": {
@@ -2498,7 +2498,7 @@
   "@s1210": {
     "description": "Scan page: pick from album button"
   },
-  "s1212": "Mostrar a familiares y amigos",
+  "s1212": "Mostrar a otros",
   "@s1212": {
     "description": "My page: my guardian code entry subtitle"
   },
@@ -2592,7 +2592,7 @@
   "@z0594": {
     "description": "auto i18n extracted"
   },
-  "z0582": "Detección de caídas de Apple Watch",
+  "z0582": "Caídas Apple Watch",
   "@z0582": {
     "description": "auto i18n extracted"
   },
@@ -2717,7 +2717,7 @@
   "@z0556": {
     "description": "auto i18n extracted"
   },
-  "z0593": "Activar detección por teléfono",
+  "z0593": "Activar detección",
   "@z0593": {
     "description": "auto i18n extracted"
   },
@@ -2733,7 +2733,7 @@
   "@z0596": {
     "description": "auto i18n extracted"
   },
-  "z0026": "Detección de caídas por teléfono (simplificada)",
+  "z0026": "Caídas por teléfono",
   "@z0026": {
     "description": "auto i18n extracted"
   },
@@ -2914,7 +2914,7 @@
   "@z0540": {
     "description": "auto i18n extracted"
   },
-  "z0608": "Al salir de la zona segura, puedes elegir avisar a tus guardianes",
+  "z0608": "Después de salir de la zona segura, tus guardianes pueden ver tu recorrido de hoy",
   "@z0608": {
     "description": "auto i18n extracted"
   },
@@ -3397,7 +3397,7 @@
       }
     }
   },
-  "z0727": "━━━━━━━━ Ubicación de quien ayuda ━━━━━━━━",
+  "z0727": "━━━━━━━━ Ubicación de quien pide ayuda ━━━━━━━━",
   "@z0727": {
     "description": "auto i18n extracted"
   },
@@ -3483,11 +3483,11 @@
   "@z0720": {
     "description": "auto i18n extracted"
   },
-  "z0718": "Vista previa del SOS (toca para expandir)",
+  "z0718": "Vista previa (expandir)",
   "@z0718": {
     "description": "auto i18n extracted"
   },
-  "z0717": "Mensaje SOS (toca para contraer)",
+  "z0717": "Mensaje (contraer)",
   "@z0717": {
     "description": "auto i18n extracted"
   },
@@ -4384,7 +4384,7 @@
   "@z0016": {
     "description": "auto i18n extracted"
   },
-  "z0017": "Situación estable hoy",
+  "z0017": "Situación estable",
   "@z0017": {
     "description": "auto i18n extracted"
   },
@@ -6875,11 +6875,11 @@
   "@z0751": {
     "description": "auto i18n extracted"
   },
-  "z0752": "Escanea para recoger tu guardián",
+  "z0752": "Escanea para vincular tu guardián",
   "@z0752": {
     "description": "auto i18n extracted"
   },
-  "z0753": "Zaine · Recibió un mensaje de cuidado cálido",
+  "z0753": "Zaine · Recibiste un mensaje de cuidado cálido",
   "@z0753": {
     "description": "auto i18n extracted"
   },
@@ -7361,5 +7361,11 @@
   "z1004": "Guardar tarjeta",
   "z1005": "Tarjeta guardada en Fotos",
   "z1006": "Zaine Smart · Miembro mensual",
-  "z1007": "Zaine Smart · Miembro anual"
+  "z1007": "Zaine Smart · Miembro anual",
+  "z1008": "Buscar un lugar",
+  "z1009": "Escribe un lugar, p. ej. Casa, Oficina, Parque Central",
+  "z1010": "Buscar",
+  "z1011": "No se encontró el lugar. Prueba con otro nombre.",
+  "z1012": "Lugar seleccionado",
+  "z1013": "Cuando actives el uso compartido de ubicación, su mapa de actividad aparecerá aquí"
 }

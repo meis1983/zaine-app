@@ -536,9 +536,9 @@ class _CheckinMilestoneDialogState extends State<CheckinMilestoneDialog>
                                         ),
                                       ),
                                       const SizedBox(width: ZaiNeSpacing.sm),
-                                      // 保存徽章
+                                      // 保存徽章：v1.99.1+287 加宽到 3 份，法/德长文案不再出框
                                       Expanded(
-                                        flex: 1,
+                                        flex: 3,
                                         child: GestureDetector(
                                           onTap: () async {
                                             // 【修复 v1.18】黑屏问题：先保存 Navigator 引用，异步操作后检查 mounted
@@ -558,9 +558,16 @@ class _CheckinMilestoneDialogState extends State<CheckinMilestoneDialog>
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Icon(Icons.download_rounded, color: Colors.teal.shade600, size: 17),
+                                                  Icon(Icons.download_rounded, color: Colors.teal.shade600, size: 15),
                                                   const SizedBox(width: ZaiNeSpacing.xs),
-                                                  Text(tr.z0623, style: TextStyle(fontWeight: FontWeight.w600, color: Colors.teal.shade700, fontSize: 14)),
+                                                  Flexible(
+                                                    child: Text(
+                                                      tr.z0623,
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: TextStyle(fontWeight: FontWeight.w600, color: Colors.teal.shade700, fontSize: 13.5),
+                                                    ),
+                                                  ),
                                                 ],
                                               ),
                                             ),

@@ -751,12 +751,12 @@
   "s418": "Notfallkontakt-Verwaltung",
   "s419": "Fügen, bearbeiten und sortieren Sie Ihre Beschützen hinzu (maximal 10)",
   "s420": "Ansehen und Bearbeiten der von Ihnen gesendeten Beschützerkarten",
-  "s422": "Sicherheitsbestätigung",
+  "s422": "Bestätigung",
   "s423": "Mache deinen Beschützern bekannt, dass du in Ordnung bist",
   "s424": "Was ist ein Beschützerkreis?",
   "s425": "Erfahre mehr über die Funktionsweise des Beschützerkreises",
   "s426": "Du hast heute eingegcheckt",
-  "s427": "Du hast den heutigen Eintrag abgeschlossen, alles in Ordnung",
+  "s427": "Check-in abgeschlossen, alles gut",
   "s429": "Deine Beschützen haben sich gemeldet und sind wohlauf",
   "s430": "Gerade eben",
   "s432": "Aktivitäten im Kreis",
@@ -767,21 +767,21 @@
   "s438": "Sitz im Schützengraben · Daten werden gesammelt",
   "s439": "Lebenszeichenschutz aktiviert, Apple Watch-Daten werden synchronisiert",
   "s440": "Herzfrequenz",
-  "s441": "Sauerstoffgehalt",
+  "s441": "SpO₂",
   "s442": "Schlaf",
   "s443": "Tippen Sie an, um alle Vitalzeichen anzusehen",
   "s444": "Automatischer Schutz läuft · Tippen Sie an, um alle Vitalzeichen anzusehen",
   "s445": "Automatischer Schutz deaktiviert · Tippen Sie an, um alle Vitalzeichen anzusehen",
   "s446": "Gerade synchronisiert",
-  "s449": "Im Schutzgraben",
+  "s449": "Im Beschützerkreis",
   "s450": "Sie schützen sie · Senden Sie Sicherheitsbestätigungen und lesen Sie die Antworten Ihrer Gegenüber",
   "s1213": "Die Menschen, die mich beschützen",
-  "s1214": "Sie beschützen dich · Sehen Sie, ob Ihre Gegenüber sicher online sind",
+  "s1214": "Ihre Beschützer schützen Sie · Sehen Sie, ob Ihre Gegenüber sicher online sind",
   "s451": "Noch keine geschützten Personen",
   "s452": "Teilen Sie Ihrem Gegenüber Ihren Beschützercode mit; dieser kann die Beziehung im App erstellen",
-  "s454": "Gegenseitiger Schutzgraben",
+  "s454": "Gegenseitiger Beschützerkreis",
   "s455": "Anrufen",
-  "s456": "Sicherheitsbestätigung",
+  "s456": "Bestätigen",
   "s457": "Erinnerung",
   "s458": "Einladung",
   "s459": "Bitte um Sicherheitsbestätigung senden",
@@ -793,12 +793,12 @@
   "s470": "Bitte senden",
   "s471": "Dieser Beschützer ist mit einer Telefonnummer nicht verbunden, eine Sicherheitsbestätigung kann nicht gesendet werden",
   "s473": "Netzwerk-Anfrage fehlgeschlagen; überprüfen Sie das Netzwerk und versuchen Sie es erneut",
-  "s476": "Schutzgraben-Beziehung auflösen",
+  "s476": "Beschützerkreis-Beziehung auflösen",
   "s479": "Beschützerbeziehung auflösen",
   "s480": "Keine Einträge für diesen Kontakt gefunden",
   "s482": "Auflösung fehlgeschlagen",
-  "s484": "Der Schutzgraben ist Ihr exklusives Sicherheitsnetz.",
-  "s485": "🖯7 Fügen Sie vertrauenswürdige Familienmitglieder und Freunde als Beschützer hinzu",
+  "s484": "Der Beschützerkreis ist Ihr exklusives Sicherheitsnetz.",
+  "s485": "🛡️ Fügen Sie vertrauenswürdige Familienmitglieder und Freunde als Beschützer hinzu",
   "s486": "🚩 Der Status Ihrer täglichen Check-in-Eintragung ist für den Beschützer sichtbar",
   "s487": "Bei Auslösung einer Notrufanfrage erhalten die Beschützer sofort eine Benachrichtigung",
   "s488": "❤️ Lass deine besorgten Angehörigen beruhigt sein",
@@ -902,7 +902,7 @@
       }
     }
   },
-  "s549": "[[ZH:Zaine]]{safeName} lädt dich ein, um gemeinsam zu beschützen 🛡️ Ich nutze die Zaine-App täglich, um sicherzustellen, dass alles in Ordnung ist. Auch wenn ich allein bin, fühle ich mich beruhigt.\nKlicke den Link, registriere dich und wir können uns gegenseitig beschützen:\n{landingUrl}",
+  "s549": "【Zaine】{safeName} lädt dich ein, um gemeinsam zu beschützen 🛡️ Ich nutze die Zaine-App täglich, um sicherzustellen, dass alles in Ordnung ist. Auch wenn ich allein bin, fühle ich mich beruhigt.\nKlicke den Link, registriere dich und wir können uns gegenseitig beschützen:\n{landingUrl}",
   "@s549": {
     "placeholders": {
       "safeName": {
@@ -913,7 +913,7 @@
       }
     }
   },
-  "s550": "[[ZH:name]] wurde erinnert, herunterzuladen und sich einzuchecken ✅ {name}",
+  "s550": "{name} wurde erinnert, herunterzuladen und sich einzuchecken ✅",
   "@s550": {
     "placeholders": {
       "name": {
@@ -937,7 +937,7 @@
       }
     }
   },
-  "s553": "Erfolgreich [[ZH:p1]] Freunde beschützt {p1}",
+  "s553": "Erfolgreich {p1} Freunde beschützt",
   "@s553": {
     "placeholders": {
       "p1": {
@@ -945,7 +945,7 @@
       }
     }
   },
-  "s554": "Mit [[ZH:p1]] Personen wechselseitig beschützen {p1}",
+  "s554": "Mit {p1} Personen wechselseitig beschützen",
   "@s554": {
     "placeholders": {
       "p1": {
@@ -969,7 +969,7 @@
       }
     }
   },
-  "s557": "Verwalten von [[ZH:p1]] Personen, die du beschützt hast {p1}",
+  "s557": "Verwalten von {p1} Personen, die du beschützt hast",
   "@s557": {
     "placeholders": {
       "p1": {
@@ -977,7 +977,7 @@
       }
     }
   },
-  "s558": "[[ZH:name]] heute eingeccheckt {name}",
+  "s558": "{name} heute eingecheckt",
   "@s558": {
     "placeholders": {
       "name": {
@@ -1017,7 +1017,7 @@
       }
     }
   },
-  "s563": "· [[ZH:boundAt]] gebunden {boundAt}",
+  "s563": "· {boundAt} gebunden",
   "@s563": {
     "placeholders": {
       "boundAt": {
@@ -1025,7 +1025,7 @@
       }
     }
   },
-  "s564": "Anrufen bei [[ZH:name]] {name}",
+  "s564": "Anrufen bei {name}",
   "@s564": {
     "placeholders": {
       "name": {
@@ -1033,7 +1033,7 @@
       }
     }
   },
-  "s565": "Demnächst anrufen: [[ZH:p1]]\n\nNach Bestätigung wird das Anruf-Interface geöffnet. {p1}",
+  "s565": "Demnächst anrufen: {p1}\n\nNach Bestätigung wird das Anruf-Interface geöffnet.",
   "@s565": {
     "placeholders": {
       "p1": {
@@ -1049,7 +1049,7 @@
       }
     }
   },
-  "s567": "Sicherheitsbestätigungsanfrage bei [[ZH:name]] senden {name}",
+  "s567": "Sicherheitsbestätigungsanfrage bei {name} senden",
   "@s567": {
     "placeholders": {
       "name": {
@@ -1320,7 +1320,7 @@
   "s654": "Alle entfernen",
   "s655": "Zone hinzufügen",
   "s656": "Keine Sicherheitszonen vorhanden",
-  "s657": "Legen Sie den Standort Ihres Zuhauses oder einen häufig besuchten Ort als sichere Zone fest. Wenn Sie gehen, können Sie entscheiden, ob der Beschützer benachrichtigt werden soll.",
+  "s657": "Legen Sie den Standort Ihres Zuhauses oder einen häufig besuchten Ort als sichere Zone fest.\nIhre Beschützer können Ihre heutige Route ansehen, nachdem Sie sie verlassen haben.",
   "s658": "Erste Zone hinzufügen",
   "s659": "{p1} · {p2}-Meter-Bereich",
   "@s659": {
@@ -2239,8 +2239,8 @@
   "s1078": "Zaine",
   "s1079": "Ihr Beschützerkreis wurde aktiviert.",
   "s1080": "Aktivieren Sie Ihren Beschützerkreis.",
-  "s1081": "Die Menschen, die sich um dich kümmern, fühlen sich jetzt beruhigt.",
-  "s1082": "Machen Sie es denjenigen, die sich um dich kümmern, jederzeit sicherheitshalber zu wissen, wo du bist.",
+  "s1081": "Die Menschen, die sich um Sie kümmern, fühlen sich jetzt beruhigt.",
+  "s1082": "Machen Sie es denjenigen, die sich um Sie kümmern, jederzeit sicherheitshalber zu wissen, wo Sie sind.",
   "s1083": "Gültigkeit des Beschützers bis {p1}",
   "@s1083": {
     "placeholders": {
@@ -2249,12 +2249,12 @@
       }
     }
   },
-  "s1084": "Schnattele an 3 Personen",
+  "s1084": "Schnellanruf an 3 Personen",
   "s1085": "Kurznachricht an 3 Personen",
   "s1086": "10 Beschützer",
   "s1087": "Ein 'Ich bin hier' ist wertvoller als tausend Worte.",
-  "s1088": "In Notfällen, schnellstmeldung an 3 Kontakten.",
-  "s1089": "Eine Handlung der Hilfe: Schnellste Anruf und SMS-Nachricht an die ersten 3 Kontakte, jede Sekunde zählt.",
+  "s1088": "In Notfällen: Schnellstmeldung an 3 Kontakte.",
+  "s1089": "Schnelle Hilfe: Schnellster Anruf und SMS an die ersten 3 Kontakte – jede Sekunde zählt.",
   "s1090": "Maximal 10 Beschützer, ganze Familie beruhigt.",
   "s1091": "Eltern, Partner, beste Freunde... keine wichtige Person wird übersehen",
   "s1092": "Beschützerkarte: Sorge an mehr Menschen weitergeben",
@@ -2264,11 +2264,11 @@
   "s1096": "Testversion",
   "s1097": "Zaine Smart",
   "s1098": "Maximale Anzahl an Notfallkontakten",
-  "s1099": "5 Personen",
-  "s1100": "10 Personen",
+  "s1099": "5",
+  "s1100": "10",
   "s1101": "Notfall-Quick-Anruf",
-  "s1102": "1 Person",
-  "s1103": "3 Personen",
+  "s1102": "1",
+  "s1103": "3",
   "s1104": "Notfall-Quick-SMS",
   "s1105": "Intelligenter Schutz",
   "s1106": "Ein kleines Abonnement, ein großes Sicherheitsgefühl",
@@ -2326,8 +2326,8 @@
     }
   },
   "s1136": "≈$5.00/Monat",
-  "s1192": "Jährliche automatische Verlängerung",
-  "s1193": "Monatliche automatische Verlängerung",
+  "s1192": "Monatliche automatische Verlängerung",
+  "s1193": "Jährliche automatische Verlängerung",
   "s1194": "{p1}/Monat (entspricht ca. {p2}/Tag)",
   "@s1194": {
     "placeholders": {
@@ -2366,8 +2366,8 @@
       }
     }
   },
-  "s1139": "Datenschutzerklärung anzeigen",
-  "s1140": "Nutzungsbedingungen (Benutzervereinbarung) anzeigen",
+  "s1139": "Datenschutz anzeigen",
+  "s1140": "Nutzungsbedingungen anzeigen",
   "s1141": "Seite kann nicht geöffnet werden: {url}",
   "@s1141": {
     "placeholders": {
@@ -2935,7 +2935,7 @@
   "@z0540": {
     "description": "auto i18n extracted"
   },
-  "z0608": "Wenn Sie den Sicherheitsbereich verlassen, können Sie entscheiden, ob der Beschützer benachrichtigt werden soll.",
+  "z0608": "Nach dem Verlassen der sicheren Zone können Ihre Beschützer Ihre heutige Route ansehen.",
   "@z0608": {
     "description": "auto i18n extracted"
   },
@@ -3476,11 +3476,11 @@
   "@z0742": {
     "description": "auto i18n extracted"
   },
-  "z0740": "Ausstehend zum Senden",
+  "z0740": "Ausstehend",
   "@z0740": {
     "description": "auto i18n extracted"
   },
-  "z0738": "Ausstehend zum Anrufen",
+  "z0738": "Ausstehend",
   "@z0738": {
     "description": "auto i18n extracted"
   },
@@ -3504,7 +3504,7 @@
   "@z0720": {
     "description": "auto i18n extracted"
   },
-  "z0718": "Vorschau der Notrufnachricht (aufklappen)",
+  "z0718": "SOS-Nachricht anzeigen",
   "@z0718": {
     "description": "auto i18n extracted"
   },
@@ -3524,7 +3524,7 @@
   "@z0707": {
     "description": "auto i18n extracted"
   },
-  "z0736": "Telefonnummer des Notfallkontakts",
+  "z0736": "Notfall-Tel.",
   "@z0736": {
     "description": "auto i18n extracted"
   },
@@ -4405,7 +4405,7 @@
   "@z0016": {
     "description": "auto i18n extracted"
   },
-  "z0017": "Heute stabiler Zustand",
+  "z0017": "Heute stabil",
   "@z0017": {
     "description": "auto i18n extracted"
   },
@@ -7378,5 +7378,11 @@
   "z1004": "Karte speichern",
   "z1005": "Karte in Fotos gespeichert",
   "z1006": "Zaine Smart · Monatsmitglied",
-  "z1007": "Zaine Smart · Jahresmitglied"
+  "z1007": "Zaine Smart · Jahresmitglied",
+  "z1008": "Ort suchen und hinzufügen",
+  "z1009": "Ortsname eingeben, z. B. Zuhause, Firma, Central Park",
+  "z1010": "Suchen",
+  "z1011": "Kein Ort gefunden. Versuchen Sie einen anderen Namen.",
+  "z1012": "Ausgewählter Ort",
+  "z1013": "Sobald die Standortfreigabe aktiv ist, erscheint hier ihre Aktivitätskarte"
 }

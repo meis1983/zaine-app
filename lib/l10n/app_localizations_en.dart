@@ -1963,7 +1963,7 @@ class SEn extends S {
 
   @override
   String get s657 =>
-      'Set your home or frequent places as safe zones\nYou can choose to notify your guardian when leaving';
+      'Set your home or frequent places as safe zones\nYour guardians can check your activity track when you leave';
 
   @override
   String get s658 => 'Add your first safe zone';
@@ -3421,7 +3421,7 @@ class SEn extends S {
   String get s1079 => 'Your guardian circle is now lit';
 
   @override
-  String get s1080 => 'Light up your guardian circle';
+  String get s1080 => 'Light up your\nguardian circle';
 
   @override
   String get s1081 => 'Those who care about you feel more at ease now';
@@ -4115,7 +4115,7 @@ class SEn extends S {
 
   @override
   String get z0608 =>
-      'When leaving the safe zone, you can choose to notify guardians';
+      'After leaving the safe zone, your guardians can check your activity track';
 
   @override
   String get z0528 => 'Auto-confirm on leaving safe zone, no fixed time needed';
@@ -7357,4 +7357,23 @@ class SEn extends S {
 
   @override
   String get z1007 => 'Zaine Smart · Annual member';
+
+  @override
+  String get z1008 => 'Find a place';
+
+  @override
+  String get z1009 => 'Search a place, e.g. Home, Office, Central Park';
+
+  @override
+  String get z1010 => 'Search';
+
+  @override
+  String get z1011 => 'No places found. Try another name.';
+
+  @override
+  String get z1012 => 'Selected place';
+
+  @override
+  String get z1013 =>
+      'Once location sharing is on, their activity map shows here';
 }

@@ -260,17 +260,26 @@ class _RedeemCardPageState extends State<RedeemCardPage> {
               const SizedBox(height: ZaiNeSpacing.lg),
 
               // 【CN合规 177·P2】扫码建关系入口：扫描对方守护码，自动回填并兑换
+              // 【v1.99.1 法语截图修复】OutlinedButton.icon 图标贴左、文字左对齐；
+              // 改自定义 Row 让图标+文字整体水平居中（所有语言生效，文案不变）
               SizedBox(
                 width: double.infinity,
-                child: OutlinedButton.icon(
+                child: OutlinedButton(
                   onPressed: _isLoading ? null : _scanCode,
-                  icon: const Icon(Icons.qr_code_scanner, size: 18),
-                  label: Text(tr.s1205),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: ZaiNeColors.brandOrange,
                     side: BorderSide(color: ZaiNeColors.brandOrange.withValues(alpha: 0.5)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ZaiNeRadius.card)),
                     padding: const EdgeInsets.symmetric(vertical: ZaiNeSpacing.lg),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.qr_code_scanner, size: 18),
+                      const SizedBox(width: ZaiNeSpacing.sm),
+                      Flexible(child: Text(tr.s1205, textAlign: TextAlign.center)),
+                    ],
                   ),
                 ),
               ),

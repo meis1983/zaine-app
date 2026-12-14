@@ -143,8 +143,29 @@ class LocationRecord {
       };
 
   factory LocationRecord.fromJson(Map<String, dynamic> json) {
+    // 【v1.99.2 修复】后端 /api/safety/location 与 /location/guardian 返回的字段是
+    // created_at（UTC，形如 2026-12-13T13:37:33），本地缓存 toJson() 写的是 timestamp。
+    // 原代码只读 timestamp → 后端记录解析时 DateTime.parse(null) 抛错 → 整批被
+    // getGuardianLocationTrackForDay 的 catch 吞掉返回空 → 守护人地图永远"今日暂无轨迹"。
+    // 兼容两处字段：优先 timestamp（本地缓存），回退 created_at（后端，补 Z 按 UTC 解析）。
+    final DateTime parsedTime;
+    final localTimeRaw = json['timestamp']; // 本地缓存：toIso8601String() 生成的本地时间
+    final backendTimeRaw = json['created_at']; // 后端：datetime.utcnow() 的 UTC 时间
+    if (localTimeRaw is String) {
+      // 本地缓存时间本身即本地时区，直接解析即可（不可加 Z，否则整体偏移 8 小时）
+      parsedTime = DateTime.parse(localTimeRaw);
+    } else if (backendTimeRaw is String) {
+      // 后端 created_at 是 UTC 且无时区后缀，补 Z 按 UTC 解析后转本地
+      final hasTz = backendTimeRaw.endsWith('Z') ||
+          RegExp(r'[+-]\d{2}:\d{2}$').hasMatch(backendTimeRaw);
+      parsedTime = hasTz
+          ? DateTime.parse(backendTimeRaw).toLocal()
+          : DateTime.parse('${backendTimeRaw}Z').toLocal();
+    } else {
+      parsedTime = DateTime.now(); // 兜底，避免个别脏数据整批崩
+    }
     return LocationRecord(
-      timestamp: DateTime.parse(json['timestamp'] as String),
+      timestamp: parsedTime,
       latitude: (json['latitude'] as num).toDouble(),
       longitude: (json['longitude'] as num).toDouble(),
       accuracy: (json['accuracy'] as num?)?.toDouble(),
@@ -315,12 +336,10 @@ class SafetyService {
         );
 
     // 【P3】注册场景化确认桥接
-    // 1) Watch 心跳签到 → 由 health_service 在 _executeCheckIn(source:'heartbeat') 触发
+    // Watch 心跳签到 → 由 health_service 在 _executeCheckIn(source:'heartbeat') 触发
+    // 【v1.99.3】移除"离开安全区自动确认"：物理位置变化无法代表平安，语义不成立，
+    // 且守护人已改为在守护圈「今日轨迹」主动查看，无需自动代签。
     onSceneCheckIn = _applySceneCheckIn;
-    // 2) 离开安全区域 → 由 SafeZoneService.checkAllFences 触发（全局回调，避免实例差异）
-    SafeZoneMonitor.onZoneExitedGlobal = (fence) {
-      onSceneCheckIn?.call('location', fenceName: fence.name);
-    };
 
     _isInitialized = true;
     if (kDebugMode) debugPrint('[SafetyService] 初始化完成');
@@ -345,6 +364,20 @@ class SafetyService {
         final data = Map<String, dynamic>.from(res);
         data.remove('success');
         data.remove('error');
+        // 【v1.99.3 修复】后端 /api/safety/reminder 不存 trigger_mode（表结构无该字段），
+        // 直接 fromJson 会 fallback 成 time 并覆盖本地，导致"手表心跳"选了又被弹回、点了没反应。
+        // 后端缺该字段时用本地缓存回填，保证用户选择不丢失。
+        if (!data.containsKey('trigger_mode')) {
+          final localStr = _prefs!.getString(_reminderKey);
+          if (localStr != null) {
+            try {
+              final local = jsonDecode(localStr) as Map<String, dynamic>;
+              if (local.containsKey('trigger_mode')) {
+                data['trigger_mode'] = local['trigger_mode'];
+              }
+            } catch (_) {}
+          }
+        }
         final config = CheckInReminder.fromJson(data);
         // 同步到本地缓存
         await _prefs!.setString(_reminderKey, jsonEncode(config.toJson()));
@@ -1040,41 +1073,38 @@ class SafetyService {
     }
   }
 
-  /// 获取某天的轨迹（本地 + 后端合并）
+  /// 获取某天的轨迹
+  /// 【v1.99.3 修复】改为"后端权威、本地兜底"：
+  /// 守护人视角走纯后端（/location/guardian），本人视角若仍"本地+后端合并"，
+  /// 本地7天记录 vs 后端默认200条上限、上报失败残留本地，都会让两边条数对不上。
+  /// 统一到后端同源查询 → 条数天然一致；仅当后端故障/离线时才降级读本地缓存。
   Future<List<LocationRecord>> getLocationTrackForDay(DateTime day) async {
-    // 先读本地
-    final history = await getLocationHistory();
-    final localTrack = history.where((r) {
-      return r.timestamp.year == day.year &&
-          r.timestamp.month == day.month &&
-          r.timestamp.day == day.day;
-    }).toList();
-
-    // 尝试从后端拉取（静默失败）
+    final dateStr = '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
     try {
-      final dateStr = '${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+      // 不传 limit，与守护人 /location/guardian 走同一后端默认口径（limit=200），
+      // 保证本人与守护人两条查询同源同参 → 条数一致。
       final res = await ApiService.get(
         '/api/safety/location?date=$dateStr',
         auth: true,
       );
       if (res['success'] == true && res['records'] is List) {
-        final backendRecords = (res['records'] as List).map((json) =>
-            LocationRecord.fromJson(json as Map<String, dynamic>)
-        ).toList();
-        // 合并：后端优先，去重
-        final all = [...backendRecords, ...localTrack];
-        final unique = <String, LocationRecord>{};
-        for (final r in all) {
-          unique['${r.timestamp.millisecondsSinceEpoch}'] = r;
-        }
-        return unique.values.toList()
-          ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+        final records = (res['records'] as List)
+            .map((json) => LocationRecord.fromJson(json as Map<String, dynamic>))
+            .toList();
+        records.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+        return records;
       }
     } catch (e) {
-      if (kDebugMode) debugPrint('[SafetyService] 后端位置记录获取失败（已忽略）: $e');
+      if (kDebugMode) debugPrint('[SafetyService] 后端位置记录获取失败，降级本地缓存: $e');
     }
 
-    return localTrack;
+    // 兜底：后端不可用时读本地缓存
+    final history = await getLocationHistory();
+    return history.where((r) {
+      return r.timestamp.year == day.year &&
+          r.timestamp.month == day.month &&
+          r.timestamp.day == day.day;
+    }).toList();
   }
 
   /// 清除位置历史
@@ -1082,6 +1112,37 @@ class SafetyService {
     await _ensureInitialized();
     await _prefs!.remove(_locationHistoryKey);
     if (kDebugMode) debugPrint('[SafetyService] 位置历史已清除');
+  }
+
+  /// 【v1.99.2 P0】守护人查看被守护人的位置轨迹。
+  /// 走后端 /api/safety/location/guardian?target_user_id=xxx，权限由后端按紧急联系人关系校验。
+  /// 返回 null 表示无权查看或无数据（页面据此显示空态），非 null 为当日轨迹（按时间倒序）。
+  Future<List<LocationRecord>?> getGuardianLocationTrackForDay(
+    int targetUserId, {
+    DateTime? day,
+  }) async {
+    final target = day ?? DateTime.now();
+    final dateStr = '${target.year}-${target.month.toString().padLeft(2, '0')}-${target.day.toString().padLeft(2, '0')}';
+    try {
+      final res = await ApiService.get(
+        '/api/safety/location/guardian?target_user_id=$targetUserId&date=$dateStr',
+        auth: true,
+      );
+      if (res['success'] == true && res['records'] is List) {
+        final records = (res['records'] as List)
+            .map((json) => LocationRecord.fromJson(json as Map<String, dynamic>))
+            .toList();
+        records.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+        return records;
+      }
+      if (kDebugMode) {
+        debugPrint('[SafetyService] 守护人查位置被拒/无数据: ${res['error'] ?? res}');
+      }
+      return null;
+    } catch (e) {
+      if (kDebugMode) debugPrint('[SafetyService] 守护人查位置失败: $e');
+      return null;
+    }
   }
 
   // ==================== 跌倒检测功能 ====================

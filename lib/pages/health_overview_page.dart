@@ -7,6 +7,7 @@ import '../theme/theme_helper.dart';
 import '../utils/device_adapter.dart'; // 【Duo 适配】响应式列数
 import '../services/platform/health_service.dart';
 import '../services/api/user_service.dart';
+import '../services/api/notify_service.dart'; // 【v1.99.1+289】方案A：手动报平安显式回音推送
 import '../services/safety/vitals_assessment.dart';
 import '../config/app_config.dart';
 import 'menstrual_page.dart';
@@ -379,19 +380,23 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
                     children: [
                       WidgetSpan(
                         alignment: PlaceholderAlignment.middle,
-                        child: _reporting
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Icon(Icons.favorite, size: 16, color: Colors.white),
+                        // v1.99.1+287 图标与文字拉开 8px，德语长句下不再糊在一起
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: _reporting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.favorite, size: 16, color: Colors.white),
+                        ),
                       ),
                       TextSpan(
-                        text: _reporting ? ' ${tr.s784}' : ' ${tr.s785}',
+                        text: _reporting ? tr.s784 : tr.s785,
                         style: const TextStyle(fontSize: ZaiNeFontSize.bodySm),
                       ),
                     ],
@@ -420,7 +425,19 @@ class _HealthOverviewPageState extends State<HealthOverviewPage> {
   Future<void> _reportSafe() async {
     setState(() => _reporting = true);
     try {
+      // ① 同步健康数据 + 静默签到（原有行为，当天已签到时会被去重跳过）
       await HealthService.performSilentHeartbeatCheckin();
+
+      // ② 【v1.99.1+289 方案A】显式通知守护人「报平安」——与签到解耦。
+      // 修复根因：当天已签到时 do_checkin 返回 already_checked_in，回音永远不触发，
+      // 导致这个按钮点了守护人收不到任何推送。现在无论签到状态如何都推一次（后端 30 分钟冷静期）。
+      // 推送失败不影响本地成功提示（后端端点自身已吞异常）。
+      try {
+        await NotifyService.sendCheckinEcho();
+      } catch (e) {
+        if (kDebugMode) debugPrint('[报平安] 回音推送失败(不影响签到): $e');
+      }
+
       await _loadHealthData();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

@@ -289,6 +289,39 @@ class LocationService {
       return null;
     }
   }
+
+  /// 地点搜索（正向地理编码）：输入地点名 → 返回带可读地址的候选坐标。
+  /// 系统原生实现，零 API Key、零新依赖；地址跟随界面语言。
+  /// 用于安全围栏「搜索地点添加」，避免用户手输经纬度（记不住也填不准）。
+  static Future<List<PlaceSearchResult>> searchPlaces(String query) async {
+    final q = query.trim();
+    if (q.isEmpty) return [];
+    final locations = await locationFromAddress(q).timeout(const Duration(seconds: 8));
+    final results = <PlaceSearchResult>[];
+    for (final loc in locations.take(5)) {
+      // 正向地理编码只返回坐标，补一次逆地理拿可读地址，方便用户确认是不是要找的地方
+      final addr = await _reverseGeocodeNative(loc.latitude, loc.longitude) ?? q;
+      results.add(PlaceSearchResult(
+        latitude: loc.latitude,
+        longitude: loc.longitude,
+        address: addr,
+      ));
+    }
+    return results;
+  }
+}
+
+/// 地点搜索结果（安全围栏搜索添加用）
+class PlaceSearchResult {
+  final double latitude;
+  final double longitude;
+  final String address;
+
+  const PlaceSearchResult({
+    required this.latitude,
+    required this.longitude,
+    required this.address,
+  });
 }
 
 /// 位置获取结果

@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../theme/theme_helper.dart';
 import '../services/safety/safe_zone_service.dart';
+import '../services/platform/location_service.dart';
 import '../l10n/i18n.dart';
 
 class SafeZonePage extends StatefulWidget {
@@ -365,7 +366,14 @@ class _AddFenceDialogState extends State<_AddFenceDialog> {
   final _latController = TextEditingController();
   final _lngController = TextEditingController();
   final _radiusController = TextEditingController(text: '200');
+  final _searchController = TextEditingController();
   String _selectedType = 'home';
+
+  // 地点搜索（正向地理编码）
+  bool _searching = false;
+  List<PlaceSearchResult> _searchResults = [];
+  String? _searchError;
+  String? _pickedAddress; // 用户从结果里选中的地点地址
 
   @override
   void initState() {
@@ -384,7 +392,47 @@ class _AddFenceDialogState extends State<_AddFenceDialog> {
     _latController.dispose();
     _lngController.dispose();
     _radiusController.dispose();
+    _searchController.dispose();
     super.dispose();
+  }
+
+  /// 搜索地点：调用系统原生正向地理编码，结果补逆地理出可读地址
+  Future<void> _doSearch() async {
+    final q = _searchController.text.trim();
+    if (q.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _searching = true;
+      _searchError = null;
+      _searchResults = [];
+    });
+    try {
+      final results = await LocationService.searchPlaces(q);
+      if (!mounted) return;
+      setState(() {
+        _searching = false;
+        _searchResults = results;
+        if (results.isEmpty) _searchError = tr.z1011;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _searching = false;
+        _searchError = tr.z1011;
+      });
+    }
+  }
+
+  /// 选中搜索结果：填坐标；名称框空则自动填地点名
+  void _pickPlace(PlaceSearchResult r) {
+    setState(() {
+      _latController.text = r.latitude.toStringAsFixed(6);
+      _lngController.text = r.longitude.toStringAsFixed(6);
+      _pickedAddress = r.address;
+      if (_nameController.text.trim().isEmpty) {
+        _nameController.text = r.address;
+      }
+    });
   }
 
   @override
@@ -439,7 +487,7 @@ class _AddFenceDialogState extends State<_AddFenceDialog> {
               decoration: InputDecoration(
                 labelText: tr.s668,
                 hintText: tr.s669,
-                prefixText: tr.s670,
+                // 【修复】label 已含「米」，去掉 prefixText 避免框内重复显示「米200」
                 // 【修复 v1.98.2】iOS numberPad 无"完成"键 → 加"完成"按钮，解决数字键盘"关不掉"
                 suffix: GestureDetector(
                   onTap: () => FocusScope.of(context).unfocus(),
@@ -454,9 +502,100 @@ class _AddFenceDialogState extends State<_AddFenceDialog> {
             ),
             const SizedBox(height: ZaiNeSpacing.md),
 
-            // 坐标（可选手动输入）
+            // 【修复】坐标区：搜索地点为主（记不住经纬度也能加围栏），手动坐标折叠兜底
+            Text(tr.z1008, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+            const SizedBox(height: ZaiNeSpacing.tight),
+            TextField(
+              controller: _searchController,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _doSearch(),
+              decoration: InputDecoration(
+                hintText: tr.z1009,
+                prefixIcon: const Icon(Icons.search, size: 18),
+                suffixIcon: _searching
+                    ? const Padding(
+                        padding: EdgeInsets.all(10),
+                        child: SizedBox(
+                          width: 16, height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : IconButton(
+                        icon: const Icon(Icons.search),
+                        tooltip: tr.z1010,
+                        onPressed: _doSearch,
+                      ),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(ZaiNeRadius.input)),
+                isDense: true,
+              ),
+            ),
+            // 搜索结果：点选即自动填坐标 + 名称
+            if (_searchResults.isNotEmpty) ...[
+              const SizedBox(height: ZaiNeSpacing.tight),
+              Container(
+                constraints: const BoxConstraints(maxHeight: 150),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade300),
+                  borderRadius: BorderRadius.circular(ZaiNeRadius.input),
+                ),
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.zero,
+                  itemCount: _searchResults.length,
+                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  itemBuilder: (_, i) {
+                    final r = _searchResults[i];
+                    final picked = _pickedAddress == r.address;
+                    return ListTile(
+                      dense: true,
+                      leading: Icon(
+                        picked ? Icons.check_circle : Icons.place_outlined,
+                        color: picked ? Colors.green : Colors.blue,
+                        size: 20,
+                      ),
+                      title: Text(r.address, style: const TextStyle(fontSize: 12)),
+                      subtitle: Text(
+                        '${r.latitude.toStringAsFixed(4)}, ${r.longitude.toStringAsFixed(4)}',
+                        style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
+                      ),
+                      onTap: () => _pickPlace(r),
+                    );
+                  },
+                ),
+              ),
+            ],
+            if (_searchError != null) ...[
+              const SizedBox(height: ZaiNeSpacing.tight),
+              Text(_searchError!, style: TextStyle(fontSize: 12, color: Colors.orange.shade700)),
+            ],
+            if (_pickedAddress != null) ...[
+              const SizedBox(height: ZaiNeSpacing.tight),
+              Container(
+                padding: const EdgeInsets.all(ZaiNeSpacing.sm),
+                decoration: BoxDecoration(
+                  color: Colors.green.shade50,
+                  borderRadius: BorderRadius.circular(ZaiNeRadius.button),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.check_circle, size: 16, color: Colors.green.shade600),
+                    const SizedBox(width: ZaiNeSpacing.tight),
+                    Expanded(
+                      child: Text(
+                        '${tr.z1012}: $_pickedAddress',
+                        style: TextStyle(fontSize: 12, color: Colors.green.shade700),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: ZaiNeSpacing.sm),
+            // 手动输入坐标（折叠兜底：搜索无结果 / 手上有精确坐标时用）
             ExpansionTile(
-              title:  Text(tr.s671, style: TextStyle(fontSize: 13)),
+              title: Text(tr.s671, style: const TextStyle(fontSize: 13)),
               initiallyExpanded: false,
               childrenPadding: const EdgeInsets.only(bottom: ZaiNeSpacing.sm),
               children: [

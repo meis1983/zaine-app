@@ -9,13 +9,11 @@ import '../l10n/i18n.dart';
 class CheckInReminderCard extends StatelessWidget {
   final CheckInReminder config;
   final Function(CheckInReminder) onConfigChanged;
-  final VoidCallback onPerformCheckIn;
 
   CheckInReminderCard({
     super.key,
     required this.config,
     required this.onConfigChanged,
-    required this.onPerformCheckIn,
   });
 
   @override
@@ -137,9 +135,7 @@ class CheckInReminderCard extends StatelessWidget {
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          config.triggerMode == CheckInTriggerMode.location
-                              ? tr.z0528
-                              : tr.z0529,
+                          tr.z0529,
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.green.shade700,
@@ -201,23 +197,8 @@ class CheckInReminderCard extends StatelessWidget {
                 ),
               ],
 
-              SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: onPerformCheckIn,
-                  icon: Icon(Icons.check_circle_outline),
-                  label: Text(tr.z0532),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(ZaiNeRadius.small),
-                    ),
-                  ),
-                ),
-              ),
+              // 【v1.99.3】移除"立即确认平安"横幅：守护人已有四条通知链路，
+              // 此按钮只记本地打卡不推送，容易造成"已通知守护人"的误解。签到统一走首页。
             ],
           ],
         ),
@@ -274,7 +255,7 @@ class CheckInReminderCard extends StatelessWidget {
       runSpacing: 8,
       children: [
         _buildTriggerModeChip(context, tr.z0024, CheckInTriggerMode.time, Icons.schedule),
-        _buildTriggerModeChip(context, tr.z0540, CheckInTriggerMode.location, Icons.location_off),
+        // 【v1.99.3】移除"离开安全区自动确认"：物理位置≠平安，语义不成立
         _buildTriggerModeChip(context, tr.z0541, CheckInTriggerMode.heartbeat, Icons.favorite),
       ],
     );
@@ -611,16 +592,21 @@ class _LocationTrackCardState extends State<LocationTrackCard> {
             // 【v1.93.0】追踪模式选择（v1.94.0 修复：未追踪时也可选择）
             Row(
               children: [
-                Text(
-                  tr.z0559,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                Flexible(
+                  child: Text(
+                    tr.z0559,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
                 ),
                 SizedBox(width: ZaiNeSpacing.sm),
-                Text(
-                  widget.isTracking ? tr.z0560 : tr.z0561,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: widget.isTracking ? Colors.green.shade600 : Colors.grey.shade500,
+                Flexible(
+                  child: Text(
+                    widget.isTracking ? tr.z0560 : tr.z0561,
+                    maxLines: 2,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: widget.isTracking ? Colors.green.shade600 : Colors.grey.shade500,
+                    ),
                   ),
                 ),
               ],
@@ -655,6 +641,7 @@ class _LocationTrackCardState extends State<LocationTrackCard> {
                           ),
                           Text(
                             tr.z0562(widget.todayTrack.length),
+                            maxLines: 2,
                             style: TextStyle(
                               fontSize: 11,
                               color: Colors.blue.shade500,

@@ -5,11 +5,12 @@
 //       Dart 负责登录态判断与 token 上传（/api/devices/register，幂等 upsert）。
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'api_service.dart';
 import 'api/auth_service.dart';
+import '../l10n/locale_notifier.dart';
 
 class PushService {
   PushService._();
@@ -61,6 +62,22 @@ class PushService {
     }
   }
 
+  /// 上报给后端用于推送文案本地化的语言码。
+  /// system 时按设备真实 locale 解析（中文手机 → zh-CN，繁中 → zh-TW），
+  /// 未知语言兜底 en。
+  String _pushLanguageCode() {
+    final lang = localeNotifier.language;
+    if (lang != AppLanguage.system) return lang.prefKey;
+    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    final code = deviceLocale.languageCode.toLowerCase();
+    if (code == 'zh') {
+      final region = deviceLocale.countryCode?.toUpperCase() ?? '';
+      return (region == 'TW' || region == 'HK') ? 'zh-TW' : 'zh-CN';
+    }
+    const supported = {'en', 'ja', 'ko', 'de', 'fr', 'es'};
+    return supported.contains(code) ? code : 'en';
+  }
+
   Future<void> _uploadToken(String token) async {
     if (_uploading) return;
     // 未登录不传（后端要求 Bearer）；登录成功后 promptAndRegister/init 会补传
@@ -75,6 +92,8 @@ class PushService {
         'token': token,
         'platform': 'ios',
         'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes,
+        // v1.99.2：上报 App 内语言，供守护人推送文案本地化
+        'language': _pushLanguageCode(),
       });
       debugPrint('[Push] ✅ token 已上传: $res');
     } catch (e) {

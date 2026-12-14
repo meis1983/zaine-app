@@ -117,4 +117,13 @@ class NotifyService {
       'tz_offset': tzOffsetMinutes,
     });
   }
+
+  /// 【v1.99.1+289 方案A】手动「同步并向守护圈报平安」的显式回音推送
+  ///
+  /// 与签到彻底解耦：不再依赖 do_checkin 的 success 分支，点一次按钮就通知守护人一次。
+  /// 后端 /api/notify/checkin-echo 带 30 分钟冷静期（同一用户 30 分钟内只推一次）。
+  /// 健康页 _reportSafe() 在 performSilentHeartbeatCheckin() 之后调用本方法。
+  static Future<Map<String, dynamic>> sendCheckinEcho() async {
+    return await ApiService.post('/api/notify/checkin-echo', body: {});
+  }
 }

@@ -9,8 +9,17 @@ import '../l10n/i18n.dart';
 /// 展示某天的位置轨迹记录（时间轴形式）
 class LocationHistoryPage extends StatefulWidget {
   final DateTime? day;
+  /// 【v1.99.2 P0】守护人模式：传入被守护人 user_id 时改查该用户的位置记录（后端校验关系）。
+  /// 不传则维持原行为——查当前登录用户自己的记录。
+  final int? targetUserId;
+  final String? targetName;
 
-  const LocationHistoryPage({super.key, this.day});
+  const LocationHistoryPage({
+    super.key,
+    this.day,
+    this.targetUserId,
+    this.targetName,
+  });
 
   @override
   State<LocationHistoryPage> createState() => _LocationHistoryPageState();
@@ -32,7 +41,18 @@ class _LocationHistoryPageState extends State<LocationHistoryPage> {
   Future<void> _loadRecords() async {
     setState(() => _isLoading = true);
     await _safetyService.initialize();
-    final records = await _safetyService.getLocationTrackForDay(_selectedDay);
+    List<LocationRecord> records;
+    if (widget.targetUserId != null) {
+      // 守护人模式：查被守护人轨迹（后端按紧急联系人关系校验权限）
+      final guardianRecords = await _safetyService.getGuardianLocationTrackForDay(
+        widget.targetUserId!,
+        day: _selectedDay,
+      );
+      records = guardianRecords ?? <LocationRecord>[];
+    } else {
+      // 原行为：查当前用户自己（本地 + 后端合并）
+      records = await _safetyService.getLocationTrackForDay(_selectedDay);
+    }
     setState(() {
       _records = records;
       _isLoading = false;
@@ -57,7 +77,11 @@ class _LocationHistoryPageState extends State<LocationHistoryPage> {
     return Scaffold(
       backgroundColor: ZaiNeColors.scaffoldBg(),
       appBar: AppBar(
-        title:  Text(tr.s891),
+        title: Text(
+          widget.targetUserId != null && widget.targetName != null
+              ? '${widget.targetName} · ${tr.s891}'
+              : tr.s891,
+        ),
         backgroundColor: ZaiNeColors.cardBg(),
         foregroundColor: ZaiNeColors.textPrimary(),
         elevation: 0,

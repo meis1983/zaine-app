@@ -9,6 +9,7 @@ import 'dart:async';
 import 'contacts_page.dart';
 import 'guardian_card_page.dart';
 import 'health_overview_page.dart'; // 新增
+import 'location_map_page.dart'; // 【v1.99.2 P0】守护人查看被守护人位置轨迹
 import '../config/feature_flags.dart';
 import 'social_page.dart';
 import 'package:intl/intl.dart';
@@ -174,15 +175,19 @@ class _GuardedByMeManagerSheetState extends State<_GuardedByMeManagerSheet> {
                           : (checkedIn ? Colors.green : Colors.grey),
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      isPending
-                          ? tr.s369
-                          : (checkedIn ? tr.signInButtonCheckedIn : tr.s370),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isPending
-                            ? Colors.orange
-                            : (checkedIn ? Colors.green : Colors.grey),
+                    Flexible(
+                      child: Text(
+                        isPending
+                            ? tr.s369
+                            : (checkedIn ? tr.signInButtonCheckedIn : tr.s370),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isPending
+                              ? Colors.orange
+                              : (checkedIn ? Colors.green : Colors.grey),
+                        ),
                       ),
                     ),
                   ]),
@@ -1048,7 +1053,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.green),
           ),
           const SizedBox(width: ZaiNeSpacing.xs),
-          Flexible(child: Text(tr.s548(emoji.isNotEmpty ? ' $emoji' : ''), overflow: TextOverflow.ellipsis, maxLines: 1, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.green.shade700, fontWeight: FontWeight.w500))),
+          Flexible(child: Text(tr.s548(emoji.isNotEmpty ? ' $emoji' : ''), overflow: TextOverflow.ellipsis, maxLines: 2, style: TextStyle(fontSize: ZaiNeFontSize.micro, color: Colors.green.shade700, fontWeight: FontWeight.w500))),
         ],
       );
     }
@@ -1839,19 +1844,22 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
       final events = await CircleEventDao.getToday();
       for (final ev in events) {
         if (ev.type == CircleEventType.vitalAnomaly) {
+          // 【v1.99.1+286】按当前语言重翻，避免切语言后仍显示写入时的语言快照
+          final loc = ev.localized();
           items.add(_FeedItem(
             type: ev.type,
-            title: ev.summary,
-            subtitle: ev.detail,
+            title: loc.title,
+            subtitle: loc.subtitle,
             ts: DateTime.fromMillisecondsSinceEpoch(ev.ts),
             icon: Icons.warning_amber_rounded,
             accent: ZaiNeColors.danger(),
           ));
         } else if (ev.type == CircleEventType.peace) {
+          final loc = ev.localized();
           items.add(_FeedItem(
             type: ev.type,
-            title: ev.summary,
-            subtitle: ev.detail,
+            title: loc.title,
+            subtitle: loc.subtitle,
             ts: DateTime.fromMillisecondsSinceEpoch(ev.ts),
             icon: Icons.favorite_rounded,
             accent: const Color(0xFFEC407A),
@@ -2483,44 +2491,59 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
   /// 【v1.98.5】守护圈卡片状态小标签（待激活/今日已签到/已报平安/需要帮助/平安确认中）
   /// 统一风格：浅色底 + 同色图标 + 同色字，左对齐，随 Wrap 自动换行
   Widget _buildStatusChip(String label, Color color, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 12, color: color),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: color,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(icon, size: 12, color: color),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  /// 【v1.98.5】将后端 confirmed_at(UTC ISO) 转本地时间：今日显 HH:mm，否则显 MM-DD HH:mm
+  /// 【v1.99.1+288】回复时间统一显示完整 YYYY-MM-DD HH:mm（本地时间）
   String _fmtReplyTime(String iso) {
     final dt = DateTime.tryParse(iso);
     if (dt == null) return iso;
     final local = dt.toLocal();
-    final now = DateTime.now();
+    final ymd =
+        '${local.year.toString().padLeft(4, '0')}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
     final hm =
         '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
-    if (local.year == now.year && local.month == now.month && local.day == now.day) {
-      return hm;
+    return '$ymd $hm';
+  }
+
+  /// 【v1.99.1+288】绑定时间只显示日期 YYYY-MM-DD，不显示小时分钟
+  String _fmtBoundDate(String raw) {
+    final dt = DateTime.tryParse(raw);
+    if (dt == null) {
+      // 兼容 "2026-11-12 03:41" 这类非 ISO 格式：截取前 10 位日期
+      return raw.length >= 10 ? raw.substring(0, 10) : raw;
     }
-    final md =
-        '${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
-    return '$md $hm';
+    final local = dt.toLocal();
+    return '${local.year.toString().padLeft(4, '0')}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')}';
   }
 
   Widget _buildGuardedByMeSection() {
@@ -2704,7 +2727,7 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
                                 children: [
                                   if (boundAt.isNotEmpty)
                                     Text(
-                                      tr.s563(boundAt),
+                                      tr.s563(_fmtBoundDate(boundAt)),
                                       style: TextStyle(
                                         fontSize: ZaiNeFontSize.micro,
                                         color: Colors.grey[400],
@@ -2850,6 +2873,49 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
                                         ),
                                       ),
                                     ],
+                                    // 【v1.99.2 P0】查看被守护人位置轨迹（浅蓝描边，低视觉权重）
+                                    GestureDetector(
+                                      onTap: () {
+                                        if (rid.isEmpty) return;
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => LocationMapPage(
+                                              targetUserId: int.tryParse(rid),
+                                              targetName: name,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: Colors.blue.withValues(alpha: 0.08),
+                                          borderRadius: BorderRadius.circular(16),
+                                          border: Border.all(
+                                            color: Colors.blue.withValues(alpha: 0.4),
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.place_outlined,
+                                                size: 14, color: Colors.blue),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              tr.s907,
+                                              style: const TextStyle(
+                                                color: Colors.blue,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                     GestureDetector(
                                       onTap: () {
                                         HapticFeedback.mediumImpact();
@@ -3631,7 +3697,14 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
           children: [
             Icon(Icons.shield, color: Color(0xFF7C4DFF)),
             SizedBox(width: ZaiNeSpacing.sm),
-            Text(tr.s424),
+            // v1.99.1+287 法语长标题原单行冲出弹窗，改为可折两行
+            Flexible(
+              child: Text(
+                tr.s424,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         content:  Column(
@@ -3772,6 +3845,8 @@ class _GuardianPageState extends State<GuardianPage> with WidgetsBindingObserver
             summary: tr.s495,
             detail: tr.s577(contacts.length),
             ts: DateTime.now().millisecondsSinceEpoch,
+            // 【v1.99.1+286】存 i18n 元数据，切语言后展示时重翻（旧数据无此字段兜底原样）
+            extra: jsonEncode({'i18n': true, 'titleKey': 's495', 'detailKey': 's577', 'detailArg': contacts.length}),
           ));
         } catch (logErr) {
           if (kDebugMode) debugPrint('[GuardianPage] 写报平安事件失败(忽略): $logErr');

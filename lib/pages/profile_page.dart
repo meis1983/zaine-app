@@ -1410,7 +1410,13 @@ class _ProfilePageState extends State<ProfilePage> with DeveloperMode<ProfilePag
           children: [
             Icon(Icons.medical_services_rounded, color: Colors.red.shade600, size: 28),
             const SizedBox(width: ZaiNeSpacing.md),
-             Text(tr.s245, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Expanded(
+              child: Text(
+                tr.s245,
+                maxLines: 2,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
           ],
         ),
         content: SingleChildScrollView(
@@ -1765,12 +1771,15 @@ class _ProfilePageState extends State<ProfilePage> with DeveloperMode<ProfilePag
                   children: [
                     Icon(icon, size: 16, color: Colors.red.shade600),
                     const SizedBox(width: ZaiNeSpacing.tight),
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: ZaiNeColors.textPrimary(),
+                    Flexible(
+                      child: Text(
+                        title,
+                        maxLines: 2,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: ZaiNeColors.textPrimary(),
+                        ),
                       ),
                     ),
                   ],

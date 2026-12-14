@@ -3510,7 +3510,7 @@ abstract class S {
   /// No description provided for @s657.
   ///
   /// In zh_CN, this message translates to:
-  /// **'设置家的位置或常去地点作为安全区域\n离开时你可以选择通知守护者'**
+  /// **'设置家的位置或常去地点作为安全区域\n离开后守护人可查看你的今日轨迹'**
   String get s657;
 
   /// No description provided for @s658.
@@ -6162,13 +6162,13 @@ abstract class S {
   /// No description provided for @s1099.
   ///
   /// In zh_CN, this message translates to:
-  /// **'5位'**
+  /// **'5'**
   String get s1099;
 
   /// No description provided for @s1100.
   ///
   /// In zh_CN, this message translates to:
-  /// **'10位'**
+  /// **'10'**
   String get s1100;
 
   /// No description provided for @s1101.
@@ -6180,13 +6180,13 @@ abstract class S {
   /// No description provided for @s1102.
   ///
   /// In zh_CN, this message translates to:
-  /// **'1位'**
+  /// **'1'**
   String get s1102;
 
   /// No description provided for @s1103.
   ///
   /// In zh_CN, this message translates to:
-  /// **'3位'**
+  /// **'3'**
   String get s1103;
 
   /// No description provided for @s1104.
@@ -7260,7 +7260,7 @@ abstract class S {
   /// auto i18n extracted
   ///
   /// In zh_CN, this message translates to:
-  /// **'离开安全区域时，你可以选择通知守护者'**
+  /// **'离开安全区域后，守护人可查看你的今日轨迹'**
   String get z0608;
 
   /// auto i18n extracted
@@ -12885,6 +12885,42 @@ abstract class S {
   /// In zh_CN, this message translates to:
   /// **'在呢+ · 智能版会员'**
   String get z1007;
+
+  /// No description provided for @z1008.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'搜索地点添加'**
+  String get z1008;
+
+  /// No description provided for @z1009.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'输入地点名称，如：家、公司、中央公园'**
+  String get z1009;
+
+  /// No description provided for @z1010.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'搜索'**
+  String get z1010;
+
+  /// No description provided for @z1011.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'未找到该地点，换个名称试试'**
+  String get z1011;
+
+  /// No description provided for @z1012.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'已选位置'**
+  String get z1012;
+
+  /// No description provided for @z1013.
+  ///
+  /// In zh_CN, this message translates to:
+  /// **'开启位置共享后，这里会显示 TA 的活动地图'**
+  String get z1013;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

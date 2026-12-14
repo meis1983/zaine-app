@@ -442,11 +442,13 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                               ],
                             ),
                           ),
+                          // 【v1.99.1+286】两按钮改竖排各占整行：法语长文案原在平分宽度下逐词换行，美观度差
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                            child: Row(
+                            child: Column(
                               children: [
-                                Expanded(
+                                SizedBox(
+                                  width: double.infinity,
                                   child: OutlinedButton.icon(
                                     icon: const Icon(Icons.map_outlined, size: 18),
                                     label: Text(tr.homeArrivalPickOnMap),
@@ -457,8 +459,9 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 12),
-                                Expanded(
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  width: double.infinity,
                                   child: OutlinedButton.icon(
                                     icon: const Icon(Icons.my_location, size: 18),
                                     label: Text(tr.homeArrivalUseCurrent),
@@ -517,17 +520,21 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                       )
                     : const SizedBox.shrink(key: ValueKey('empty')),
               ),
-              ListTile(
-                leading: const Icon(Icons.bug_report_outlined, color: Colors.grey),
-                title: Text(tr.s1219),
-                subtitle: Text(tr.s1220),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const DiagnosticPage()),
-                  );
-                },
-              ),
+              // 【v1.99.1+286】诊断页仅 debug 可见：正式版含经纬度/APNs/守护人 token 等调试信息，不对终端用户暴露
+              // 【v1.99.3+290】编译期开关 ZAI_SHOW_DIAGNOSTICS：仅 TestFlight 排障包显式注入 =true 才显示；
+              // 正式上架包不传该 define → 常量 false → 此入口编译期不存在，普通用户绝不可见。
+              if (kDebugMode || const bool.fromEnvironment('ZAI_SHOW_DIAGNOSTICS'))
+                ListTile(
+                  leading: const Icon(Icons.bug_report_outlined, color: Colors.grey),
+                  title: Text(tr.s1219),
+                  subtitle: Text(tr.s1220),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const DiagnosticPage()),
+                    );
+                  },
+                ),
             ],
           ),
         ),
@@ -1730,76 +1737,75 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
             _buildSectionTitle(tr.s074),
             Card(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(ZaiNeRadius.card)),
-              child: ListTile(
-                leading: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+              // v1.99.1+287 升级按钮移到卡片下方独占一行，标题/说明不再被右侧按钮挤压
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF667EEA), Color(0xFF764BA2)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(ZaiNeRadius.small),
+                      ),
+                      child: const Icon(Icons.home, color: Colors.white, size: 20),
                     ),
-                    borderRadius: BorderRadius.circular(ZaiNeRadius.small),
+                    title: Text(tr.s075),
+                    subtitle: Text(tr.s076, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const SubscriptionPage()),
+                      ).then((_) => _loadSettings());
+                    },
                   ),
-                  child: const Icon(Icons.home, color: Colors.white, size: 20),
-                ),
-                title:  Text(tr.s075),
-                subtitle:  Text(tr.s076),
-                // 【v1.17.3】根据会员状态显示不同的 trailing 组件
-                trailing: MembershipService.getLevel() == 'smart'
-                    ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.md, vertical: ZaiNeSpacing.xs),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(ZaiNeSpacing.md, 0, ZaiNeSpacing.md, ZaiNeSpacing.md),
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (context) => const SubscriptionPage()),
+                        ).then((_) => _loadSettings());
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: ZaiNeSpacing.sm),
                         decoration: BoxDecoration(
-                          color: Colors.green.shade50,
+                          color: MembershipService.getLevel() == 'smart'
+                              ? Colors.green.shade50
+                              : const Color(0xFFFF7043),
                           borderRadius: BorderRadius.circular(ZaiNeRadius.small),
-                          border: Border.all(color: Colors.green.shade200),
+                          border: MembershipService.getLevel() == 'smart'
+                              ? Border.all(color: Colors.green.shade200)
+                              : null,
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.check_circle, size: 14, color: Colors.green.shade600),
+                            if (MembershipService.getLevel() == 'smart')
+                              Icon(Icons.check_circle, size: 14, color: Colors.green.shade600)
+                            else
+                              const Icon(Icons.arrow_forward, size: 14, color: Colors.white),
                             const SizedBox(width: ZaiNeSpacing.xs),
                             Text(
-                              tr.s077,
+                              MembershipService.getLevel() == 'smart' ? tr.s077 : tr.s078,
                               style: TextStyle(
-                                fontSize: ZaiNeFontSize.caption,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.green.shade700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : Container(
-                        padding: const EdgeInsets.symmetric(horizontal: ZaiNeSpacing.md, vertical: ZaiNeSpacing.xs),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFFF8C42), Color(0xFFFF6B35)],
-                          ),
-                          borderRadius: BorderRadius.circular(ZaiNeRadius.small),
-                        ),
-                        child:  Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tr.s078,
-                              style: TextStyle(
-                                color: Colors.white,
+                                color: MembershipService.getLevel() == 'smart'
+                                    ? Colors.green.shade700
+                                    : Colors.white,
                                 fontSize: ZaiNeFontSize.caption,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            SizedBox(width: ZaiNeSpacing.xs),
-                            Icon(Icons.chevron_right, color: Colors.white, size: 16),
                           ],
                         ),
                       ),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => const SubscriptionPage()),
-                  ).then((_) => _loadSettings());
-                },
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: ZaiNeSpacing.xl),

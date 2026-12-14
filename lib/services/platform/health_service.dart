@@ -7,6 +7,7 @@ import '../api/notify_service.dart';
 import '../api/sync_service.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'watch_data_service.dart';
 import '../safety/safety_service.dart';
@@ -965,6 +966,8 @@ class HealthService {
           summary: tr.z0014,
           detail: reasons.join('；'),
           ts: DateTime.now().millisecondsSinceEpoch,
+          // 【v1.99.1+286】存 i18n 元数据；detail 是动态原因列表（非整句翻译），仅 title 重翻
+          extra: jsonEncode({'i18n': true, 'titleKey': 'z0014'}),
         ));
       } catch (logErr) {
         if (kDebugMode) debugPrint('[Vitals] 写今日事件失败(忽略): $logErr');

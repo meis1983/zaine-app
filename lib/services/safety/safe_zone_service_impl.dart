@@ -12,7 +12,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:geolocator/geolocator.dart';
 import '../api/notify_service.dart';
 import '../../config/app_config.dart';
-import '../../l10n/i18n.dart';
 import 'safe_zone_service_base.dart';
 
 /// 安全区域服务（global 构建专用实现）
@@ -191,50 +190,13 @@ class SafeZoneService extends SafeZoneMonitor {
   }
 
   /// 通知守护者：用户离开安全区域
+  /// 【v1.99.3 产品决策】围栏离开不再推送：
+  /// - 本人本来就知道自己出门，本地提醒无意义；
+  /// - 守护人改为在守护圈「今日轨迹」主动查看，避免通知噪音淹没真告警（SOS/健康异常）。
+  /// 围栏状态检测与 onZoneExited 场景化回调（离开后自动确认平安）保持不变。
   Future<void> _notifyZoneExited(SafeZone fence) async {
-    // 1. 本地通知（提醒用户本人"你离开了XX安全区"）
-    try {
-      final androidDetails = AndroidNotificationDetails(
-        'safe_zone_exit',
-        tr.z0329,
-        channelDescription: tr.z0330,
-        importance: Importance.high,
-        priority: Priority.high,
-      );
-      const iosDetails = DarwinNotificationDetails(
-        presentAlert: true,
-        presentBadge: true,
-        presentSound: true,
-      );
-      final details = NotificationDetails(android: androidDetails, iOS: iosDetails);
-      await _notifications.show(
-        fence.id.hashCode,
-        tr.z0331(fence.name),
-        tr.z0332(fence.name),
-        details,
-      );
-      if (kDebugMode) debugPrint('[SafeZone] 本地通知: 离开 ${fence.name}');
-    } catch (e) {
-      if (kDebugMode) debugPrint('[SafeZone] 本地通知失败: $e');
-    }
-
-    // 2. 通知守护者（App 内 + 后端推送）
-    // 【中国合规版整改】关闭"自动通知第三方亲友"（dead-man switch 核心之一）：
-    // cn 区仅本地提醒用户本人，由用户手动确认后才通知守护人（见 notifyGuardiansSafeZoneExitManually）。
-    // 注：本实现文件仅 global 构建编译，CN 区不会链接此文件，下方分支在 global 构建中恒走 else。
-    if (AppConfig.isChinaRegion) {
-      if (kDebugMode) {
-        debugPrint('[SafeZone] 离开安全区本地提醒（未自动通知守护人）: ${fence.name}');
-      }
-    } else {
-      try {
-        await NotifyService.notifyGuardiansAboutFenceExit(
-          fence: fence.toJson(),
-        );
-        if (kDebugMode) debugPrint('[SafeZone] 已通知守护者: 离开 ${fence.name}');
-      } catch (e) {
-        if (kDebugMode) debugPrint('[SafeZone] 通知守护者失败: $e');
-      }
+    if (kDebugMode) {
+      debugPrint('[SafeZone] 离开 ${fence.name}：仅记录状态，不再推送（守护人可查今日轨迹）');
     }
   }
 
