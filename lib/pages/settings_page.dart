@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart'; // 【v1.99.3+293】隐藏诊断入口三连击震动反馈
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -50,6 +51,11 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
   bool _homeSet = false;
   String? _homeAddress;
   bool _locationAlways = false; // 定位权限是否有效（必须 Always，围栏后台唤醒前提）
+
+  // 【v1.99.3+293 隐藏诊断入口】正式包三连击版本号进只读诊断页（完全静默，无视觉提示）
+  // 独立于开发者模式 mixin 的 devTapCount，避免触发橙色高亮/计数徽标等暴露手势的反馈。
+  int _hiddenDiagTapCount = 0;
+  DateTime? _hiddenDiagLastTap;
 
   @override
   void initState() {
@@ -2039,7 +2045,28 @@ class _SettingsPageState extends State<SettingsPage> with DeveloperMode<Settings
                         )
                       : null,
                   onTap: () {
-                    // 【v1.13.0】Release 包屏蔽开发者模式入口
+                    // 【v1.99.3+293 隐藏诊断入口】正式包：三连击版本号 → 只读诊断页
+                    // 诊断页纯只读（授权状态/围栏/token 状态），无会员切换/模拟推送等写操作，
+                    // 正式包开放安全；普通用户不知道此手势，不会误触。
+                    if (kReleaseMode) {
+                      final now = DateTime.now();
+                      if (_hiddenDiagLastTap != null &&
+                          now.difference(_hiddenDiagLastTap!).inSeconds > 3) {
+                        _hiddenDiagTapCount = 0; // 超过3秒重置
+                      }
+                      _hiddenDiagLastTap = now;
+                      _hiddenDiagTapCount++;
+                      if (_hiddenDiagTapCount >= 3) {
+                        _hiddenDiagTapCount = 0;
+                        HapticFeedback.mediumImpact();
+                        if (!mounted) return;
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const DiagnosticPage()),
+                        );
+                      }
+                      return; // Release 包不进开发者菜单
+                    }
+                    // Debug/Profile 包：保持原开发者模式菜单（含会员/模拟推送等调试工具）
                     if (!FeatureFlags.enableDeveloperMode) return;
                     if (handleVersionTap()) {
                       showDeveloperMenu();
