@@ -714,12 +714,14 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  // 按需创建页面，根据 Feature Flag 控制显隐
+  // [v1.99.4+299] 4 个 tab 用 IndexedStack 保活：切走再切回不再 dispose 重建，
+  // 根治 GuardianPage 每次切回都重跑 initState → 闪「数据收集中 / 正在同步守护圈状态」骨架。
+  // FoldSafeArea 下移到各页外层，IndexedStack 的 children 用固定 const 列表保证 State 稳定复用。
   late final List<Widget> _pages = [
-    const HomePage(),
-    const GuardianPage(),
-    const HelpPage(),
-    const ProfilePage(),
+    const FoldSafeArea(child: HomePage()),
+    const FoldSafeArea(child: GuardianPage()),
+    const FoldSafeArea(child: HelpPage()),
+    const FoldSafeArea(child: ProfilePage()),
   ];
 
   @override
@@ -761,7 +763,8 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       // 【Duo 适配】铰链安全区：普通设备无 displayFeatures，FoldSafeArea 透传零影响；
       // 折叠屏展开时自动避开中缝。对话框由 Navigator 上层渲染，不受此包裹影响。
-      body: FoldSafeArea(child: _pages[_currentIndex]),
+      // [v1.99.4+299] IndexedStack 保活 4 个 tab，切回不再重建页面（消除守护圈骨架闪现）
+      body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: navBgColor,

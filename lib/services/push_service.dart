@@ -93,6 +93,20 @@ class PushService {
     }
   }
 
+  /// 【v1.99.4 诊断】发一条带 ECHO_REPLY_CATEGORY 的本地通知（自检按钮是否渲染）。
+  /// 不经过 APNs/后端；用于区分「系统渲染问题」vs「APNs payload 问题」。
+  Future<bool> sendLocalEchoTestNotification() async {
+    if (!Platform.isIOS) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>(
+        'sendLocalEchoTestNotification', '回音按钮自检 ❤️');
+      return ok ?? false;
+    } on PlatformException catch (e) {
+      debugPrint('[Push] 本地自检通知失败: ${e.code} ${e.message}');
+      return false;
+    }
+  }
+
   /// 上报给后端用于推送文案本地化的语言码。
   /// system 时按设备真实 locale 解析（中文手机 → zh-CN，繁中 → zh-TW），
   /// 未知语言兜底 en。

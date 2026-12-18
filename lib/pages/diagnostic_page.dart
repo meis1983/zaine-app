@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../services/home_arrival_service.dart';
+import '../services/push_service.dart';
 
 class DiagnosticPage extends StatefulWidget {
   const DiagnosticPage({super.key});
@@ -145,6 +146,40 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
                     ),
                     child: Text(_error!, style: const TextStyle(color: Colors.orange)),
                   ),
+                const Divider(),
+                const Padding(
+                  padding: EdgeInsets.only(left: 16, top: 8),
+                  child: Text('回音按钮自检（v1.99.4）',
+                      style: TextStyle(color: Colors.grey)),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: ElevatedButton.icon(
+                    icon: const Icon(Icons.notifications_active),
+                    label: const Text('发一条本地「收到」按钮测试通知'),
+                    onPressed: () async {
+                      final ok = await PushService.instance
+                          .sendLocalEchoTestNotification();
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(ok
+                              ? '已投递：请立刻锁屏/下拉通知中心，长按展开看「收到」按钮'
+                              : '投递失败（非 iOS 或原生未实现）'),
+                          duration: const Duration(seconds: 5),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    '判读：本地通知若显示「收到」按钮 → category 注册/系统渲染正常，'
+                    '问题在 APNs 远程推送链路；本地也不显示 → 手机系统层（通知样式/专注模式/手势）。',
+                    style: TextStyle(color: Colors.grey, fontSize: 12),
+                  ),
+                ),
                 const Divider(),
                 const Padding(
                   padding: EdgeInsets.only(left: 16, top: 8),

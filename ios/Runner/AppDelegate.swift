@@ -72,14 +72,15 @@ import StoreKit
         options: []
     )
 
-    // 【v1.99.4 回音闭环】报平安推送横幅加「❤️ 收到」按钮：
-    // 守护人点一下 → App 轻进前台 → didReceive 转发 onEchoReplyTapped 给 Dart → 回音给报平安人。
+    // 【v1.99.4 方案B 回音闭环】报平安推送横幅加「❤️ 收到」按钮：
+    // 守护人锁屏点一下 → 后台 URLSession 带 reply_token 直接发 echo-reply（不进 App）。
+    // 去掉 .foreground：按钮点击不再把 App 拉到前台，完全后台静默回应。
     // 按钮标题按系统首选语言选八语文案（通知按钮由 iOS 渲染，读 App 内语言时机不可靠）。
     let replyTitle = Self.echoReplyButtonTitle()
     let echoReplyAction = UNNotificationAction(
         identifier: "ECHO_REPLY_ACTION",
         title: replyTitle,
-        options: [.foreground]
+        options: []   // 方案B：后台静默，不进 App
     )
     let echoReplyCategory = UNNotificationCategory(
         identifier: "ECHO_REPLY_CATEGORY",
@@ -89,6 +90,20 @@ import StoreKit
     )
     UNUserNotificationCenter.current().setNotificationCategories([sosCategory, echoReplyCategory])
     UNUserNotificationCenter.current().delegate = self
+    // 诊断：上报 category 已注册到系统（验证按钮不显示是否因注册失败）
+    Self.reportDiag(event: "registered", category: "ECHO_REPLY_CATEGORY",
+                    detail: "registered=ok")
+    // 诊断加强：异步读取系统实际注册的 categories 详情（新 SDK notificationCategories() 为 async 方法）
+    // 目的：确认 ECHO_REPLY_CATEGORY 是否真被系统接受、action 标题是否为空
+    Task {
+        let cats = await UNUserNotificationCenter.current().notificationCategories()
+        let detail = cats.map { c -> String in
+            let acts = c.actions.map { "\($0.identifier)=\($0.title)(opt:\($0.options.rawValue))" }
+                              .joined(separator: "|")
+            return "\(c.identifier){\(acts)}"
+        }.joined(separator: ";")
+        Self.reportDiag(event: "categories_actual", detail: detail)
+    }
 
     // 【v1.98.2 修复】无论何种方式启动都重建家围栏：
     // 若只在"系统位置事件唤醒"时才恢复，正常点图标冷启动会跳过，
@@ -116,6 +131,55 @@ import StoreKit
     }
   }
 
+  // MARK: - 方案B 后台静默回应 + 运行时诊断（v1.99.4+296）
+  /// 后端地址（与 .env BACKEND_BASE_URL 一致；原生侧无 flutter_dotenv，用常量）
+  private static let backendBase = "https://zaine-api-skhntjskvp.cn-hangzhou.fcapp.run"
+
+  /// 诊断上报：把 iOS 运行时 category/payload 状态发到后端，定位按钮不显示根因。
+  /// 无鉴权、fire-and-forget，失败静默（不能影响推送流程）。
+  static func reportDiag(event: String, category: String? = nil, actionId: String? = nil,
+                         hasToken: Bool? = nil, detail: String? = nil) {
+    guard let url = URL(string: backendBase + "/api/notify/diag-report") else { return }
+    var req = URLRequest(url: url)
+    req.httpMethod = "POST"
+    req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    var body: [String: Any] = ["event": event]
+    // 【v1.99.4 诊断加强】带设备身份，区分 A(被守护人) / B(守护人) 谁上报的。
+    // shared_preferences 在 iOS 把 key 落成 "flutter.user_id"；读不到时退回设备标识(IDFV 后6位)，
+    // 保证两台手机一定有区分度，不再出现"分不清谁上报"的盲点。
+    let uid = UserDefaults.standard.string(forKey: "flutter.user_id")
+    let devTag = UIDevice.current.identifierForVendor?.uuidString.suffix(6)
+    body["user_id"] = (uid.map { "u\($0)" } ?? "dev-\(devTag ?? "?")")
+    if let category = category { body["category"] = category }
+    if let actionId = actionId { body["action_id"] = actionId }
+    if let hasToken = hasToken { body["has_reply_token"] = hasToken }
+    if let detail = detail { body["detail"] = detail }
+    req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+    URLSession.shared.dataTask(with: req).resume()
+    print("[AppDelegate][DIAG] event=\(event) category=\(category ?? "-") detail=\(detail ?? "-")")
+  }
+
+  /// 方案B：守护人锁屏点「收到」→ 后台直接 POST echo-reply（带一次性 token，无需登录态）。
+  /// 必须在 completionHandler 之前发起；用后台 URLSession 同步等待结果，iOS 后台约 30s 足够。
+  static func sendEchoReplyInBackground(replyToken: String) {
+    guard let url = URL(string: backendBase + "/api/notify/echo-reply") else { return }
+    var req = URLRequest(url: url)
+    req.httpMethod = "POST"
+    req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    req.httpBody = try? JSONSerialization.data(withJSONObject: ["reply_token": replyToken])
+    // 用 sync 等待：notification action 后台时间窗有限，请求必须在 completionHandler 前跑完。
+    let semaphore = DispatchSemaphore(value: 0)
+    let task = URLSession.shared.dataTask(with: req) { data, resp, err in
+      let status = (resp as? HTTPURLResponse)?.statusCode ?? -1
+      let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+      print("[AppDelegate] 💚 后台回音请求完成 status=\(status) body=\(body) err=\(err?.localizedDescription ?? "-")")
+      reportDiag(event: "reply_sent", detail: "status=\(status)")
+      semaphore.signal()
+    }
+    task.resume()
+    _ = semaphore.wait(timeout: .now() + 15)  // 最多等 15s，留足 completionHandler 时间
+  }
+
   // MARK: - Push Method Channel（v1.98.0 APNs）
   /// Dart 调 requestPermission（首次弹系统框）/ registerRemote / getCachedToken；
   /// 原生拿到 deviceToken 后经 onToken 回调 Dart（token 晚于通道就绪的场景）。
@@ -123,7 +187,7 @@ import StoreKit
     let channel = FlutterMethodChannel(name: "zaine/push", binaryMessenger: messenger)
     self.pushChannel = channel
     channel.setMethodCallHandler { [weak self] call, result in
-      guard self != nil else {
+      guard let self = self else {
         result(FlutterError(code: "UNAVAILABLE", message: "AppDelegate released", details: nil))
         return
       }
@@ -138,10 +202,47 @@ import StoreKit
         result(nil)
       case "getCachedToken":
         result(UserDefaults.standard.string(forKey: "apns_device_token"))
+      case "sendLocalEchoTestNotification":
+        // 【v1.99.4 诊断】发一条带 ECHO_REPLY_CATEGORY 的本地通知（不经过 APNs）。
+        // 决定性对照：本地按钮能显示 → category 注册/系统渲染正常，问题在 APNs payload；
+        // 本地也不显示 → 系统层（通知样式/专注模式/iOS 手势）问题。
+        let title = call.arguments as? String ?? "回音按钮自检"
+        self.sendLocalEchoTestNotification(title: title)
+        result(true)
       default:
         result(FlutterMethodNotImplemented)
       }
     }
+  }
+
+  /// 【v1.99.4 诊断】发一条本地通知，category=ECHO_REPLY_CATEGORY + 假 reply_token。
+  /// 与远程推送走完全相同的 category 注册和按钮渲染路径，唯独不经过 APNs/后端。
+  private func sendLocalEchoTestNotification(title: String) {
+      let content = UNMutableNotificationContent()
+      content.title = title
+      content.body = "本地自检：请长按/左滑展开，看有没有「收到」按钮"
+      content.sound = .default
+      content.categoryIdentifier = "ECHO_REPLY_CATEGORY"
+      content.userInfo = [
+          "reply_token": "local-test-token",
+          "reporter_user_id": "0",
+          "type": "checkin_ok",
+          "zaine_local_test": true
+      ]
+      let request = UNNotificationRequest(
+          identifier: "zaine_echo_test_\(Date().timeIntervalSince1970)",
+          content: content,
+          trigger: nil
+      )
+      UNUserNotificationCenter.current().add(request) { error in
+          if let error = error {
+              print("[AppDelegate] 本地自检通知投递失败: \(error)")
+              Self.reportDiag(event: "local_test", detail: "add_error=\(error.localizedDescription)")
+          } else {
+              print("[AppDelegate] ✅ 本地自检通知已投递 category=ECHO_REPLY_CATEGORY")
+              Self.reportDiag(event: "local_test", detail: "delivered=ok")
+          }
+      }
   }
 
   /// APNs 注册成功 → 缓存 + 回传 Flutter
@@ -647,6 +748,12 @@ import StoreKit
       willPresent notification: UNNotification,
       withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
+      // 诊断：前台收到推送时上报 category + payload keys，定位按钮不显示根因
+      let content = notification.request.content
+      let keys = content.userInfo.keys.map { String(describing: $0) }.sorted().joined(separator: ",")
+      Self.reportDiag(event: "received", category: content.categoryIdentifier,
+                      hasToken: content.userInfo["reply_token"] != nil,
+                      detail: "title=\(content.title) keys=[\(keys)]")
       completionHandler([.banner, .list, .sound])
   }
 
@@ -667,24 +774,26 @@ import StoreKit
           // 保持 flag，供 Dart 在引擎尚未就绪的极端情况下兜底
           UserDefaults.standard.set(true, forKey: "pending_watch_sos")
       }
-      // 【v1.99.4 回音闭环】守护人点「❤️ 收到」→ 把 reporter_user_id 转给 Dart 发回音。
-      // 用 UNNotificationDefaultActionIdentifier 兜底：点横幅正文也算回应（category 已限定是报平安推送）。
+      // 【v1.99.4 方案B 回音闭环】守护人点「❤️ 收到」→ 后台 URLSession 带 reply_token
+      // 直接发 echo-reply，不进 App。诊断：上报收到的 category/action/token 状态。
       if category == "ECHO_REPLY_CATEGORY" {
           let userInfo = response.notification.request.content.userInfo
-          var payload: [String: Any] = [:]
-          if let rid = userInfo["reporter_user_id"] {
-              payload["reporter_user_id"] = rid
-          } else if let rid = userInfo["user_id"] {
-              payload["reporter_user_id"] = rid
-          }
-          print("[AppDelegate] 💚 守护人回应报平安 action=\(actionId) payload=\(payload)")
-          if !payload.isEmpty {
-              // App 因 .foreground 已回到前台；若 Dart 引擎尚未就绪，短暂延迟再发一次兜底
-              DispatchQueue.main.async {
-                  self.pushChannel?.invokeMethod("onEchoReplyTapped", arguments: payload)
-              }
-              DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                  self.pushChannel?.invokeMethod("onEchoReplyTapped", arguments: payload)
+          let token = userInfo["reply_token"] as? String
+          let rid = userInfo["reporter_user_id"] ?? userInfo["user_id"]
+          print("[AppDelegate] 💚 守护人点报平安 action=\(actionId) token=\(token != nil ? "有" : "无") rid=\(rid ?? "-")")
+          Self.reportDiag(event: "action_tapped", category: category, actionId: actionId,
+                          hasToken: token != nil, detail: "rid=\(rid ?? "-")")
+          if let token = token, !token.isEmpty {
+              // 方案B：后台静默发回音（同步等待请求完成，再调 completionHandler）
+              Self.sendEchoReplyInBackground(replyToken: token)
+          } else {
+              // 兼容兜底：老推送没带 token → 走方案A，转 Dart 用登录态发（App 会被系统拉前台）
+              var payload: [String: Any] = [:]
+              if let rid = rid { payload["reporter_user_id"] = rid }
+              if !payload.isEmpty {
+                  DispatchQueue.main.async {
+                      self.pushChannel?.invokeMethod("onEchoReplyTapped", arguments: payload)
+                  }
               }
           }
       }
