@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 
 import 'api_service.dart';
 import 'api/auth_service.dart';
+import 'api/notify_service.dart';
 import '../l10n/locale_notifier.dart';
 
 class PushService {
@@ -18,6 +19,9 @@ class PushService {
 
   static const MethodChannel _channel = MethodChannel('zaine/push');
   bool _uploading = false;
+  // 【v1.99.4】回音回应本地去重（原生即时+1.5s 兜底会发两次）
+  int? _lastEchoReplyId;
+  DateTime _lastEchoReplyAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// App 启动时调用：注册原生回调；若原生已缓存 token 且已登录 → 静默补传。
   /// 权限申请不在这里弹（避免冷启动打扰），登录成功后走 promptAndRegister()。
@@ -28,6 +32,33 @@ class PushService {
         final token = call.arguments as String?;
         if (token != null && token.isNotEmpty) {
           await _uploadToken(token);
+        }
+      } else if (call.method == 'onEchoReplyTapped') {
+        // 【v1.99.4 回音闭环】守护人点报平安推送「❤️ 收到」→ 回音给报平安人。
+        // iOS 原生会发两次（即时 + 1.5s 冷启动兜底）；后端 10 分钟冷静期保证幂等，
+        // 这里再叠一层本地去重，避免同一毫秒双发请求。
+        final args = call.arguments;
+        int? reporterId;
+        if (args is Map) {
+          final raw = args['reporter_user_id'];
+          reporterId = raw is int ? raw : int.tryParse(raw?.toString() ?? '');
+        }
+        if (reporterId != null && reporterId > 0) {
+          if (reporterId == _lastEchoReplyId &&
+              DateTime.now().difference(_lastEchoReplyAt).inSeconds < 5) {
+            debugPrint('[Push] 回音回应本地去重，跳过重复点击 reporter=$reporterId');
+            return;
+          }
+          _lastEchoReplyId = reporterId;
+          _lastEchoReplyAt = DateTime.now();
+          try {
+            final res = await NotifyService.sendEchoReply(reporterId);
+            debugPrint('[Push] ✅ 回音回应已发送 reporter=$reporterId: $res');
+          } catch (e) {
+            debugPrint('[Push] ⚠️ 回音回应失败(不影响主流程): $e');
+          }
+        } else {
+          debugPrint('[Push] ⚠️ 回音回应缺少 reporter_user_id: $args');
         }
       }
     });

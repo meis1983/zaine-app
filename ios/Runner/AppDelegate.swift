@@ -71,7 +71,23 @@ import StoreKit
         intentIdentifiers: [],
         options: []
     )
-    UNUserNotificationCenter.current().setNotificationCategories([sosCategory])
+
+    // 【v1.99.4 回音闭环】报平安推送横幅加「❤️ 收到」按钮：
+    // 守护人点一下 → App 轻进前台 → didReceive 转发 onEchoReplyTapped 给 Dart → 回音给报平安人。
+    // 按钮标题按系统首选语言选八语文案（通知按钮由 iOS 渲染，读 App 内语言时机不可靠）。
+    let replyTitle = Self.echoReplyButtonTitle()
+    let echoReplyAction = UNNotificationAction(
+        identifier: "ECHO_REPLY_ACTION",
+        title: replyTitle,
+        options: [.foreground]
+    )
+    let echoReplyCategory = UNNotificationCategory(
+        identifier: "ECHO_REPLY_CATEGORY",
+        actions: [echoReplyAction],
+        intentIdentifiers: [],
+        options: []
+    )
+    UNUserNotificationCenter.current().setNotificationCategories([sosCategory, echoReplyCategory])
     UNUserNotificationCenter.current().delegate = self
 
     // 【v1.98.2 修复】无论何种方式启动都重建家围栏：
@@ -81,6 +97,23 @@ import StoreKit
     self.restoreGeofenceIfNeeded()
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// 【v1.99.4】「❤️ 收到」按钮标题，按系统首选语言取八语文案。
+  /// 通知按钮由 iOS 渲染、注册时机早于 Dart 语言加载，故用系统 locale 而非 App 内语言偏好。
+  private static func echoReplyButtonTitle() -> String {
+    let lang = Locale.current.languageCode?.lowercased() ?? "en"
+    switch lang {
+    case "zh":
+      let region = Locale.current.regionCode?.uppercased() ?? ""
+      return (region == "TW" || region == "HK") ? "❤️ 收到" : "❤️ 收到"
+    case "ja": return "❤️ 受け取ったよ"
+    case "ko": return "❤️ 확인했어요"
+    case "de": return "❤️ Verstanden"
+    case "fr": return "❤️ Bien reçu"
+    case "es": return "❤️ Recibido"
+    default:   return "❤️ Got it"
+    }
   }
 
   // MARK: - Push Method Channel（v1.98.0 APNs）
@@ -626,12 +659,34 @@ import StoreKit
       withCompletionHandler completionHandler: @escaping () -> Void
   ) {
       let category = response.notification.request.content.categoryIdentifier
+      let actionId = response.actionIdentifier
       if category == "SOS_CATEGORY" {
           print("[AppDelegate] 🚨 用户点按 SOS 通知，触发紧急求助流程")
           // App 已前台、引擎存活 → 直接驱动 Flutter（5秒倒计时 + 自动发短信/拨号）
           self.notifyFlutterWatchSOS()
           // 保持 flag，供 Dart 在引擎尚未就绪的极端情况下兜底
           UserDefaults.standard.set(true, forKey: "pending_watch_sos")
+      }
+      // 【v1.99.4 回音闭环】守护人点「❤️ 收到」→ 把 reporter_user_id 转给 Dart 发回音。
+      // 用 UNNotificationDefaultActionIdentifier 兜底：点横幅正文也算回应（category 已限定是报平安推送）。
+      if category == "ECHO_REPLY_CATEGORY" {
+          let userInfo = response.notification.request.content.userInfo
+          var payload: [String: Any] = [:]
+          if let rid = userInfo["reporter_user_id"] {
+              payload["reporter_user_id"] = rid
+          } else if let rid = userInfo["user_id"] {
+              payload["reporter_user_id"] = rid
+          }
+          print("[AppDelegate] 💚 守护人回应报平安 action=\(actionId) payload=\(payload)")
+          if !payload.isEmpty {
+              // App 因 .foreground 已回到前台；若 Dart 引擎尚未就绪，短暂延迟再发一次兜底
+              DispatchQueue.main.async {
+                  self.pushChannel?.invokeMethod("onEchoReplyTapped", arguments: payload)
+              }
+              DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                  self.pushChannel?.invokeMethod("onEchoReplyTapped", arguments: payload)
+              }
+          }
       }
       // 【v1.98.0】远程推送点按 → 转发 Flutter（如「TA 还没报平安」→ 守护圈）
       if response.notification.request.trigger is UNPushNotificationTrigger {

@@ -126,4 +126,13 @@ class NotifyService {
   static Future<Map<String, dynamic>> sendCheckinEcho() async {
     return await ApiService.post('/api/notify/checkin-echo', body: {});
   }
+
+  /// 【v1.99.4 回音闭环】守护人点报平安推送「❤️ 收到」→ 回音给报平安人。
+  /// [reporterUserId] 由 APNs payload 的 reporter_user_id 透传（iOS didReceive 转发）。
+  /// 后端校验守护关系 + 10 分钟冷静期，重复调用被静默跳过，幂等安全。
+  static Future<Map<String, dynamic>> sendEchoReply(int reporterUserId) async {
+    return await ApiService.post('/api/notify/echo-reply', body: {
+      'reporter_user_id': reporterUserId,
+    });
+  }
 }
